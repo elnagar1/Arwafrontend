@@ -1,0 +1,86 @@
+/* Shared by the groups and bookings pages. */
+.page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.page-title h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--primary-indigo);
+}
+
+.message {
+  padding: 30px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.modern-card:hover {
+  transform: none;
+}
+
+.table-card {
+  padding: 15px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-light);
+}
+
+th {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.badge.off {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-secondary);
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.action-btn {
+  margin-inline-end: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--primary-blue);
+}
+
+.action-btn.danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+.edu-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

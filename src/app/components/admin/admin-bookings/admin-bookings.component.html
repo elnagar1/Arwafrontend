@@ -1,0 +1,64 @@
+<div class="page-title">
+  <h2>{{ 'ADMIN.BOOKINGS_TITLE' | translate }}</h2>
+</div>
+
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+
+<ng-container *ngIf="!loading">
+  <div class="filters">
+    <label>
+      {{ 'ADMIN.GROUP' | translate }}
+      <select name="group" [(ngModel)]="groupFilter">
+        <option value="">{{ 'ADMIN.ALL' | translate }}</option>
+        <option *ngFor="let group of groups" [value]="group.id">{{ group.name }}</option>
+      </select>
+    </label>
+    <label>
+      {{ 'ADMIN.STATUS' | translate }}
+      <select name="status" [(ngModel)]="statusFilter">
+        <option value="">{{ 'ADMIN.ALL' | translate }} ({{ bookings.length }})</option>
+        <option *ngFor="let status of statuses" [value]="status">{{ 'BOOKING_STATUS.' + status | translate }} ({{ count(status) }})</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="modern-card table-card">
+    <table *ngIf="visibleBookings.length > 0">
+      <thead>
+        <tr>
+          <th>{{ 'ADMIN.STUDENT' | translate }}</th>
+          <th>{{ 'ADMIN.PHONES' | translate }}</th>
+          <th>{{ 'ADMIN.GROUP' | translate }}</th>
+          <th>{{ 'ADMIN.STATUS' | translate }}</th>
+          <th>{{ 'ADMIN.ACTIONS' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of visibleBookings">
+          <td>
+            <strong dir="auto">{{ booking.student_name }}</strong>
+            <div class="muted">{{ 'GRADES.' + booking.grade | translate }}</div>
+            <div class="muted" dir="auto">{{ booking.school }}</div>
+            <div *ngIf="booking.notes" class="notes" dir="auto">📝 {{ booking.notes }}</div>
+          </td>
+          <td>
+            <div>{{ 'ADMIN.STUDENT' | translate }}: <a [href]="whatsappLink(booking.student_phone)" target="_blank" rel="noopener" dir="ltr">{{ booking.student_phone }}</a></div>
+            <div>{{ 'ADMIN.PARENT' | translate }}: <a [href]="whatsappLink(booking.parent_phone)" target="_blank" rel="noopener" dir="ltr">{{ booking.parent_phone }}</a></div>
+          </td>
+          <td>
+            <strong dir="auto">{{ groupName(booking) }}</strong>
+            <div>{{ 'ADMIN.FIRST_SESSION' | translate }}: {{ firstSession(booking) }}</div>
+            <div class="muted">{{ 'ADMIN.BOOKED_AT' | translate }}: {{ bookedAt(booking) }}</div>
+          </td>
+          <td><span class="badge" [ngClass]="booking.status">{{ 'BOOKING_STATUS.' + booking.status | translate }}</span></td>
+          <td class="actions">
+            <button *ngIf="booking.status !== 'confirmed'" type="button" class="action-btn" (click)="setStatus(booking, 'confirmed')">{{ 'ADMIN.CONFIRM_BOOKING' | translate }}</button>
+            <button *ngIf="booking.status !== 'cancelled'" type="button" class="action-btn danger" (click)="setStatus(booking, 'cancelled')">{{ 'ADMIN.CANCEL_BOOKING' | translate }}</button>
+            <button *ngIf="booking.status === 'cancelled'" type="button" class="action-btn danger" (click)="remove(booking)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="visibleBookings.length === 0" class="message">{{ (bookings.length ? 'ADMIN.NO_MATCHES' : 'ADMIN.NO_BOOKINGS') | translate }}</p>
+  </div>
+</ng-container>

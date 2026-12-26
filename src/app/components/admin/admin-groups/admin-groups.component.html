@@ -1,0 +1,99 @@
+<div class="page-title">
+  <h2>{{ 'ADMIN.GROUPS_TITLE' | translate }}</h2>
+  <button *ngIf="!form" type="button" class="edu-button" (click)="openForm()">+ {{ 'ADMIN.ADD_GROUP' | translate }}</button>
+</div>
+
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+
+<div *ngIf="!loading && !form" class="modern-card table-card">
+  <table *ngIf="groups.length > 0">
+    <thead>
+      <tr>
+        <th>{{ 'ADMIN.GROUP' | translate }}</th>
+        <th>{{ 'ADMIN.SCHEDULE' | translate }}</th>
+        <th>{{ 'ADMIN.PERIOD' | translate }}</th>
+        <th>{{ 'ADMIN.SEATS' | translate }}</th>
+        <th>{{ 'ADMIN.STATUS' | translate }}</th>
+        <th>{{ 'ADMIN.ACTIONS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let group of groups">
+        <td><strong dir="auto">{{ language.pick(group.name, group.name_en) }}</strong></td>
+        <td><div *ngFor="let slot of group.schedule">{{ dayName(slot.day) }}: <bdi>{{ time(slot.start) }} - {{ time(slot.end) }}</bdi></div></td>
+        <td>
+          <div>{{ 'ADMIN.STARTS' | translate }} {{ date(group.start_date) }}</div>
+          <div *ngIf="group.end_date">{{ 'ADMIN.ENDS' | translate }} {{ date(group.end_date) }}</div>
+        </td>
+        <td>{{ 'ADMIN.SEATS_TAKEN' | translate: { taken: group.active_bookings_count, capacity: group.capacity } }}</td>
+        <td><span class="badge" [class.off]="!group.is_active">{{ (group.is_active ? 'ADMIN.OPEN' : 'ADMIN.HIDDEN') | translate }}</span></td>
+        <td class="actions">
+          <button type="button" class="action-btn" (click)="openForm(group)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
+          <button type="button" class="action-btn danger" (click)="remove(group)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="groups.length === 0" class="message">{{ 'ADMIN.NO_GROUPS' | translate }}</p>
+</div>
+
+<form *ngIf="form" #groupForm="ngForm" class="modern-card form-card" (ngSubmit)="save()">
+  <h3>{{ (form.id ? 'ADMIN.EDIT_GROUP' : 'ADMIN.ADD_GROUP') | translate }}</h3>
+
+  <div class="fields">
+    <label>
+      {{ 'ADMIN.GROUP_NAME_AR' | translate }} *
+      <input type="text" name="name" [(ngModel)]="form.name" required maxlength="255" dir="rtl">
+    </label>
+    <label>
+      {{ 'ADMIN.GROUP_NAME_EN' | translate }}
+      <input type="text" name="name_en" [(ngModel)]="form.name_en" maxlength="255" dir="ltr">
+    </label>
+    <label>
+      {{ 'ADMIN.DETAILS_AR' | translate }}
+      <textarea name="details" [(ngModel)]="form.details" rows="3" maxlength="2000" dir="rtl" [placeholder]="'ADMIN.DETAILS_PH' | translate"></textarea>
+    </label>
+    <label>
+      {{ 'ADMIN.DETAILS_EN' | translate }}
+      <textarea name="details_en" [(ngModel)]="form.details_en" rows="3" maxlength="2000" dir="ltr"></textarea>
+    </label>
+  </div>
+
+  <fieldset>
+    <legend>{{ 'ADMIN.WEEKLY_SCHEDULE' | translate }} *</legend>
+    <div *ngFor="let row of days" class="day-row">
+      <label class="check">
+        <input type="checkbox" [name]="'day' + row.day" [(ngModel)]="row.enabled"> {{ dayName(row.day) }}
+      </label>
+      <ng-container *ngIf="row.enabled">
+        <label>{{ 'ADMIN.TIME_FROM' | translate }} <input type="time" [name]="'start' + row.day" [(ngModel)]="row.start"></label>
+        <label>{{ 'ADMIN.TIME_TO' | translate }} <input type="time" [name]="'end' + row.day" [(ngModel)]="row.end"></label>
+      </ng-container>
+    </div>
+    <small *ngIf="!scheduleIsValid">{{ 'ADMIN.SCHEDULE_HINT' | translate }}</small>
+  </fieldset>
+
+  <div class="fields three">
+    <label>
+      {{ 'ADMIN.START_DATE' | translate }} *
+      <input type="date" name="start_date" [(ngModel)]="form.start_date" required>
+    </label>
+    <label>
+      {{ 'ADMIN.END_DATE' | translate }}
+      <input type="date" name="end_date" [(ngModel)]="form.end_date" [min]="form.start_date ?? ''">
+    </label>
+    <label>
+      {{ 'ADMIN.CAPACITY' | translate }} *
+      <input type="number" name="capacity" [(ngModel)]="form.capacity" required min="1" max="1000">
+    </label>
+  </div>
+
+  <label class="check">
+    <input type="checkbox" name="is_active" [(ngModel)]="form.is_active"> {{ 'ADMIN.SHOW_GROUP' | translate }}
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" class="edu-button" [disabled]="groupForm.invalid || !scheduleIsValid || saving">{{ (saving ? 'ADMIN.SAVING' : 'ADMIN.SAVE_GROUP') | translate }}</button>
+    <button type="button" class="edu-button-outline" (click)="form = null">{{ 'ADMIN.CANCEL' | translate }}</button>
+  </div>
+</form>

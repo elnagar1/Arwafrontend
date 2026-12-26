@@ -17,7 +17,7 @@
     
     <div class="hero-buttons">
       <button class="edu-button" routerLink="/courses">{{ 'LANDING.START_LEARNING' | translate }}</button>
-      <a [href]="'https://wa.me/2' + settings['whatsapp_number']" target="_blank" class="edu-button-outline" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">{{ 'LANDING.SCHEDULE_TUTORING' | translate }}</a>
+      <a routerLink="/book" class="edu-button-outline" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">{{ 'LANDING.SCHEDULE_TUTORING' | translate }}</a>
     </div>
     
     <div class="students-joined">
@@ -131,7 +131,7 @@
       </div>
       <h3 style="font-size: 2.2rem; margin-bottom: 15px; color: var(--text-main); font-weight: 800;">{{ 'LANDING.FEATURE_1_TITLE' | translate }}</h3>
       <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.1rem; margin-bottom: 30px;">{{ 'LANDING.FEATURE_1_DESC' | translate }}</p>
-      <a [href]="'https://wa.me/2' + settings['whatsapp_number']" target="_blank" class="edu-button animate-pulse-glow" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 2rem;">{{ 'LANDING.BOOK_NOW' | translate }}</a>
+      <a routerLink="/book" class="edu-button animate-pulse-glow" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 2rem;">{{ 'LANDING.BOOK_NOW' | translate }}</a>
     </div>
   </div>
 

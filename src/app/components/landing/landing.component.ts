@@ -21,7 +21,6 @@ export class LandingComponent implements AfterViewInit, OnInit {
   private language = inject(LanguageService);
   
   settings: { [key: string]: string } = {
-    whatsapp_number: '01033466109',
     instructor_name_ar: 'أ. أروى عبد الرحمن',
     instructor_name_en: 'Ms. Arwa Abdulrahman',
     instructor_role_ar: 'أستاذة علوم الحاسب',

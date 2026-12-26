@@ -22,7 +22,7 @@
     <a routerLink="/textbook" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TEXTBOOK' | translate }}</a>
     <a routerLink="/glossary" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.GLOSSARY' | translate }}</a>
     <a routerLink="/tools" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TOOLS' | translate }}</a>
-    <a [href]="'https://wa.me/2' + whatsapp_number" target="_blank" class="edu-button book-btn" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.BOOK_SESSION' | translate }}</a>
+    <a routerLink="/book" class="edu-button book-btn" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.BOOK_SESSION' | translate }}</a>
     <button (click)="language.toggle()" class="edu-button-outline lang-btn" style="padding: 0.3rem 0.6rem; font-size: 0.85rem; min-width: auto;">
       {{ 'NAVBAR.LANG_TOGGLE' | translate }} 🌐
     </button>

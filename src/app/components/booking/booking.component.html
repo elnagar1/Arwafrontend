@@ -1,27 +1,118 @@
-<div style="max-width: 600px; margin: 80px auto; padding: 0 20px; text-align: center; animation: fadeIn 0.6s ease;">
-  <div class="glass-card" style="padding: 50px 30px; border-radius: 24px; border: 1px solid var(--border-light); box-shadow: var(--glass-shadow); position: relative; overflow: hidden; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);">
-    
-    <!-- WhatsApp Big Glowing Icon -->
-    <div style="width: 80px; height: 80px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); filter: drop-shadow(0 0 10px rgba(37, 211, 102, 0.3));">
-      <svg viewBox="0 0 24 24" style="width: 45px; height: 45px; fill: white;">
-        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97C16.388 1.968 13.918 1.94 11.99 1.94c-5.433 0-9.859 4.37-9.863 9.8-.001 1.77.476 3.498 1.381 5.01L2.49 20.31l3.15-.816zM17.47 14.86c-.3-.15-1.77-.875-2.04-.975-.27-.1-.47-.15-.67.15-.2.3-.77.975-.94 1.175-.17.2-.35.225-.65.075-1.205-.6-2.128-1.12-2.87-2.39-.19-.327-.19-.756-.12-1.03.14-.275.3-.65.45-.825.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.67-1.625-.92-2.225-.24-.58-.495-.5-.67-.51-.175-.01-.375-.01-.575-.01-.2 0-.525.075-.8 1.05-.275.975-.725 2.4-1.075 3.075-.35.675.05 1.03.4 1.25.3.19.67.425 1.025.65 1.975 1.275 3.65 1.625 4.8 1.8.85.125 1.6.075 2.125-.05.575-.138 1.775-.725 2.025-1.425.25-.7.25-1.3.175-1.425-.075-.125-.275-.2-.575-.35z"/>
-      </svg>
-    </div>
+<div class="booking-page">
+  <header class="page-header">
+    <h1>{{ 'BOOKING.TITLE' | translate }}</h1>
+    <p>{{ 'BOOKING.SUBTITLE' | translate }}</p>
+  </header>
 
-    <!-- Title & Text -->
-    <h2 style="font-size: 2.2rem; color: var(--text-main); font-weight: 800; margin-bottom: 15px;">{{ 'BOOKING.TITLE' | translate }}</h2>
-    <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.15rem; max-width: 480px; margin: 0 auto 40px;">
-      {{ 'BOOKING.SUBTITLE' | translate }}
+  <p *ngIf="status() === 'loading'" class="page-message">{{ 'BOOKING.LOADING' | translate }} ⏳</p>
+  <p *ngIf="status() === 'failed'" class="page-message" role="alert">{{ 'BOOKING.ERR_LOAD' | translate }}</p>
+  <p *ngIf="status() === 'ready' && groups().length === 0" class="page-message">{{ 'BOOKING.NO_GROUPS' | translate }}</p>
+
+  <div *ngIf="booked() as done" #successCard class="modern-card success-card" role="status">
+    <h2>✅ {{ 'BOOKING.SUCCESS_TITLE' | translate }}</h2>
+    <p><strong dir="auto">{{ language.pick(done.group.name, done.group.name_en) }}</strong></p>
+    <p>{{ dateText(done.date) }} · <bdi>{{ timeText(done) }}</bdi></p>
+    <p class="muted">{{ 'BOOKING.SUCCESS_DESC' | translate }}</p>
+  </div>
+
+  <div *ngIf="status() === 'ready' && groups().length > 0" class="booking-layout">
+    <!-- Calendar -->
+    <section class="modern-card calendar-card">
+      <div class="calendar-header">
+        <button type="button" class="month-btn" (click)="changeMonth(-1)" [disabled]="isFirstMonth()" [attr.aria-label]="'BOOKING.PREVIOUS_MONTH' | translate"><span class="arrow">‹</span></button>
+        <h2 aria-live="polite">{{ monthTitle() }}</h2>
+        <button type="button" class="month-btn" (click)="changeMonth(1)" [attr.aria-label]="'BOOKING.NEXT_MONTH' | translate"><span class="arrow">›</span></button>
+      </div>
+
+      <div class="calendar-grid">
+        <span *ngFor="let name of weekDays()" class="week-day">{{ name }}</span>
+        <ng-container *ngFor="let day of days()">
+          <span *ngIf="!day"></span>
+          <button *ngIf="day" type="button" class="day"
+                  [class.today]="day.date === today()"
+                  [class.selected]="day.date === selectedDate()"
+                  [class.has-sessions]="day.sessions.length > 0"
+                  [disabled]="day.sessions.length === 0"
+                  [attr.aria-label]="day.label"
+                  [attr.aria-pressed]="day.date === selectedDate()"
+                  (click)="selectDate(day.date)">
+            <span class="day-number">{{ day.number }}</span>
+            <span *ngFor="let session of day.sessions" class="chip" [class.full]="session.group.seats_left === 0"><b>{{ startText(session) }}</b> <bdi>{{ language.pick(session.group.name, session.group.name_en) }}</bdi></span>
+          </button>
+        </ng-container>
+      </div>
+    </section>
+
+    <!-- Sessions on the selected day -->
+    <section class="modern-card sessions-card">
+      <h2>{{ dateText(selectedDate()) }}</h2>
+      <p *ngIf="daySessions().length === 0" class="muted">{{ 'BOOKING.NO_SESSIONS' | translate }}</p>
+
+      <article *ngFor="let item of daySessions()" class="session" [class.chosen]="session()?.group?.id === item.group.id">
+        <h3 dir="auto">{{ language.pick(item.group.name, item.group.name_en) }}</h3>
+        <p>🕓 <bdi>{{ timeText(item) }}</bdi></p>
+        <p *ngIf="language.pick(item.group.details, item.group.details_en) as details" class="muted details" dir="auto">{{ details }}</p>
+        <div class="session-footer">
+          <span *ngIf="item.group.seats_left > 0" class="seats">{{ 'BOOKING.SEATS_LEFT' | translate: { count: item.group.seats_left } }}</span>
+          <span *ngIf="item.group.seats_left === 0" class="seats full">{{ 'BOOKING.FULL' | translate }}</span>
+          <button type="button" class="edu-button" [disabled]="item.group.seats_left === 0" (click)="chooseSession(item)">{{ 'BOOKING.CHOOSE' | translate }}</button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Student details -->
+  <section *ngIf="session() as chosen" #formCard class="modern-card form-card">
+    <h2>{{ 'BOOKING.FORM_TITLE' | translate }}</h2>
+    <p class="summary">
+      <strong dir="auto">{{ language.pick(chosen.group.name, chosen.group.name_en) }}</strong>
+      <span>{{ 'BOOKING.FIRST_SESSION' | translate }} {{ dateText(chosen.date) }} · <bdi>{{ timeText(chosen) }}</bdi></span>
     </p>
 
-    <!-- WhatsApp Action Button -->
-    <a href="https://wa.me/201033466109" target="_blank" class="edu-button" 
-       style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 1rem 2.5rem; font-size: 1.15rem; background: #25d366; border-color: #25d366; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2); transition: all 0.3s ease; font-weight: bold; border-radius: 30px;">
-      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: white;">
-        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
-      </svg>
-      {{ 'BOOKING.CHAT_NOW' | translate }}
-    </a>
+    <form #form="ngForm" (ngSubmit)="submit(form)" novalidate>
+      <div class="fields">
+        <label class="wide">
+          {{ 'BOOKING.STUDENT_NAME' | translate }} *
+          <input type="text" name="student_name" [(ngModel)]="student.student_name" #name="ngModel" required minlength="3" maxlength="255" autocomplete="name" dir="auto">
+          <small *ngIf="(submitted() && name.invalid) || rejectedFields().includes('student_name')">{{ 'BOOKING.ERR_NAME' | translate }}</small>
+        </label>
+        <label>
+          {{ 'BOOKING.STUDENT_PHONE' | translate }} *
+          <input type="tel" name="student_phone" [(ngModel)]="student.student_phone" #phone="ngModel" required maxlength="25" autocomplete="tel" placeholder="01XXXXXXXXX" dir="ltr">
+          <small *ngIf="(submitted() && phone.invalid) || rejectedFields().includes('student_phone')">{{ 'BOOKING.ERR_PHONE' | translate }}</small>
+        </label>
+        <label>
+          {{ 'BOOKING.PARENT_PHONE' | translate }} *
+          <input type="tel" name="parent_phone" [(ngModel)]="student.parent_phone" #parent="ngModel" required maxlength="25" autocomplete="off" placeholder="01XXXXXXXXX" dir="ltr">
+          <small *ngIf="(submitted() && parent.invalid) || rejectedFields().includes('parent_phone')">{{ 'BOOKING.ERR_PHONE' | translate }}</small>
+        </label>
+        <label>
+          {{ 'BOOKING.GRADE' | translate }} *
+          <select name="grade" [(ngModel)]="student.grade" #grade="ngModel" required>
+            <option value="" disabled>{{ 'BOOKING.CHOOSE_GRADE' | translate }}</option>
+            <option *ngFor="let key of grades" [value]="key">{{ 'GRADES.' + key | translate }}</option>
+          </select>
+          <small *ngIf="(submitted() && grade.invalid) || rejectedFields().includes('grade')">{{ 'BOOKING.ERR_REQUIRED' | translate }}</small>
+        </label>
+        <label>
+          {{ 'BOOKING.SCHOOL' | translate }} *
+          <input type="text" name="school" [(ngModel)]="student.school" #school="ngModel" required maxlength="255" dir="auto">
+          <small *ngIf="(submitted() && school.invalid) || rejectedFields().includes('school')">{{ 'BOOKING.ERR_REQUIRED' | translate }}</small>
+        </label>
+        <label class="wide">
+          {{ 'BOOKING.NOTES' | translate }}
+          <textarea name="notes" [(ngModel)]="student.notes" rows="3" maxlength="1000" dir="auto" [placeholder]="'BOOKING.NOTES_PLACEHOLDER' | translate"></textarea>
+        </label>
+      </div>
 
-  </div>
+      <p *ngIf="error()" class="form-error" role="alert">{{ error() | translate }}</p>
+      <button type="submit" class="edu-button" [disabled]="sending()">{{ (sending() ? 'BOOKING.SENDING' : 'BOOKING.CONFIRM') | translate }}</button>
+      <p class="muted privacy">{{ 'BOOKING.PRIVACY' | translate }}</p>
+    </form>
+  </section>
+
+  <p *ngIf="whatsappNumber()" class="contact">
+    {{ 'BOOKING.QUESTION' | translate }}
+    <a [href]="'https://wa.me/2' + whatsappNumber()" target="_blank" rel="noopener">{{ 'BOOKING.CHAT_NOW' | translate }}</a>
+  </p>
 </div>

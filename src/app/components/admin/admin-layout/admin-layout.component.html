@@ -34,6 +34,18 @@
          class="sidebar-link">
         <span>📹</span> {{ 'ADMIN.NAV_VIDEOS' | translate }}
       </a>
+      <a routerLink="/admin/groups" 
+         routerLinkActive="active-admin-link"
+         (click)="isSidebarOpen = false"
+         class="sidebar-link">
+        <span>👥</span> {{ 'ADMIN.NAV_GROUPS' | translate }}
+      </a>
+      <a routerLink="/admin/bookings" 
+         routerLinkActive="active-admin-link"
+         (click)="isSidebarOpen = false"
+         class="sidebar-link">
+        <span>🗓️</span> {{ 'ADMIN.NAV_BOOKINGS' | translate }}
+      </a>
       <a routerLink="/admin/settings" 
          routerLinkActive="active-admin-link"
          (click)="isSidebarOpen = false"

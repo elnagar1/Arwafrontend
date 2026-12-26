@@ -1,0 +1,38 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+select {
+  margin-inline-start: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: white;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.muted {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.notes {
+  max-width: 280px;
+  margin-top: 6px;
+  white-space: pre-line;
+}
+
+.badge.pending {
+  background: rgba(250, 204, 21, 0.15);
+  color: var(--accent-yellow);
+}
+
+.badge.cancelled {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
