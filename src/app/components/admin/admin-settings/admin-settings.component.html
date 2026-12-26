@@ -1,66 +1,66 @@
 <div class="admin-container">
   <div style="margin-bottom: 30px;">
-    <h2 style="color: var(--primary-indigo); font-size: 2rem;">الإعدادات العامة ⚙️</h2>
-    <p style="color: var(--text-secondary);">تعديل بيانات الموقع الأساسية كالأرقام والصور والأسماء باللغتين.</p>
+    <h2 style="color: var(--primary-indigo); font-size: 2rem;">{{ 'ADMIN.NAV_SETTINGS' | translate }} ⚙️</h2>
+    <p style="color: var(--text-secondary);">{{ 'ADMIN.SETTINGS_DESC' | translate }}</p>
   </div>
 
   <div *ngIf="loading" style="text-align: center; padding: 30px;">
-    <span style="font-size: 2rem; color: var(--primary-blue);">جاري التحميل... ⏳</span>
+    <span style="font-size: 2rem; color: var(--primary-blue);">{{ 'ADMIN.LOADING' | translate }} ⏳</span>
   </div>
 
   <div *ngIf="!loading" class="modern-card" style="padding: 30px; max-width: 800px;">
     <form (ngSubmit)="saveSettings()" #settingsForm="ngForm">
       
-      <div class="form-section-title">بيانات التواصل</div>
+      <div class="form-section-title">{{ 'ADMIN.CONTACT' | translate }}</div>
       <div class="form-group">
-        <label>رقم الواتساب (للحجز والتواصل)</label>
-        <input type="text" name="whatsapp_number" [(ngModel)]="settings['whatsapp_number']" class="form-control" placeholder="010...">
+        <label>{{ 'ADMIN.WHATSAPP' | translate }}</label>
+        <input type="text" name="whatsapp_number" [(ngModel)]="settings['whatsapp_number']" class="form-control" placeholder="010..." dir="ltr">
       </div>
 
-      <div class="form-section-title">بيانات المعلمة (عربي)</div>
+      <div class="form-section-title">{{ 'ADMIN.INSTRUCTOR_AR' | translate }}</div>
       <div class="form-group">
-        <label>اسم المعلمة</label>
+        <label>{{ 'ADMIN.NAME_AR' | translate }}</label>
         <input type="text" name="instructor_name_ar" [(ngModel)]="settings['instructor_name_ar']" class="form-control" dir="rtl">
       </div>
       
       <div class="form-group">
-        <label>المسمى الوظيفي</label>
+        <label>{{ 'ADMIN.ROLE_AR' | translate }}</label>
         <input type="text" name="instructor_role_ar" [(ngModel)]="settings['instructor_role_ar']" class="form-control" dir="rtl">
       </div>
 
       <div class="form-group">
-        <label>النبذة التعريفية (Bio)</label>
+        <label>{{ 'ADMIN.BIO_AR' | translate }}</label>
         <textarea name="instructor_bio_ar" [(ngModel)]="settings['instructor_bio_ar']" class="form-control" rows="4" dir="rtl"></textarea>
       </div>
 
-      <div class="form-section-title">بيانات المعلمة (English)</div>
+      <div class="form-section-title">{{ 'ADMIN.INSTRUCTOR_EN' | translate }}</div>
       <div class="form-group">
-        <label>Instructor Name</label>
+        <label>{{ 'ADMIN.NAME_EN' | translate }}</label>
         <input type="text" name="instructor_name_en" [(ngModel)]="settings['instructor_name_en']" class="form-control" dir="ltr">
       </div>
       
       <div class="form-group">
-        <label>Instructor Role</label>
+        <label>{{ 'ADMIN.ROLE_EN' | translate }}</label>
         <input type="text" name="instructor_role_en" [(ngModel)]="settings['instructor_role_en']" class="form-control" dir="ltr">
       </div>
 
       <div class="form-group">
-        <label>Instructor Bio</label>
+        <label>{{ 'ADMIN.BIO_EN' | translate }}</label>
         <textarea name="instructor_bio_en" [(ngModel)]="settings['instructor_bio_en']" class="form-control" rows="4" dir="ltr"></textarea>
       </div>
 
-      <div class="form-section-title">صورة المعلمة</div>
+      <div class="form-section-title">{{ 'ADMIN.PHOTO' | translate }}</div>
       <div class="form-group">
-        <label>رابط الصورة الشخصية</label>
+        <label>{{ 'ADMIN.PHOTO_URL' | translate }}</label>
         <input type="url" name="instructor_image_url" [(ngModel)]="settings['instructor_image_url']" class="form-control" placeholder="https://..." dir="ltr">
         <div style="margin-top: 10px;" *ngIf="settings['instructor_image_url']">
-          <img [src]="settings['instructor_image_url']" alt="Preview" style="max-width: 150px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          <img [src]="settings['instructor_image_url']" [alt]="'ADMIN.PREVIEW' | translate" style="max-width: 150px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         </div>
       </div>
 
-      <div style="margin-top: 30px; text-align: left;">
+      <div style="margin-top: 30px; text-align: end;">
         <button type="submit" class="edu-button" [disabled]="saving" style="padding: 12px 35px; font-size: 1.1rem;">
-          {{ saving ? 'جاري الحفظ...' : 'حفظ الإعدادات ✔️' }}
+          {{ (saving ? 'ADMIN.SAVING' : 'ADMIN.SAVE_SETTINGS') | translate }}
         </button>
       </div>
 

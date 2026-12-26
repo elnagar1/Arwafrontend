@@ -2,18 +2,20 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-admin-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-settings.component.html',
   styleUrl: './admin-settings.component.css'
 })
 export class AdminSettingsComponent implements OnInit {
   private http = inject(HttpClient);
+  private translate = inject(TranslateService);
 
   settings: { [key: string]: string } = {
     whatsapp_number: '',
@@ -38,7 +40,7 @@ export class AdminSettingsComponent implements OnInit {
       },
       error: (err) => {
         console.error(err);
-        alert('حدث خطأ أثناء تحميل الإعدادات');
+        alert(this.translate.instant('ADMIN.ERR_LOAD_SETTINGS'));
         this.loading = false;
       }
     });
@@ -49,12 +51,12 @@ export class AdminSettingsComponent implements OnInit {
     this.http.post(`${environment.apiUrl}/settings`, this.settings).subscribe({
       next: () => {
         this.saving = false;
-        alert('تم حفظ الإعدادات بنجاح! ستظهر التحديثات في الموقع مباشرة.');
+        alert(this.translate.instant('ADMIN.SETTINGS_SAVED'));
       },
       error: (err) => {
         console.error(err);
         this.saving = false;
-        alert('حدث خطأ أثناء الحفظ');
+        alert(this.translate.instant('ADMIN.ERR_SAVE'));
       }
     });
   }

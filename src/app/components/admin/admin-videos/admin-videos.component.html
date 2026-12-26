@@ -1,48 +1,48 @@
 <div class="admin-container">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-    <h2 style="color: var(--primary-indigo); font-size: 2rem;">إدارة الفيديوهات والدروس</h2>
-    <button class="edu-button" (click)="openForm()">+ إضافة درس جديد</button>
+    <h2 style="color: var(--primary-indigo); font-size: 2rem;">{{ 'ADMIN.VIDEOS_TITLE' | translate }}</h2>
+    <button class="edu-button" (click)="openForm()">+ {{ 'ADMIN.ADD_LESSON' | translate }}</button>
   </div>
 
   <!-- Loading State -->
   <div *ngIf="loading" style="text-align: center; padding: 30px;">
-    <span style="font-size: 2rem; color: var(--primary-blue);">جاري التحميل... ⏳</span>
+    <span style="font-size: 2rem; color: var(--primary-blue);">{{ 'ADMIN.LOADING' | translate }} ⏳</span>
   </div>
 
   <!-- Videos Table -->
   <div *ngIf="!loading && !showForm" class="modern-card" style="padding: 20px; overflow-x: auto;">
-    <table style="width: 100%; border-collapse: collapse; text-align: right;">
+    <table style="width: 100%; border-collapse: collapse; text-align: start;">
       <thead>
         <tr style="border-bottom: 2px solid var(--border-light); color: var(--text-secondary);">
-          <th style="padding: 15px;">الدرس</th>
-          <th style="padding: 15px;">الكورس</th>
-          <th style="padding: 15px;">الحالة</th>
-          <th style="padding: 15px;">المرفقات</th>
-          <th style="padding: 15px; text-align: center;">إجراءات</th>
+          <th style="padding: 15px;">{{ 'ADMIN.LESSON' | translate }}</th>
+          <th style="padding: 15px;">{{ 'ADMIN.COURSE' | translate }}</th>
+          <th style="padding: 15px;">{{ 'ADMIN.STATUS' | translate }}</th>
+          <th style="padding: 15px;">{{ 'ADMIN.ATTACHMENTS' | translate }}</th>
+          <th style="padding: 15px; text-align: center;">{{ 'ADMIN.ACTIONS' | translate }}</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let video of videos" style="border-bottom: 1px solid var(--border-light); transition: background 0.2s;" onmouseover="this.style.background='rgba(37,99,235,0.02)'" onmouseout="this.style.background='transparent'">
-          <td style="padding: 15px; font-weight: bold; color: var(--text-main);">{{ video.title }}</td>
-          <td style="padding: 15px; color: var(--text-secondary);">{{ video.course?.title || 'عام' }}</td>
+          <td style="padding: 15px; font-weight: bold; color: var(--text-main);"><span dir="auto">{{ language.pick(video.title, video.title_en) }}</span></td>
+          <td style="padding: 15px; color: var(--text-secondary);">{{ language.pick(video.course?.title, video.course?.title_en) || ('ADMIN.GENERAL' | translate) }}</td>
           <td style="padding: 15px;">
-            <span *ngIf="video.is_locked" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem;">🔒 مقفل</span>
-            <span *ngIf="!video.is_locked" style="background: rgba(34, 197, 94, 0.1); color: #22c55e; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem;">✅ متاح</span>
+            <span *ngIf="video.is_locked" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem;">🔒 {{ 'ADMIN.LOCKED' | translate }}</span>
+            <span *ngIf="!video.is_locked" style="background: rgba(34, 197, 94, 0.1); color: #22c55e; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem;">✅ {{ 'ADMIN.AVAILABLE' | translate }}</span>
           </td>
           <td style="padding: 15px;">
-            <span *ngIf="video.notes_url" title="مذكرة">📄</span>
-            <span *ngIf="video.quiz_url" title="اختبار">✍️</span>
+            <span *ngIf="video.notes_url" [title]="'ADMIN.NOTES' | translate">📄</span>
+            <span *ngIf="video.quiz_url" [title]="'ADMIN.QUIZ' | translate">✍️</span>
           </td>
           <td style="padding: 15px; text-align: center;">
-            <button class="action-btn edit-btn" (click)="editVideo(video)">تعديل ✏️</button>
-            <button class="action-btn delete-btn" (click)="deleteVideo(video.id)">حذف 🗑️</button>
+            <button class="action-btn edit-btn" (click)="editVideo(video)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
+            <button class="action-btn delete-btn" (click)="deleteVideo(video.id)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
           </td>
         </tr>
       </tbody>
     </table>
     
     <div *ngIf="videos.length === 0" style="text-align: center; padding: 40px; color: var(--text-secondary);">
-      لا توجد فيديوهات مضافة بعد.
+      {{ 'ADMIN.NO_VIDEOS' | translate }}
     </div>
   </div>
 
@@ -50,53 +50,64 @@
   <div *ngIf="showForm" class="modern-card" style="padding: 30px; max-width: 800px; margin: 0 auto;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
       <h3 style="color: var(--primary-blue); font-size: 1.5rem;">
-        {{ isEditing ? 'تعديل الدرس' : 'إضافة درس جديد' }}
+        {{ (isEditing ? 'ADMIN.EDIT_LESSON' : 'ADMIN.ADD_LESSON') | translate }}
       </h3>
-      <button class="edu-button-outline" (click)="closeForm()" style="padding: 5px 15px;">إلغاء ✕</button>
+      <button class="edu-button-outline" (click)="closeForm()" style="padding: 5px 15px;">{{ 'ADMIN.CANCEL' | translate }} ✕</button>
     </div>
 
     <form (ngSubmit)="saveVideo()" #videoForm="ngForm">
       
       <div class="form-group">
-        <label>عنوان الدرس *</label>
-        <input type="text" name="title" [(ngModel)]="currentVideo.title" required class="form-control" placeholder="مثال: الدرس الأول: مقدمة...">
+        <label>{{ 'ADMIN.LESSON_TITLE_AR' | translate }} *</label>
+        <input type="text" name="title" [(ngModel)]="currentVideo.title" required class="form-control" dir="rtl" [placeholder]="'ADMIN.TITLE_PH' | translate">
       </div>
 
       <div class="form-group">
-        <label>الكورس *</label>
+        <label>{{ 'ADMIN.LESSON_TITLE_EN' | translate }}</label>
+        <input type="text" name="title_en" [(ngModel)]="currentVideo.title_en" class="form-control" dir="ltr" placeholder="e.g. Lesson 1: Introduction...">
+        <small style="color: var(--text-secondary);">{{ 'ADMIN.ENGLISH_HINT' | translate }}</small>
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'ADMIN.COURSE' | translate }} *</label>
         <select name="course_id" [(ngModel)]="currentVideo.course_id" required class="form-control">
-          <option *ngFor="let c of courses" [value]="c.id">{{ c.title }}</option>
+          <option *ngFor="let c of courses" [value]="c.id">{{ language.pick(c.title, c.title_en) }}</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label>رابط يوتيوب *</label>
-        <input type="url" name="youtube_url" [(ngModel)]="currentVideo.youtube_url" required class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+        <label>{{ 'ADMIN.YOUTUBE' | translate }} *</label>
+        <input type="url" dir="ltr" name="youtube_url" [(ngModel)]="currentVideo.youtube_url" required class="form-control" placeholder="https://www.youtube.com/watch?v=...">
       </div>
       
       <div class="form-group">
-        <label>الوصف</label>
-        <textarea name="description" [(ngModel)]="currentVideo.description" class="form-control" rows="3" placeholder="وصف محتوى الدرس..."></textarea>
+        <label>{{ 'ADMIN.DESCRIPTION_AR' | translate }}</label>
+        <textarea name="description" [(ngModel)]="currentVideo.description" class="form-control" rows="3" dir="rtl" [placeholder]="'ADMIN.DESCRIPTION_PH' | translate"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'ADMIN.DESCRIPTION_EN' | translate }}</label>
+        <textarea name="description_en" [(ngModel)]="currentVideo.description_en" class="form-control" rows="3" dir="ltr" placeholder="What the lesson covers..."></textarea>
       </div>
 
       <div style="display: flex; gap: 20px;">
         <div class="form-group" style="flex: 1;">
-          <label>رابط المذكرة (PDF)</label>
-          <input type="url" name="notes_url" [(ngModel)]="currentVideo.notes_url" class="form-control" placeholder="رابط Google Drive للمذكرة">
+          <label>{{ 'ADMIN.NOTES_URL' | translate }}</label>
+          <input type="url" dir="ltr" name="notes_url" [(ngModel)]="currentVideo.notes_url" class="form-control" [placeholder]="'ADMIN.NOTES_PH' | translate">
         </div>
         <div class="form-group" style="flex: 1;">
-          <label>رابط الاختبار (Form)</label>
-          <input type="url" name="quiz_url" [(ngModel)]="currentVideo.quiz_url" class="form-control" placeholder="رابط Google Form">
+          <label>{{ 'ADMIN.QUIZ_URL' | translate }}</label>
+          <input type="url" dir="ltr" name="quiz_url" [(ngModel)]="currentVideo.quiz_url" class="form-control" [placeholder]="'ADMIN.QUIZ_PH' | translate">
         </div>
       </div>
 
       <div style="display: flex; gap: 20px;">
         <div class="form-group" style="flex: 1;">
-          <label>متاح من تاريخ (اختياري)</label>
+          <label>{{ 'ADMIN.FROM' | translate }}</label>
           <input type="datetime-local" name="available_from" [(ngModel)]="currentVideo.available_from" class="form-control">
         </div>
         <div class="form-group" style="flex: 1;">
-          <label>متاح حتى تاريخ (اختياري)</label>
+          <label>{{ 'ADMIN.UNTIL' | translate }}</label>
           <input type="datetime-local" name="available_until" [(ngModel)]="currentVideo.available_until" class="form-control">
         </div>
       </div>
@@ -104,13 +115,13 @@
       <div class="form-group" style="background: rgba(239, 68, 68, 0.05); padding: 15px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.2); display: flex; align-items: center; gap: 10px;">
         <input type="checkbox" id="is_locked" name="is_locked" [(ngModel)]="currentVideo.is_locked" style="width: 20px; height: 20px;">
         <label for="is_locked" style="margin: 0; color: #ef4444; font-weight: bold; cursor: pointer;">
-          قفل الدرس (إخفاء الفيديو عن الطلاب تماماً) 🔒
+          {{ 'ADMIN.LOCK' | translate }} 🔒
         </label>
       </div>
 
-      <div style="margin-top: 30px; text-align: left;">
+      <div style="margin-top: 30px; text-align: end;">
         <button type="submit" class="edu-button" [disabled]="!videoForm.form.valid || saving" style="padding: 10px 30px;">
-          {{ saving ? 'جاري الحفظ...' : 'حفظ التعديلات ✔️' }}
+          {{ (saving ? 'ADMIN.SAVING' : 'ADMIN.SAVE_CHANGES') | translate }}
         </button>
       </div>
 

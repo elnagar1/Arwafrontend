@@ -1,10 +1,11 @@
 import { Component, AfterViewInit, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { TranslatePipe, TranslateDirective, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateDirective } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 
 import { environment } from '../../../environments/environment';
+import { LanguageService } from '../../i18n/language.service';
 
 declare var AOS: any;
 
@@ -17,7 +18,7 @@ declare var AOS: any;
 })
 export class LandingComponent implements AfterViewInit, OnInit {
   private http = inject(HttpClient);
-  private translate = inject(TranslateService);
+  private language = inject(LanguageService);
   
   settings: { [key: string]: string } = {
     whatsapp_number: '01033466109',
@@ -25,21 +26,19 @@ export class LandingComponent implements AfterViewInit, OnInit {
     instructor_name_en: 'Ms. Arwa Abdulrahman',
     instructor_role_ar: 'أستاذة علوم الحاسب',
     instructor_role_en: 'Computer Science Instructor',
-    instructor_bio_ar: 'جاري التحميل...',
-    instructor_bio_en: 'Loading...',
     instructor_image_url: 'assets/arwa_profile.jpg'
   };
 
   get localizedName() {
-    return this.settings[`instructor_name_${this.translate.currentLang() || 'ar'}`];
+    return this.language.pick(this.settings['instructor_name_ar'], this.settings['instructor_name_en']);
   }
 
   get localizedRole() {
-    return this.settings[`instructor_role_${this.translate.currentLang() || 'ar'}`];
+    return this.language.pick(this.settings['instructor_role_ar'], this.settings['instructor_role_en']);
   }
 
   get localizedBio() {
-    return this.settings[`instructor_bio_${this.translate.currentLang() || 'ar'}`];
+    return this.language.pick(this.settings['instructor_bio_ar'], this.settings['instructor_bio_en']);
   }
 
   ngOnInit() {

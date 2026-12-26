@@ -1,15 +1,15 @@
-<form class="modern-card login-card" dir="rtl" (ngSubmit)="submit()" #loginForm="ngForm">
-  <h2>تسجيل دخول الأدمن 🔐</h2>
+<form class="modern-card login-card" (ngSubmit)="submit()" #loginForm="ngForm">
+  <h2>{{ 'ADMIN.LOGIN_TITLE' | translate }} 🔐</h2>
 
-  <label for="username">اسم المستخدم</label>
+  <label for="username">{{ 'ADMIN.USERNAME' | translate }}</label>
   <input id="username" type="text" name="username" [(ngModel)]="username" required autocomplete="username" dir="ltr">
 
-  <label for="password">كلمة المرور</label>
+  <label for="password">{{ 'ADMIN.PASSWORD' | translate }}</label>
   <input id="password" type="password" name="password" [(ngModel)]="password" required autocomplete="current-password" dir="ltr">
 
-  <p class="login-error" role="alert" *ngIf="error">{{ error }}</p>
+  <p class="login-error" role="alert" *ngIf="error">{{ error | translate }}</p>
 
   <button type="submit" class="edu-button" [disabled]="loginForm.invalid || loading">
-    {{ loading ? 'جاري الدخول...' : 'دخول' }}
+    {{ (loading ? 'ADMIN.LOGGING_IN' : 'ADMIN.LOGIN') | translate }}
   </button>
 </form>

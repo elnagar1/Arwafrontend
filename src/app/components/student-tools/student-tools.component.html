@@ -1,4 +1,4 @@
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: 80vh;" dir="auto">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: 80vh;">
   
   <div style="text-align: center; margin-bottom: 50px;">
     <h1 style="color: var(--primary-indigo); font-size: 2.5rem; margin-bottom: 10px;">{{ 'TOOLS.TITLE' | translate }}</h1>
@@ -27,31 +27,31 @@
   </div>
 
   <!-- Tab Content: Number Systems Converter -->
-  <div *ngIf="activeTab === 'converter'" class="modern-card" style="padding: 40px; max-width: 900px; margin: 0 auto;" dir="auto">
+  <div *ngIf="activeTab === 'converter'" class="modern-card" style="padding: 40px; max-width: 900px; margin: 0 auto;">
     <h2 style="color: var(--primary-blue); margin-bottom: 10px; text-align: center;">{{ 'TOOLS.CONV_TITLE' | translate }}</h2>
-    <p style="color: var(--text-secondary); margin-bottom: 40px; text-align: center;">جرب إدخال الأرقام أو اضغط مباشرة على البتات لتشغيلها وإيقافها ومشاهدة التحويل الرياضي.</p>
+    <p style="color: var(--text-secondary); margin-bottom: 40px; text-align: center;">{{ 'TOOLS.CONV_HINT' | translate }}</p>
     
     <!-- Three column inputs grid -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px;">
       
       <!-- Decimal Input -->
-      <div style="text-align: right;">
-        <label style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-main);">{{ 'TOOLS.CONV_DECIMAL' | translate }} (Base 10)</label>
-        <input type="number" [(ngModel)]="decimalValue" (ngModelChange)="onDecimalChange()" min="0" max="255" placeholder="0" 
+      <div style="text-align: start;">
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-main);">{{ 'TOOLS.CONV_DECIMAL' | translate }} ({{ 'TOOLS.BASE' | translate: { base: 10 } }})</label>
+        <input type="number" dir="ltr" [(ngModel)]="decimalValue" (ngModelChange)="onDecimalChange()" min="0" max="255" placeholder="0" 
                style="width: 100%; padding: 12px 15px; font-size: 1.2rem; border: 2px solid var(--border-light); border-radius: 12px; outline: none; font-family: monospace; background: rgba(255,255,255,0.05); color: var(--text-main);">
       </div>
 
       <!-- Binary Input -->
-      <div style="text-align: right;">
-        <label style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-main);">{{ 'TOOLS.CONV_BINARY' | translate }} (Base 2)</label>
-        <input type="text" [(ngModel)]="binaryValue" (ngModelChange)="onBinaryChange()" maxlength="8" placeholder="00000000" 
+      <div style="text-align: start;">
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-main);">{{ 'TOOLS.CONV_BINARY' | translate }} ({{ 'TOOLS.BASE' | translate: { base: 2 } }})</label>
+        <input type="text" dir="ltr" [(ngModel)]="binaryValue" (ngModelChange)="onBinaryChange()" maxlength="8" placeholder="00000000" 
                style="width: 100%; padding: 12px 15px; font-size: 1.2rem; border: 2px solid var(--border-light); border-radius: 12px; outline: none; font-family: monospace; background: rgba(255,255,255,0.05); color: var(--text-main);">
       </div>
 
       <!-- Hexadecimal Input -->
-      <div style="text-align: right;">
-        <label style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-main);">{{ 'TOOLS.CONV_HEXADECIMAL' | translate }} (Base 16)</label>
-        <input type="text" [(ngModel)]="hexValue" (ngModelChange)="onHexChange()" maxlength="2" placeholder="00" 
+      <div style="text-align: start;">
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-main);">{{ 'TOOLS.CONV_HEXADECIMAL' | translate }} ({{ 'TOOLS.BASE' | translate: { base: 16 } }})</label>
+        <input type="text" dir="ltr" [(ngModel)]="hexValue" (ngModelChange)="onHexChange()" maxlength="2" placeholder="00" 
                style="width: 100%; padding: 12px 15px; font-size: 1.2rem; border: 2px solid var(--border-light); border-radius: 12px; outline: none; font-family: monospace; background: rgba(255,255,255,0.05); color: var(--text-main);">
       </div>
 
@@ -59,7 +59,7 @@
 
     <!-- Interactive 8-Bit Board -->
     <div style="border-top: 1px solid var(--border-light); padding-top: 30px; margin-bottom: 30px;">
-      <h3 style="color: var(--text-main); margin-bottom: 20px; font-size: 1.25rem; text-align: center;">{{ 'TOOLS.CONV_BIT_BOARD' | translate }}</h3>
+      <h3 style="color: var(--text-main); margin-bottom: 20px; font-size: 1.25rem; text-align: center;">{{ 'TOOLS.CONV_BIT_BOARD' | translate }} <bdi>(8-Bit Board)</bdi></h3>
       
       <div class="bit-board" dir="ltr">
         <div *ngFor="let bit of bits; let i = index" class="bit-column">
@@ -72,8 +72,8 @@
     </div>
 
     <!-- Mathematical Formula / Step-by-Step Explanation -->
-    <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 25px; font-family: monospace; font-size: 1.05rem; text-align: center; box-shadow: var(--glass-shadow);">
-      <span style="color: var(--text-secondary); font-weight: bold; display: block; margin-bottom: 12px;">المعادلة الحسابية (Decimal Calculation)</span>
+    <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 25px; font-family: var(--font-mono); font-size: 1.05rem; text-align: center; box-shadow: var(--glass-shadow);">
+      <span style="color: var(--text-secondary); font-weight: bold; display: block; margin-bottom: 12px;">{{ 'TOOLS.FORMULA' | translate }}</span>
       <span style="font-weight: bold; color: var(--primary-indigo); font-size: 1.2rem; line-height: 1.6; display: inline-block;" dir="ltr">
         (<span *ngFor="let bit of bits; let i = index">
           <span [style.color]="bit === 1 ? 'var(--primary-indigo)' : '#94a3b8'">{{ bit }} &times; {{ bitWeights[i] }}</span>
@@ -101,9 +101,9 @@
       </div>
 
       <!-- Explanatory Subtitle -->
-      <div style="background: var(--bg-card); border-radius: 12px; padding: 15px; max-width: 600px; margin: 0 auto 30px; border-left: 4px solid var(--accent-orange);">
+      <div style="background: var(--bg-card); border-radius: 12px; padding: 15px; max-width: 600px; margin: 0 auto 30px; border-inline-start: 4px solid var(--accent-orange);">
         <strong style="color: var(--text-main);">{{ selectedGate }}:</strong> 
-        <span style="color: var(--text-secondary); margin-left: 5px;">{{ 'TOOLS.GATES_EXPLAIN_' + selectedGate | translate }}</span>
+        <span style="color: var(--text-secondary); margin-inline-start: 5px;">{{ 'TOOLS.GATES_EXPLAIN_' + selectedGate | translate }}</span>
       </div>
 
       <!-- Simulator Board Area -->
@@ -239,14 +239,14 @@
 
         <!-- Real-Time Truth Table -->
         <div class="table-card">
-          <h3 style="color: var(--text-main); margin-top: 0; margin-bottom: 15px;">جدول الحقيقة (Truth Table)</h3>
+          <h3 style="color: var(--text-main); margin-top: 0; margin-bottom: 15px;">{{ 'TOOLS.TRUTH_TABLE' | translate }}</h3>
           
           <table class="styled-table">
             <thead>
               <tr>
                 <th>A</th>
                 <th *ngIf="selectedGate !== 'NOT'">B</th>
-                <th>Out</th>
+                <th>{{ 'TOOLS.OUTPUT' | translate }}</th>
               </tr>
             </thead>
             <tbody>
@@ -265,7 +265,7 @@
   </div>
 
   <!-- Tab Content: Compiler -->
-  <div *ngIf="activeTab === 'compiler'" class="modern-card" style="padding: 20px; text-align: right;">
+  <div *ngIf="activeTab === 'compiler'" class="modern-card" style="padding: 20px; text-align: start;">
     <h2 style="color: var(--primary-indigo); margin-bottom: 15px;">{{ 'TOOLS.COMPILER_TITLE' | translate }}</h2>
     <p style="color: var(--text-secondary); margin-bottom: 20px;">{{ 'TOOLS.COMPILER_DESC' | translate }}</p>
     

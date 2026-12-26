@@ -2,19 +2,24 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment';
+import { LanguageService } from '../../../i18n/language.service';
 
 interface Course {
   id: number;
   title: string;
+  title_en?: string;
 }
 
 interface Video {
   id?: number;
   course_id: number;
   title: string;
+  title_en?: string;
   description?: string;
+  description_en?: string;
   youtube_url: string;
   notes_url?: string;
   quiz_url?: string;
@@ -27,12 +32,14 @@ interface Video {
 @Component({
   selector: 'app-admin-videos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-videos.component.html',
   styleUrl: './admin-videos.component.css'
 })
 export class AdminVideosComponent implements OnInit {
   private http = inject(HttpClient);
+  private translate = inject(TranslateService);
+  language = inject(LanguageService);
 
   videos: Video[] = [];
   courses: Course[] = [];
@@ -63,7 +70,7 @@ export class AdminVideosComponent implements OnInit {
         },
         error: (err) => {
           console.error(err);
-          alert('حدث خطأ أثناء جلب البيانات');
+          alert(this.translate.instant('ADMIN.ERR_LOAD'));
           this.loading = false;
         }
       });
@@ -109,12 +116,12 @@ export class AdminVideosComponent implements OnInit {
             this.saving = false;
             this.showForm = false;
             this.fetchData();
-            alert('تم تعديل الدرس بنجاح!');
+            alert(this.translate.instant('ADMIN.LESSON_UPDATED'));
           },
           error: (err) => {
             this.saving = false;
             console.error(err);
-            alert('حدث خطأ أثناء الحفظ');
+            alert(this.translate.instant('ADMIN.ERR_SAVE'));
           }
         });
     } else {
@@ -125,12 +132,12 @@ export class AdminVideosComponent implements OnInit {
             this.saving = false;
             this.showForm = false;
             this.fetchData();
-            alert('تمت إضافة الدرس بنجاح!');
+            alert(this.translate.instant('ADMIN.LESSON_ADDED'));
           },
           error: (err) => {
             this.saving = false;
             console.error(err);
-            alert('حدث خطأ أثناء الحفظ');
+            alert(this.translate.instant('ADMIN.ERR_SAVE'));
           }
         });
     }
@@ -139,16 +146,16 @@ export class AdminVideosComponent implements OnInit {
   deleteVideo(id?: number) {
     if (!id) return;
     
-    if (confirm('هل أنت متأكد من حذف هذا الدرس بشكل نهائي؟')) {
+    if (confirm(this.translate.instant('ADMIN.CONFIRM_DELETE'))) {
       this.http.delete(`${environment.apiUrl}/videos/${id}`)
         .subscribe({
           next: () => {
             this.fetchData();
-            alert('تم الحذف بنجاح!');
+            alert(this.translate.instant('ADMIN.LESSON_DELETED'));
           },
           error: (err) => {
             console.error(err);
-            alert('حدث خطأ أثناء الحذف');
+            alert(this.translate.instant('ADMIN.ERR_DELETE'));
           }
         });
     }
@@ -158,8 +165,10 @@ export class AdminVideosComponent implements OnInit {
     return {
       course_id: 0,
       title: '',
+      title_en: '',
       youtube_url: '',
       description: '',
+      description_en: '',
       notes_url: '',
       quiz_url: '',
       available_from: '',

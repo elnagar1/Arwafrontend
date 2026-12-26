@@ -30,12 +30,12 @@
 .admin-sidebar {
   width: 250px;
   background: rgba(30, 41, 59, 0.95);
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.1);
   padding: 20px;
   display: flex;
   flex-direction: column;
   z-index: 1001;
-  transition: transform 0.3s ease;
+  transition: inset-inline-start 0.3s ease;
 }
 
 .sidebar-logo {
@@ -68,7 +68,7 @@
   background: rgba(37, 99, 235, 0.2) !important;
   color: white !important;
   font-weight: bold;
-  border-right: 3px solid var(--primary-blue);
+  border-inline-start: 3px solid var(--primary-blue);
 }
 
 .disabled-link {
@@ -130,25 +130,11 @@
     position: fixed;
     top: 0;
     bottom: 0;
-    right: -250px; /* Hidden by default in RTL */
-    transform: translateX(100%);
-  }
-  
-  /* LTR fallback if direction changes */
-  [dir="ltr"] .admin-sidebar {
-    right: auto;
-    left: -250px;
-    transform: translateX(-100%);
+    inset-inline-start: -250px; /* Off screen until opened, on the reading side */
   }
   
   .admin-sidebar.open {
-    transform: translateX(0);
-    right: 0;
-  }
-  
-  [dir="ltr"] .admin-sidebar.open {
-    transform: translateX(0);
-    left: 0;
+    inset-inline-start: 0;
   }
   
   .sidebar-logo {

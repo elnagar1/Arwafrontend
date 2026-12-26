@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   /* Edu-Tech Theme Variables */
@@ -14,8 +14,9 @@
   --glass-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
   --glass-shadow-hover: 0 30px 60px -15px rgba(99, 102, 241, 0.3);
   
-  --font-sans: 'Outfit', sans-serif;
-  --font-mono: 'Fira Code', monospace;
+  /* Outfit and Fira Code have no Arabic letters; Cairo supplies them. */
+  --font-sans: 'Outfit', 'Cairo', sans-serif;
+  --font-mono: 'Fira Code', 'Cairo', monospace;
 }
 
 * {
@@ -49,6 +50,11 @@ body::before {
   background-size: 30px 30px, 100% 100%, 100% 100%;
   z-index: -1;
   pointer-events: none;
+}
+
+/* Arabic letters join up, so letter-spacing breaks words apart. */
+html[lang="ar"] * {
+  letter-spacing: normal !important;
 }
 
 h1, h2, h3, h4, h5, h6 {

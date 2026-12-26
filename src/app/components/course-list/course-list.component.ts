@@ -2,15 +2,19 @@ import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { environment } from '../../../environments/environment';
+import { LanguageService } from '../../i18n/language.service';
 
 interface Lesson {
   id: number;
   title: string;
+  title_en?: string;
   duration?: string;
   youtube_url: string;
   description?: string;
+  description_en?: string;
   notes_url?: string;
   quiz_url?: string;
   available_from?: string;
@@ -20,13 +24,14 @@ interface Lesson {
 @Component({
   selector: 'app-course-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './course-list.component.html',
   styleUrl: './course-list.component.css'
 })
 export class CourseListComponent implements OnInit {
   private sanitizer = inject(DomSanitizer);
   private http = inject(HttpClient);
+  language = inject(LanguageService);
 
   lessons: Lesson[] = [];
   selectedLesson: Lesson | null = null;

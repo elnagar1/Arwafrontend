@@ -3,13 +3,14 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthService } from '../../../auth/auth.service';
 
 @Component({
   selector: 'app-admin-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-login.component.html',
   styleUrl: './admin-login.component.css'
 })
@@ -36,14 +37,15 @@ export class AdminLoginComponent {
     });
   }
 
+  /** Translation key for the error, so the message follows the language. */
   private messageFor(status: number): string {
     switch (status) {
       case 401:
-        return 'اسم المستخدم أو كلمة المرور غير صحيحة';
+        return 'ADMIN.ERR_CREDENTIALS';
       case 429:
-        return 'محاولات كثيرة، انتظر دقيقة ثم حاول مرة أخرى';
+        return 'ADMIN.ERR_THROTTLED';
       default:
-        return 'تعذر الاتصال بالخادم، حاول مرة أخرى';
+        return 'ADMIN.ERR_SERVER';
     }
   }
 }
