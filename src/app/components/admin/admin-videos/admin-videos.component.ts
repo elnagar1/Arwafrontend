@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
+import { environment } from '../../../../environments/environment';
+
 interface Course {
   id: number;
   title: string;
@@ -50,11 +52,11 @@ export class AdminVideosComponent implements OnInit {
     this.loading = true;
     
     // Fetch courses for the dropdown
-    this.http.get<Course[]>('http://localhost:8888/api/courses').subscribe(c => {
+    this.http.get<Course[]>(`${environment.apiUrl}/courses`).subscribe(c => {
       this.courses = c;
       
       // Fetch videos with admin=1 to get all URLs even if locked
-      this.http.get<Video[]>('http://localhost:8888/api/videos?admin=1').subscribe({
+      this.http.get<Video[]>(`${environment.apiUrl}/videos?admin=1`).subscribe({
         next: (data) => {
           this.videos = data;
           this.loading = false;
@@ -101,7 +103,7 @@ export class AdminVideosComponent implements OnInit {
     
     if (this.isEditing && this.currentVideo.id) {
       // Update
-      this.http.put(`http://localhost:8888/api/videos/${this.currentVideo.id}`, this.currentVideo)
+      this.http.put(`${environment.apiUrl}/videos/${this.currentVideo.id}`, this.currentVideo)
         .subscribe({
           next: () => {
             this.saving = false;
@@ -117,7 +119,7 @@ export class AdminVideosComponent implements OnInit {
         });
     } else {
       // Create
-      this.http.post('http://localhost:8888/api/videos', this.currentVideo)
+      this.http.post(`${environment.apiUrl}/videos`, this.currentVideo)
         .subscribe({
           next: () => {
             this.saving = false;
@@ -138,7 +140,7 @@ export class AdminVideosComponent implements OnInit {
     if (!id) return;
     
     if (confirm('هل أنت متأكد من حذف هذا الدرس بشكل نهائي؟')) {
-      this.http.delete(`http://localhost:8888/api/videos/${id}`)
+      this.http.delete(`${environment.apiUrl}/videos/${id}`)
         .subscribe({
           next: () => {
             this.fetchData();

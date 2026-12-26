@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve --host 0.0.0.0 --poll 2000",
+    "prebuild": "node scripts/check-api-url.js",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

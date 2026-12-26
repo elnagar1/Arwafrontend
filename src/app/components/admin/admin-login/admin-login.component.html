@@ -1,0 +1,15 @@
+<form class="modern-card login-card" dir="rtl" (ngSubmit)="submit()" #loginForm="ngForm">
+  <h2>تسجيل دخول الأدمن 🔐</h2>
+
+  <label for="username">اسم المستخدم</label>
+  <input id="username" type="text" name="username" [(ngModel)]="username" required autocomplete="username" dir="ltr">
+
+  <label for="password">كلمة المرور</label>
+  <input id="password" type="password" name="password" [(ngModel)]="password" required autocomplete="current-password" dir="ltr">
+
+  <p class="login-error" role="alert" *ngIf="error">{{ error }}</p>
+
+  <button type="submit" class="edu-button" [disabled]="loginForm.invalid || loading">
+    {{ loading ? 'جاري الدخول...' : 'دخول' }}
+  </button>
+</form>

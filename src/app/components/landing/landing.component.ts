@@ -4,6 +4,8 @@ import { CommonModule } from '@angular/common';
 import { TranslatePipe, TranslateDirective, TranslateService } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 
+import { environment } from '../../../environments/environment';
+
 declare var AOS: any;
 
 @Component({
@@ -41,7 +43,7 @@ export class LandingComponent implements AfterViewInit, OnInit {
   }
 
   ngOnInit() {
-    this.http.get<{ [key: string]: string }>('http://localhost:8888/api/settings').subscribe({
+    this.http.get<{ [key: string]: string }>(`${environment.apiUrl}/settings`).subscribe({
       next: (data) => {
         if(Object.keys(data).length > 0) {
           this.settings = { ...this.settings, ...data };

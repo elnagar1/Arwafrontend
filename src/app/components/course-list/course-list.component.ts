@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 
+import { environment } from '../../../environments/environment';
+
 interface Lesson {
   id: number;
   title: string;
@@ -32,7 +34,7 @@ export class CourseListComponent implements OnInit {
   loading: boolean = true;
 
   ngOnInit() {
-    this.http.get<Lesson[]>('http://localhost:8888/api/videos').subscribe({
+    this.http.get<Lesson[]>(`${environment.apiUrl}/videos`).subscribe({
       next: (data) => {
         this.lessons = data;
         if (this.lessons.length > 0) {

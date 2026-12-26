@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
+import { environment } from '../../../../environments/environment';
+
 @Component({
   selector: 'app-admin-settings',
   standalone: true,
@@ -28,7 +30,7 @@ export class AdminSettingsComponent implements OnInit {
   saving = false;
 
   ngOnInit() {
-    this.http.get<{ [key: string]: string }>('http://localhost:8888/api/settings').subscribe({
+    this.http.get<{ [key: string]: string }>(`${environment.apiUrl}/settings`).subscribe({
       next: (data) => {
         // Merge fetched data with defaults
         this.settings = { ...this.settings, ...data };
@@ -44,7 +46,7 @@ export class AdminSettingsComponent implements OnInit {
 
   saveSettings() {
     this.saving = true;
-    this.http.post('http://localhost:8888/api/settings', this.settings).subscribe({
+    this.http.post(`${environment.apiUrl}/settings`, this.settings).subscribe({
       next: () => {
         this.saving = false;
         alert('تم حفظ الإعدادات بنجاح! ستظهر التحديثات في الموقع مباشرة.');

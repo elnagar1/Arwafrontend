@@ -11,6 +11,8 @@ import { GlossaryComponent } from './components/glossary/glossary.component';
 import { AdminLayoutComponent } from './components/admin/admin-layout/admin-layout.component';
 import { AdminVideosComponent } from './components/admin/admin-videos/admin-videos.component';
 import { AdminSettingsComponent } from './components/admin/admin-settings/admin-settings.component';
+import { AdminLoginComponent } from './components/admin/admin-login/admin-login.component';
+import { adminGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
     { path: '', component: LandingComponent },
@@ -24,9 +26,11 @@ export const routes: Routes = [
     { path: 'glossary', component: GlossaryComponent },
     
     // Admin Routes
+    { path: 'admin/login', component: AdminLoginComponent },
     { 
         path: 'admin', 
         component: AdminLayoutComponent,
+        canActivateChild: [adminGuard],
         children: [
             { path: '', redirectTo: 'videos', pathMatch: 'full' },
             { path: 'videos', component: AdminVideosComponent },

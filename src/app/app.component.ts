@@ -4,6 +4,8 @@ import { TranslateService, TranslatePipe, TranslateDirective } from '@ngx-transl
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 
+import { environment } from '../environments/environment';
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -36,7 +38,7 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.http.get<{ [key: string]: string }>('http://localhost:8888/api/settings').subscribe({
+    this.http.get<{ [key: string]: string }>(`${environment.apiUrl}/settings`).subscribe({
       next: (data) => {
         if(data['whatsapp_number']) {
           this.whatsapp_number = data['whatsapp_number'];
