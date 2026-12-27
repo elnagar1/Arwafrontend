@@ -2,10 +2,10 @@
   <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
     <div style="display: flex; align-items: center; gap: 15px;">
       <!-- Modern Logo -->
-      <div style="width: 45px; height: 45px; border-radius: 12px; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);">
-        <img src="/assets/shafra_logo.jpg" [alt]="'NAVBAR.LOGO_ALT' | translate" style="width: 100%; height: 100%; object-fit: cover;">
+      <div style="flex-shrink: 0; width: 45px; height: 45px; border-radius: 12px; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);">
+        <img [src]="site.logo()" [alt]="site.name()" style="width: 100%; height: 100%; object-fit: contain;">
       </div>
-      <span style="font-size: 1.4rem; font-weight: 800; color: var(--text-main); font-family: var(--font-sans); letter-spacing: -0.5px;">{{ 'NAVBAR.BRAND' | translate }}</span>
+      <span style="font-size: 1.4rem; font-weight: 800; color: var(--text-main); font-family: var(--font-sans); letter-spacing: -0.5px;">{{ site.name() }}</span>
     </div>
 
     <!-- Mobile Menu Toggle Button -->

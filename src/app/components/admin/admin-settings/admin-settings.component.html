@@ -8,9 +8,37 @@
     <span style="font-size: 2rem; color: var(--primary-blue);">{{ 'ADMIN.LOADING' | translate }} ⏳</span>
   </div>
 
-  <div *ngIf="!loading" class="modern-card" style="padding: 30px; max-width: 800px;">
+  <div *ngIf="!loading && !loadFailed" class="modern-card" style="padding: 30px; max-width: 800px;">
     <form (ngSubmit)="saveSettings()" #settingsForm="ngForm">
       
+      <div class="form-section-title">{{ 'ADMIN.PLATFORM' | translate }}</div>
+      <div class="form-group">
+        <label for="platform_name_ar">{{ 'ADMIN.PLATFORM_NAME_AR' | translate }}</label>
+        <input id="platform_name_ar" type="text" name="platform_name_ar" [(ngModel)]="settings['platform_name_ar']" class="form-control" maxlength="40" placeholder="شفرة تك" dir="rtl">
+      </div>
+      <div class="form-group">
+        <label for="platform_name_en">{{ 'ADMIN.PLATFORM_NAME_EN' | translate }}</label>
+        <input id="platform_name_en" type="text" name="platform_name_en" [(ngModel)]="settings['platform_name_en']" class="form-control" maxlength="40" placeholder="Shafra Tech" dir="ltr">
+      </div>
+
+      <div class="form-section-title">{{ 'ADMIN.IMAGES' | translate }}</div>
+      <div class="form-group image-field" *ngFor="let image of images">
+        <img class="image-preview" *ngIf="settings[image.key]" [src]="imageUrl(settings[image.key])" [alt]="image.title | translate">
+        <div class="image-preview image-empty" *ngIf="!settings[image.key]">{{ 'ADMIN.DEFAULT_IMAGE' | translate }}</div>
+        <div>
+          <strong>{{ image.title | translate }}</strong>
+          <p class="image-hint">{{ image.hint | translate }}</p>
+          <input #file type="file" accept="image/*" hidden (change)="uploadImage(image, file)">
+          <button type="button" class="edu-button-outline image-btn" [disabled]="!!uploading || saving" (click)="file.click()">
+            {{ (uploading === image.key ? 'ADMIN.UPLOADING' : 'ADMIN.CHOOSE_IMAGE') | translate }}
+          </button>
+          <button type="button" class="image-reset" *ngIf="settings[image.key]" [disabled]="!!uploading || saving" (click)="settings[image.key] = ''">
+            {{ 'ADMIN.USE_DEFAULT_IMAGE' | translate }}
+          </button>
+        </div>
+      </div>
+      <p class="image-hint">{{ 'ADMIN.SAVE_HINT' | translate }}</p>
+
       <div class="form-section-title">{{ 'ADMIN.CONTACT' | translate }}</div>
       <div class="form-group">
         <label>{{ 'ADMIN.WHATSAPP' | translate }}</label>
@@ -49,17 +77,8 @@
         <textarea name="instructor_bio_en" [(ngModel)]="settings['instructor_bio_en']" class="form-control" rows="4" dir="ltr"></textarea>
       </div>
 
-      <div class="form-section-title">{{ 'ADMIN.PHOTO' | translate }}</div>
-      <div class="form-group">
-        <label>{{ 'ADMIN.PHOTO_URL' | translate }}</label>
-        <input type="url" name="instructor_image_url" [(ngModel)]="settings['instructor_image_url']" class="form-control" placeholder="https://..." dir="ltr">
-        <div style="margin-top: 10px;" *ngIf="settings['instructor_image_url']">
-          <img [src]="settings['instructor_image_url']" [alt]="'ADMIN.PREVIEW' | translate" style="max-width: 150px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-        </div>
-      </div>
-
       <div style="margin-top: 30px; text-align: end;">
-        <button type="submit" class="edu-button" [disabled]="saving" style="padding: 12px 35px; font-size: 1.1rem;">
+        <button type="submit" class="edu-button" [disabled]="saving || !!uploading" style="padding: 12px 35px; font-size: 1.1rem;">
           {{ (saving ? 'ADMIN.SAVING' : 'ADMIN.SAVE_SETTINGS') | translate }}
         </button>
       </div>
@@ -86,6 +105,46 @@
     margin-bottom: 8px;
     font-weight: bold;
     color: var(--text-main);
+  }
+  .image-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+  .image-preview {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+  }
+  .image-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .image-hint {
+    margin: 5px 0 10px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  .image-btn {
+    padding: 8px 18px;
+    font-size: 0.95rem;
+  }
+  .image-reset {
+    margin-inline-start: 10px;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    cursor: pointer;
   }
   .form-control {
     width: 100%;

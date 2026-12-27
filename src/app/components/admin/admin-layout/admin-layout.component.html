@@ -3,11 +3,11 @@
   <!-- Mobile Header (Visible only on mobile) -->
   <div class="mobile-admin-header">
     <div style="display: flex; align-items: center; gap: 8px;">
-      <div style="width: 25px; height: 25px; border-radius: 6px; overflow: hidden; display: flex; justify-content: center; align-items: center;">
-        <img src="/assets/shafra_logo.jpg" [alt]="'NAVBAR.LOGO_ALT' | translate" style="width: 100%; height: 100%; object-fit: cover;">
+      <div style="flex-shrink: 0; width: 25px; height: 25px; border-radius: 6px; overflow: hidden; display: flex; justify-content: center; align-items: center;">
+        <img [src]="site.logo()" [alt]="site.name()" style="width: 100%; height: 100%; object-fit: contain;">
       </div>
-      <h2 style="color: var(--primary-blue); font-family: var(--font-mono); font-size: 1.2rem; letter-spacing: 1px; margin: 0;">
-        SHAFRA<span style="color: white;">_ADMIN</span>
+      <h2 style="color: var(--primary-blue); overflow-wrap: anywhere; font-size: 1.2rem; margin: 0;">
+        {{ site.name() }}
       </h2>
     </div>
     <button class="admin-menu-toggle" [attr.aria-label]="'NAVBAR.MENU' | translate" (click)="toggleSidebar()">
@@ -19,11 +19,11 @@
   <aside class="admin-sidebar" [class.open]="isSidebarOpen">
     
     <div class="sidebar-logo" style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 40px;">
-      <div style="width: 35px; height: 35px; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);">
-        <img src="/assets/shafra_logo.jpg" [alt]="'NAVBAR.LOGO_ALT' | translate" style="width: 100%; height: 100%; object-fit: cover;">
+      <div style="flex-shrink: 0; width: 35px; height: 35px; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);">
+        <img [src]="site.logo()" [alt]="site.name()" style="width: 100%; height: 100%; object-fit: contain;">
       </div>
-      <h2 style="color: var(--primary-blue); font-family: var(--font-mono); font-size: 1.5rem; letter-spacing: 1px; margin: 0;">
-        SHAFRA<span style="color: white;">_ADMIN</span>
+      <h2 style="color: var(--primary-blue); overflow-wrap: anywhere; font-size: 1.5rem; margin: 0;">
+        {{ site.name() }}
       </h2>
     </div>
 

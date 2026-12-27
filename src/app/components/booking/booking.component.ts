@@ -9,6 +9,7 @@ import {
   GRADES, OpenGroup, Session, WEEK_DAYS, addDays, cairoNow, formatDate, formatDay, formatTime, monthCells, monthStart, sessionsOn
 } from '../../groups/schedule';
 import { LanguageService } from '../../i18n/language.service';
+import { SiteService } from '../../site/site.service';
 
 const emptyStudent = () => ({ student_name: '', student_phone: '', parent_phone: '', grade: '', school: '', notes: '' });
 
@@ -22,6 +23,7 @@ const emptyStudent = () => ({ student_name: '', student_phone: '', parent_phone:
 export class BookingComponent implements OnInit {
   private http = inject(HttpClient);
   language = inject(LanguageService);
+  private site = inject(SiteService);
 
   readonly grades = GRADES;
   private now = signal(cairoNow());
@@ -29,7 +31,7 @@ export class BookingComponent implements OnInit {
 
   groups = signal<OpenGroup[]>([]);
   status = signal<'loading' | 'ready' | 'failed'>('loading');
-  whatsappNumber = signal('');
+  whatsappNumber = computed(() => this.site.settings()['whatsapp_number'] ?? '');
 
   month = signal(monthStart(this.today()));
   selectedDate = signal(this.today());
@@ -59,10 +61,6 @@ export class BookingComponent implements OnInit {
 
   ngOnInit() {
     this.loadGroups(true);
-    this.http.get<Record<string, string>>(`${environment.apiUrl}/settings`).subscribe({
-      next: (settings) => this.whatsappNumber.set(settings['whatsapp_number'] ?? ''),
-      error: (err) => console.error('Failed to load settings', err)
-    });
   }
 
   changeMonth(offset: number) {

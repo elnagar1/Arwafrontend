@@ -4,6 +4,7 @@ import { TranslatePipe, TranslateDirective } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 
 import { LanguageService } from './i18n/language.service';
+import { SiteService } from './site/site.service';
 
 @Component({
   selector: 'app-root',
@@ -15,6 +16,7 @@ import { LanguageService } from './i18n/language.service';
 export class AppComponent {
   title = 'frontend';
   language = inject(LanguageService);
+  site = inject(SiteService);
   isMobileMenuOpen = false;
 
   toggleMobileMenu() {

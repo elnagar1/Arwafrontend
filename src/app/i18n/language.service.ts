@@ -39,7 +39,6 @@ export class LanguageService {
       this.current.set(lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.title = this.translate.instant('NAVBAR.PAGE_TITLE');
     }));
   }
 

@@ -5,6 +5,7 @@ import { finalize } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthService } from '../../../auth/auth.service';
+import { SiteService } from '../../../site/site.service';
 
 @Component({
   selector: 'app-admin-layout',
@@ -16,6 +17,7 @@ import { AuthService } from '../../../auth/auth.service';
 export class AdminLayoutComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
+  site = inject(SiteService);
 
   isSidebarOpen = false;
 
