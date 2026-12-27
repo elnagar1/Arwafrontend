@@ -49,7 +49,7 @@
     
     <!-- Hero Generated Image -->
     <div class="animate-float" style="width: 100%; max-width: 550px; z-index: 1;">
-      <img src="/assets/cs_student_hero_1787492276910.jpg" [alt]="'LANDING.HERO_ALT' | translate" style="width: 100%; border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.15); transform: rotate(2deg); transition: transform 0.5s ease;" onmouseover="this.style.transform='rotate(0deg) scale(1.02)'" onmouseout="this.style.transform='rotate(2deg) scale(1)'">
+      <img src="/assets/cs_student_hero_1787492276910.jpg" [alt]="'LANDING.HERO_ALT' | translate" style="width: 100%; aspect-ratio: 1; border-radius: 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.15); transform: rotate(2deg); transition: transform 0.5s ease;" onmouseover="this.style.transform='rotate(0deg) scale(1.02)'" onmouseout="this.style.transform='rotate(2deg) scale(1)'">
     </div>
     
     <!-- Floating Badge -->
@@ -78,7 +78,7 @@
     <div class="feature-image">
       <div style="position: absolute; top: 10%; left: 10%; width: 80%; height: 80%; background: var(--primary-indigo); filter: blur(50px); opacity: 0.15; z-index: -1;"></div>
       <img src="/assets/curriculum_preview.jpg" [alt]="'LANDING.CURRICULUM_ALT' | translate" 
-           style="width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); border: 1px solid var(--border-light); transition: transform 0.4s ease, box-shadow 0.4s ease;"
+           style="width: 100%; aspect-ratio: 1376 / 768; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); border: 1px solid var(--border-light); transition: transform 0.4s ease, box-shadow 0.4s ease;"
            onmouseover="this.style.transform='scale(1.03) translateY(-5px)'; this.style.boxShadow='0 30px 60px rgba(0,0,0,0.2)'"
            onmouseout="this.style.transform='scale(1) translateY(0)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.12)'">
     </div>
@@ -108,7 +108,7 @@
     <div class="feature-image">
       <div style="position: absolute; top: 10%; right: 10%; width: 80%; height: 80%; background: var(--accent-orange); filter: blur(50px); opacity: 0.15; z-index: -1;"></div>
       <img src="/assets/tools_preview.jpg" [alt]="'LANDING.TOOLS_ALT' | translate" 
-           style="width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); border: 1px solid var(--border-light); transition: transform 0.4s ease, box-shadow 0.4s ease;"
+           style="width: 100%; aspect-ratio: 1376 / 768; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); border: 1px solid var(--border-light); transition: transform 0.4s ease, box-shadow 0.4s ease;"
            onmouseover="this.style.transform='scale(1.03) translateY(-5px)'; this.style.boxShadow='0 30px 60px rgba(0,0,0,0.2)'"
            onmouseout="this.style.transform='scale(1) translateY(0)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.12)'">
     </div>
@@ -120,7 +120,7 @@
     <div class="feature-image">
       <div style="position: absolute; top: 10%; left: 10%; width: 80%; height: 80%; background: var(--primary-blue); filter: blur(50px); opacity: 0.15; z-index: -1;"></div>
       <img src="/assets/sessions_preview.jpg" [alt]="'LANDING.SESSIONS_ALT' | translate" 
-           style="width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); border: 1px solid var(--border-light); transition: transform 0.4s ease, box-shadow 0.4s ease;"
+           style="width: 100%; aspect-ratio: 1376 / 768; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.12); border: 1px solid var(--border-light); transition: transform 0.4s ease, box-shadow 0.4s ease;"
            onmouseover="this.style.transform='scale(1.03) translateY(-5px)'; this.style.boxShadow='0 30px 60px rgba(0,0,0,0.2)'"
            onmouseout="this.style.transform='scale(1) translateY(0)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.12)'">
     </div>
@@ -138,7 +138,9 @@
 </div>
 
 <!-- Instructor Bio Section -->
-<div id="about-instructor" data-aos="zoom-in" class="modern-card" style="margin-top: 50px; padding: 40px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden;">
+<!-- Kept off the card, whose entrance animation shifts where the link lands. -->
+<div id="about-instructor"></div>
+<div data-aos="zoom-in" class="modern-card" style="margin-top: 50px; padding: 40px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden;">
   <div class="animate-blob-spin" style="position: absolute; top: 0px; right: 0px; width: 150px; height: 150px; background: var(--primary-indigo); filter: blur(50px); opacity: 0.2; z-index: 0;"></div>
   <div class="animate-blob-spin" style="position: absolute; bottom: 0px; left: 0px; width: 150px; height: 150px; background: var(--accent-orange); filter: blur(50px); opacity: 0.2; z-index: 0; animation-delay: -7.5s;"></div>
   

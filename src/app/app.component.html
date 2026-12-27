@@ -1,33 +1,32 @@
-<nav class="main-nav">
-  <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-    <div style="display: flex; align-items: center; gap: 15px;">
-      <!-- Modern Logo -->
-      <div style="flex-shrink: 0; width: 45px; height: 45px; border-radius: 12px; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);">
-        <img [src]="site.logo()" [alt]="site.name()" style="width: 100%; height: 100%; object-fit: contain;">
-      </div>
-      <span style="font-size: 1.4rem; font-weight: 800; color: var(--text-main); font-family: var(--font-sans); letter-spacing: -0.5px;">{{ site.name() }}</span>
+<header class="site-header" (keydown.escape)="isMobileMenuOpen = false">
+  <div class="header-bar">
+    <a routerLink="/" class="brand" (click)="isMobileMenuOpen = false">
+      <img [src]="site.logo()" alt="">
+      <span dir="auto">{{ site.name() }}</span>
+    </a>
+
+    <nav id="site-menu" class="nav-links" [class.open]="isMobileMenuOpen" [attr.aria-label]="'NAVBAR.MENU' | translate">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.HOME' | translate }}</a>
+      <a routerLink="/courses" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.CURRICULUM' | translate }}</a>
+      <a routerLink="/textbook" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TEXTBOOK' | translate }}</a>
+      <a routerLink="/glossary" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.GLOSSARY' | translate }}</a>
+      <a routerLink="/tools" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TOOLS' | translate }}</a>
+      <a routerLink="/" fragment="about-instructor" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.ABOUT' | translate }}</a>
+    </nav>
+
+    <div class="header-actions">
+      <a routerLink="/book" class="edu-button book-btn" (click)="isMobileMenuOpen = false">
+        <span class="book-long">{{ 'NAVBAR.BOOK_SESSION' | translate }}</span>
+        <span class="book-short">{{ 'NAVBAR.BOOK_SHORT' | translate }}</span>
+      </a>
+      <button type="button" class="lang-btn" [attr.lang]="language.lang() === 'ar' ? 'en' : 'ar'" (click)="language.toggle()">
+        <span aria-hidden="true">🌐</span> {{ 'NAVBAR.LANG_TOGGLE' | translate }}
+      </button>
+      <button type="button" class="menu-btn" aria-controls="site-menu" [attr.aria-expanded]="isMobileMenuOpen"
+              [attr.aria-label]="'NAVBAR.MENU' | translate" (click)="toggleMobileMenu()">{{ isMobileMenuOpen ? '✕' : '☰' }}</button>
     </div>
-
-    <!-- Mobile Menu Toggle Button -->
-    <button class="mobile-menu-btn" [attr.aria-label]="'NAVBAR.MENU' | translate" (click)="toggleMobileMenu()">
-      ☰
-    </button>
   </div>
-
-  <!-- Desktop & Mobile Links Container -->
-  <div class="nav-links" [class.show-mobile-menu]="isMobileMenuOpen">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.HOME' | translate }}</a>
-    <a routerLink="/courses" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.CURRICULUM' | translate }}</a>
-    <a [routerLink]="['/']" fragment="about-instructor" (click)="isMobileMenuOpen = false" style="cursor: pointer;">{{ 'NAVBAR.ABOUT' | translate }}</a>
-    <a routerLink="/textbook" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TEXTBOOK' | translate }}</a>
-    <a routerLink="/glossary" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.GLOSSARY' | translate }}</a>
-    <a routerLink="/tools" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TOOLS' | translate }}</a>
-    <a routerLink="/book" class="edu-button book-btn" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.BOOK_SESSION' | translate }}</a>
-    <button (click)="language.toggle()" class="edu-button-outline lang-btn" style="padding: 0.3rem 0.6rem; font-size: 0.85rem; min-width: auto;">
-      {{ 'NAVBAR.LANG_TOGGLE' | translate }} 🌐
-    </button>
-  </div>
-</nav>
+</header>
 
 <main style="max-width: 1300px; margin: 0 auto; padding: 40px 20px;">
   <router-outlet></router-outlet>
