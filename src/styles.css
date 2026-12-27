@@ -201,3 +201,220 @@ button {
   background-size: 200% 200%;
   animation: gradient-shift 5s ease infinite;
 }
+
+/* --- Student tools --- */
+
+.tool-card {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* The lift on hover is distracting under controls. */
+.tool-card:hover {
+  transform: none;
+}
+
+.tool-card h2,
+.tool-about {
+  text-align: center;
+}
+
+.tool-card h2 {
+  color: var(--primary-blue);
+  margin-bottom: 5px;
+}
+
+.tool-card h3 {
+  margin: 20px 0 10px;
+  font-size: 1.1rem;
+}
+
+.tool-about {
+  color: var(--text-secondary);
+  margin-bottom: 25px;
+}
+
+.tool-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tool-pill {
+  padding: 8px 18px;
+  border: 1px solid var(--border-light);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tool-pill:hover:not(:disabled) {
+  border-color: var(--primary-indigo);
+}
+
+.tool-pill.active {
+  background: var(--primary-indigo);
+  border-color: var(--primary-indigo);
+}
+
+.tool-pill:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tool-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.tool-fields label {
+  flex: 1 1 150px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.tool-fields input,
+.tool-fields select,
+.tool-fields textarea,
+.tool-card .tool-stat select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 2px solid var(--border-light);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font: 1rem var(--font-mono);
+}
+
+.tool-card input[type="range"] {
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary-indigo);
+}
+
+.tool-card option {
+  background: #172033;
+}
+
+.tool-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.tool-stat {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tool-stat > span,
+.tool-stat > small {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.tool-stat > strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 700 1.15rem var(--font-mono);
+}
+
+[dir="rtl"] .tool-stat > strong[dir="ltr"] {
+  text-align: right;
+}
+
+.tool-stat.highlight {
+  border-color: var(--primary-blue);
+}
+
+.tool-formula,
+.tool-result {
+  margin: 15px 0;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tool-formula {
+  background: rgba(0, 0, 0, 0.25);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.tool-result {
+  background: rgba(99, 102, 241, 0.15);
+  font-weight: 600;
+}
+
+.tool-note {
+  margin: 10px 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.tool-error {
+  margin: 15px 0;
+  color: #fca5a5;
+}
+
+.tool-code {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text-main);
+  font: 0.9rem/1.6 var(--font-mono);
+  text-align: left;
+}
+
+.tool-table-wrap {
+  overflow-x: auto;
+}
+
+.tool-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tool-table th,
+.tool-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--border-light);
+  text-align: center;
+}
+
+.tool-table .highlight {
+  background: rgba(99, 102, 241, 0.25);
+}
+
+@media (max-width: 600px) {
+  .tool-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .tool-pill {
+    padding: 6px 14px;
+  }
+
+  .tool-table th,
+  .tool-table td {
+    padding: 6px;
+    font-size: 0.85rem;
+  }
+}

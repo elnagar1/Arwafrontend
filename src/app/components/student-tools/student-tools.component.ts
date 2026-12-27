@@ -4,6 +4,65 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe, TranslateDirective } from '@ngx-translate/core';
 
+import { AbTestComponent } from './tools/ab-test.component';
+import { AlgorithmsComponent } from './tools/algorithms.component';
+import { DataLabComponent } from './tools/data-lab.component';
+import { DataSizeComponent } from './tools/data-size.component';
+import { EncryptionComponent } from './tools/encryption.component';
+import { HttpSimulatorComponent } from './tools/http-simulator.component';
+import { NeuronComponent } from './tools/neuron.component';
+import { NextWordComponent } from './tools/next-word.component';
+import { RegressionComponent } from './tools/regression.component';
+import { RiskMatrixComponent } from './tools/risk-matrix.component';
+import { WebPlaygroundComponent } from './tools/web-playground.component';
+
+type Grade = '1' | '2';
+
+interface Tool {
+  id: string;
+  icon: string;
+  grades: Grade[];
+  /** Lessons in the ministry's second secondary textbook. */
+  lessons?: string;
+}
+
+const TOOL_GROUPS: { id: string; tools: Tool[] }[] = [
+  {
+    id: 'COMPUTER',
+    tools: [
+      { id: 'converter', icon: '🔢', grades: ['1'] },
+      { id: 'gates', icon: '🔌', grades: ['1'] },
+      { id: 'size', icon: '💾', grades: ['1'] }
+    ]
+  },
+  {
+    id: 'CODE',
+    tools: [
+      { id: 'algorithms', icon: '🧩', grades: ['1'] },
+      { id: 'compiler', icon: '💻', grades: ['1'] },
+      { id: 'web', icon: '🌐', grades: ['1', '2'], lessons: '3-3' }
+    ]
+  },
+  {
+    id: 'SECURITY',
+    tools: [
+      { id: 'encryption', icon: '🔐', grades: ['2'], lessons: '2-1' },
+      { id: 'risk', icon: '⚠️', grades: ['2'], lessons: '2-3' },
+      { id: 'http', icon: '📡', grades: ['2'], lessons: '3-2' }
+    ]
+  },
+  {
+    id: 'DATA',
+    tools: [
+      { id: 'ab', icon: '🆎', grades: ['2'], lessons: '4-3, 4-4' },
+      { id: 'data', icon: '🧹', grades: ['2'], lessons: '5-2' },
+      { id: 'regression', icon: '📈', grades: ['2'], lessons: '6-2' },
+      { id: 'neuron', icon: '🧠', grades: ['2'], lessons: '7-2' },
+      { id: 'word', icon: '💬', grades: ['2'], lessons: '7-3' }
+    ]
+  }
+];
+
 interface TruthTableRow {
   a: number;
   b: number | null;
@@ -13,7 +72,11 @@ interface TruthTableRow {
 @Component({
   selector: 'app-student-tools',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, TranslateDirective],
+  imports: [
+    CommonModule, FormsModule, TranslatePipe, TranslateDirective,
+    DataSizeComponent, AlgorithmsComponent, WebPlaygroundComponent, EncryptionComponent, HttpSimulatorComponent,
+    RiskMatrixComponent, AbTestComponent, DataLabComponent, RegressionComponent, NeuronComponent, NextWordComponent
+  ],
   templateUrl: './student-tools.component.html',
   styleUrl: './student-tools.component.css'
 })
@@ -24,8 +87,12 @@ export class StudentToolsComponent implements OnInit {
   binaryValue: string = '00000000';
   hexValue: string = '00';
 
+  readonly grades: ('ALL' | Grade)[] = ['ALL', '1', '2'];
+  grade: 'ALL' | Grade = 'ALL';
+  visibleGroups = TOOL_GROUPS;
   activeTab: string = 'converter';
 
+  readonly languages = [{ id: 'python', name: 'Python' }, { id: 'javascript', name: 'JavaScript' }];
   selectedLanguage: string = 'python';
   compilerUrl!: SafeResourceUrl;
 
@@ -124,7 +191,19 @@ export class StudentToolsComponent implements OnInit {
     this.activeTab = tab;
   }
 
-  onLanguageChange() {
+  setGrade(grade: 'ALL' | Grade) {
+    this.grade = grade;
+    this.visibleGroups = TOOL_GROUPS
+      .map((group) => ({ ...group, tools: group.tools.filter((tool) => grade === 'ALL' || tool.grades.includes(grade)) }))
+      .filter((group) => group.tools.length);
+    const shown = this.visibleGroups.flatMap((group) => group.tools);
+    if (!shown.some((tool) => tool.id === this.activeTab)) {
+      this.activeTab = shown[0].id;
+    }
+  }
+
+  selectLanguage(language: string) {
+    this.selectedLanguage = language;
     this.updateCompilerUrl();
   }
 

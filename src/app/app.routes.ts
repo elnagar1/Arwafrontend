@@ -3,7 +3,6 @@ import { LandingComponent } from './components/landing/landing.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { CourseListComponent } from './components/course-list/course-list.component';
 import { VideoPlayerComponent } from './components/video-player/video-player.component';
-import { StudentToolsComponent } from './components/student-tools/student-tools.component';
 import { TextbookComponent } from './components/textbook/textbook.component';
 import { AdminLayoutComponent } from './components/admin/admin-layout/admin-layout.component';
 import { AdminVideosComponent } from './components/admin/admin-videos/admin-videos.component';
@@ -18,7 +17,7 @@ export const routes: Routes = [
     { path: 'videos/:id', component: VideoPlayerComponent },
     { path: 'lesson/:id', loadComponent: () => import('./components/lesson/lesson.component').then((m) => m.LessonComponent) },
     { path: 'book', loadComponent: () => import('./components/booking/booking.component').then((m) => m.BookingComponent) },
-    { path: 'tools', component: StudentToolsComponent },
+    { path: 'tools', loadComponent: () => import('./components/student-tools/student-tools.component').then((m) => m.StudentToolsComponent) },
     { path: 'textbook', component: TextbookComponent },
     { path: 'glossary', loadComponent: () => import('./components/glossary/glossary.component').then((m) => m.GlossaryComponent) },
     
