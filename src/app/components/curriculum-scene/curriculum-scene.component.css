@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 600 / 480;
+}
+
+/* Room for two lines, so the page doesn't jump between chapters. */
+.caption {
+  min-height: 5.6em;
+  margin-top: 12px;
+}
+
+.caption p {
+  color: var(--text-secondary);
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.controls button:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-main);
+}
+
+.controls button.active {
+  border-color: var(--text-main);
+  background: var(--text-main);
+  color: var(--bg-main);
+}
+
+.controls .play {
+  margin-inline-end: 6px;
+  color: var(--text-main);
+}

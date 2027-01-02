@@ -812,5 +812,37 @@
     "ERR_CORRECT": "The right answer's number does not match the options",
     "ERR_DIFFICULTY": "Difficulty must be easy, medium or hard",
     "ERR_ENGLISH": "Give English for every option, or leave them all empty"
+  },
+  "SCENE": {
+    "PLAY": "Play the animation",
+    "PAUSE": "Pause the animation",
+    "1": "Moore's law: the number of transistors on a chip doubles about every two years.",
+    "2": "Encryption and authentication: only someone with the key can open the data.",
+    "3": "Client and server: the browser sends a request and the server answers it.",
+    "4": "Responsive design: the same page rearranges itself to fit a phone.",
+    "5": "Data cleaning: values are put in order and faulty outliers are left out.",
+    "6": "Linear regression: the straight line that runs closest to the points.",
+    "7": "Neural network: signals pass from one layer to the next until they reach a result."
+  },
+  "GAME": {
+    "TITLE": "Collect the curriculum's terms",
+    "ABOUT": "A game that takes you through the book lesson by lesson: meet four terms, then pick each one from its meaning to add it to your collection. Your progress stays on this device.",
+    "LESSON": "Lesson",
+    "START": "Start the lesson",
+    "CONTINUE": "Continue the lesson",
+    "REVIEW": "Review the lesson",
+    "TOTAL": "{{count}} of {{total}} terms collected",
+    "LESSON_COUNT": "{{count}} of {{total}} collected in this lesson",
+    "LEAVE": "Map",
+    "MAP": "Back to the map",
+    "LEARN": "Read these terms; the questions come next",
+    "READY": "Ready, ask me",
+    "WHICH": "Which term does this describe?",
+    "RIGHT": "Right: “{{term}}”.",
+    "WRONG": "The answer is “{{term}}”. We will ask you again.",
+    "NEXT": "Next",
+    "DONE": "You collected the whole lesson",
+    "SCORE": "Right the first time: {{count}} of {{total}}",
+    "NEXT_LESSON": "Next lesson"
   }
 }

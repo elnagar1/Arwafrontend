@@ -7,13 +7,15 @@ import { Lesson, youtubeId } from '../../courses/course';
 import { environment } from '../../../environments/environment';
 import { LanguageService } from '../../i18n/language.service';
 import { Settings, SiteService } from '../../site/site.service';
+import { CurriculumSceneComponent } from '../curriculum-scene/curriculum-scene.component';
+import { TermGameComponent } from '../term-game/term-game.component';
 import { IconComponent } from '../../icons/icon.component';
 import { IconName } from '../../icons/icons';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [IconComponent, RouterLink, TranslatePipe],
+  imports: [CurriculumSceneComponent, IconComponent, RouterLink, TermGameComponent, TranslatePipe],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css'
 })

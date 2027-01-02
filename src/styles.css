@@ -160,6 +160,25 @@ button {
   background: var(--text-secondary); 
 }
 
+/* One color per chapter. --tone is for text and lines, --tint for fills. */
+[data-chapter] {
+  --tone: hsl(var(--hue) 88% 74%);
+  --tint: color-mix(in srgb, var(--tone) 13%, var(--bg-option));
+}
+
+html[data-theme="light"] [data-chapter] {
+  --tone: hsl(var(--hue) 80% 26%);
+  --tint: color-mix(in srgb, var(--tone) 9%, var(--bg-option));
+}
+
+[data-chapter="1"] { --hue: 215; }
+[data-chapter="2"] { --hue: 352; }
+[data-chapter="3"] { --hue: 184; }
+[data-chapter="4"] { --hue: 268; }
+[data-chapter="5"] { --hue: 36; }
+[data-chapter="6"] { --hue: 146; }
+[data-chapter="7"] { --hue: 318; }
+
 /* --- Student tools --- */
 
 .tool-card {

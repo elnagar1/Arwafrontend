@@ -24,10 +24,6 @@ section h2 {
   padding-top: 24px;
 }
 
-.hero.alone {
-  grid-template-columns: minmax(0, 720px);
-}
-
 .syllabus-name {
   margin-bottom: 12px;
   color: var(--text-secondary);
@@ -78,7 +74,7 @@ section h2 {
   background: var(--bg-card);
 }
 
-.syllabus h2 {
+.syllabus h3 {
   margin-bottom: 8px;
   font-size: 1.15rem;
 }
@@ -196,6 +192,10 @@ section h2 {
   font-weight: 600;
 }
 
+.game-space {
+  height: 620px;
+}
+
 /* Tools */
 .tools {
   display: grid;
@@ -267,10 +267,6 @@ section h2 {
   .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
-  }
-
-  .split {
-    gap: 0;
   }
 
   .hero {

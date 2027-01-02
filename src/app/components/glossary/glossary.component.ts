@@ -8,7 +8,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { environment } from '../../../environments/environment';
 import { Lesson } from '../../courses/course';
 import { LanguageService } from '../../i18n/language.service';
-import { GLOSSARY_CHAPTERS, GLOSSARY_LESSONS, GLOSSARY_TERMS, GlossaryTerm } from './glossary-terms';
+import { CHAPTERS } from '../../courses/chapters';
+import { GLOSSARY_LESSONS, GLOSSARY_TERMS, GlossaryTerm } from './glossary-terms';
 import { IconComponent } from '../../icons/icon.component';
 
 /** Lower-cases and evens out Arabic spelling variants, so "الالي" finds "الآلي". */
@@ -77,7 +78,7 @@ export class GlossaryComponent {
   language = inject(LanguageService);
 
   readonly total = ENTRIES.length;
-  readonly chapters = GLOSSARY_CHAPTERS.map((title, index) => ({ number: index + 1, title }));
+  readonly chapters = CHAPTERS.map((title, index) => ({ number: index + 1, title }));
 
   query = signal('');
   /** 0 shows every chapter. */

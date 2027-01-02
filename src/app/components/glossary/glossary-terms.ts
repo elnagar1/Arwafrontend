@@ -1,7 +1,4 @@
-export interface LocalizedText {
-  ar: string;
-  en: string;
-}
+import { LocalizedText } from '../../courses/chapters';
 
 export interface GlossaryTerm {
   /** Key into GLOSSARY_LESSONS; its first digit is the chapter. */
@@ -11,17 +8,6 @@ export interface GlossaryTerm {
   term: LocalizedText;
   definition: LocalizedText;
 }
-
-/** Chapters 1 to 7 of the Ministry textbook, in order. */
-export const GLOSSARY_CHAPTERS: LocalizedText[] = [
-  { ar: 'تكنولوجيا المعلومات والمجتمع', en: 'Information Technology and Society' },
-  { ar: 'الأمن السيبراني', en: 'Cybersecurity' },
-  { ar: 'تطبيقات الويب', en: 'Web Applications' },
-  { ar: 'تصميم الويب والوسائط', en: 'Web Design and Media' },
-  { ar: 'جمع البيانات وتنقيتها', en: 'Collecting and Cleaning Data' },
-  { ar: 'التحليل والتواصل', en: 'Analysis and Communication' },
-  { ar: 'التعلم الآلي والذكاء الاصطناعي', en: 'Machine Learning and AI' }
-];
 
 /** Numbered like the lessons of the live courses, which the page links to. */
 export const GLOSSARY_LESSONS: Record<string, LocalizedText> = {

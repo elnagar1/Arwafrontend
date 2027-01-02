@@ -1,4 +1,4 @@
-<section class="hero" [class.alone]="lessons() === null">
+<section class="hero">
   <div>
     <p class="syllabus-name">{{ 'LANDING.SYLLABUS' | translate }}</p>
     <h1>{{ 'LANDING.HERO_TITLE' | translate }}</h1>
@@ -15,27 +15,7 @@
     </ul>
   </div>
 
-  @if (lessons() !== null) {
-    <div class="syllabus" [attr.aria-busy]="!lessons()">
-      <h2>{{ 'LANDING.PANEL_TITLE' | translate }}</h2>
-      <ol>
-        @for (lesson of syllabus(); track lesson.id) {
-          <li>
-            <a [routerLink]="['/courses', lesson.course]" [queryParams]="{ lesson: lesson.id }">
-              <bdi class="code">{{ lesson.code }}</bdi>
-              <span dir="auto">{{ lesson.name }}</span>
-              <app-icon name="play" />
-            </a>
-          </li>
-        } @empty {
-          @for (row of [1, 2, 3, 4, 5, 6]; track row) {
-            <li class="blank"></li>
-          }
-        }
-      </ol>
-      <a routerLink="/courses" class="more">{{ 'LANDING.PANEL_ALL' | translate: { count: lessons()?.length ?? '' } }} <app-icon name="arrow-right" /></a>
-    </div>
-  }
+  <app-curriculum-scene />
 </section>
 
 @if (freeLessons().length > 0) {
@@ -60,6 +40,28 @@
   <div>
     <h2>{{ 'LANDING.WHY_LEARN' | translate }}</h2>
     <p class="about">{{ 'LANDING.WHY_DESC' | translate }}</p>
+
+    @if (lessons() !== null) {
+      <div class="syllabus" [attr.aria-busy]="!lessons()">
+        <h3>{{ 'LANDING.PANEL_TITLE' | translate }}</h3>
+        <ol>
+          @for (lesson of syllabus(); track lesson.id) {
+            <li>
+              <a [routerLink]="['/courses', lesson.course]" [queryParams]="{ lesson: lesson.id }">
+                <bdi class="code">{{ lesson.code }}</bdi>
+                <span dir="auto">{{ lesson.name }}</span>
+                <app-icon name="play" />
+              </a>
+            </li>
+          } @empty {
+            @for (row of [1, 2, 3, 4, 5, 6]; track row) {
+              <li class="blank"></li>
+            }
+          }
+        </ol>
+        <a routerLink="/courses" class="more">{{ 'LANDING.PANEL_ALL' | translate: { count: lessons()?.length ?? '' } }} <app-icon name="arrow-right" /></a>
+      </div>
+    }
   </div>
   <div class="benefits">
     @for (benefit of benefits; track benefit.text) {
@@ -70,6 +72,17 @@
       </article>
     }
   </div>
+</section>
+
+<section>
+  <h2>{{ 'GAME.TITLE' | translate }}</h2>
+  <p class="about">{{ 'GAME.ABOUT' | translate }}</p>
+  <!-- Loaded late: it brings all the terms with it. -->
+  @defer (on viewport) {
+    <app-term-game [lessons]="lessons() ?? []" />
+  } @placeholder {
+    <div class="game-space"></div>
+  }
 </section>
 
 <section>

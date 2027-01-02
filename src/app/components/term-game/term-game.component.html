@@ -1,0 +1,116 @@
+<div class="board" [attr.data-chapter]="stop().chapter">
+  @if (view() === 'map') {
+    <div class="map">
+      <div class="path">
+        @for (chapter of chapters; track chapter.number) {
+          <div class="chapter" role="group" [attr.data-chapter]="chapter.number" [attr.aria-label]="language.pick(chapter.title.ar, chapter.title.en)">
+            <span class="chapter-name"><b>{{ chapter.number }}</b> {{ language.pick(chapter.title.ar, chapter.title.en) }}</span>
+            <span class="stops">
+              @for (item of chapter.stops; track item.code) {
+                <button type="button" class="stop" [class.done]="count(item) === item.terms.length" [class.chosen]="item === stop()"
+                        [attr.aria-pressed]="item === stop()" [attr.aria-label]="item.code + ' ' + language.pick(item.title.ar, item.title.en)" (click)="stop.set(item)">
+                  <bdi>{{ item.code }}</bdi>
+                  @if (count(item) === item.terms.length) {
+                    <app-icon name="check" />
+                  } @else {
+                    <small><bdi>{{ count(item) }}/{{ item.terms.length }}</bdi></small>
+                  }
+                </button>
+              }
+            </span>
+          </div>
+        }
+      </div>
+
+      <div class="chosen-stop">
+        <p class="muted">{{ 'GAME.LESSON' | translate }} <bdi>{{ stop().code }}</bdi></p>
+        <h3 #focusPoint tabindex="-1">{{ language.pick(stop().title.ar, stop().title.en) }}</h3>
+        <ng-container [ngTemplateOutlet]="tiles" />
+        <button type="button" class="edu-button" (click)="start(stop())">
+          {{ (count(stop()) === stop().terms.length ? 'GAME.REVIEW' : count(stop()) ? 'GAME.CONTINUE' : 'GAME.START') | translate }}
+        </button>
+        <p class="muted total">{{ 'GAME.TOTAL' | translate: { count: collected().size, total } }}</p>
+        <progress [value]="collected().size" [max]="total" [attr.aria-label]="'GAME.TOTAL' | translate: { count: collected().size, total }"></progress>
+      </div>
+    </div>
+  } @else {
+    <div class="round">
+      <div class="round-head">
+        <strong><bdi>{{ stop().code }}</bdi> {{ language.pick(stop().title.ar, stop().title.en) }}</strong>
+        <button type="button" class="leave" (click)="open('map')"><app-icon name="x" /> {{ 'GAME.LEAVE' | translate }}</button>
+      </div>
+      <ng-container [ngTemplateOutlet]="tiles" />
+
+      @switch (view()) {
+        @case ('learn') {
+          <h3 #focusPoint tabindex="-1">{{ 'GAME.LEARN' | translate }}</h3>
+          <div class="cards">
+            @for (term of set(); track term.symbol) {
+              <article>
+                <bdi class="symbol">{{ term.symbol }}</bdi>
+                <h4>{{ language.pick(term.term.ar, term.term.en) }}</h4>
+                @if (language.lang() === 'ar') {
+                  <bdi class="english">{{ term.term.en }}</bdi>
+                }
+                <p>{{ language.pick(term.definition.ar, term.definition.en) }}</p>
+              </article>
+            }
+          </div>
+          <button type="button" class="edu-button" (click)="beginQuestions()">{{ 'GAME.READY' | translate }}</button>
+        }
+        @case ('ask') {
+          <p class="muted">{{ 'GAME.WHICH' | translate }}</p>
+          @if (picked()) {
+            <h3>{{ clue() }}</h3>
+          } @else {
+            <h3 #focusPoint tabindex="-1">{{ clue() }}</h3>
+          }
+          <div class="choices">
+            @for (choice of choices(); track choice.symbol) {
+              <button type="button" [disabled]="!!picked()" [class.right]="picked() && choice === question()" [class.wrong]="picked() === choice && choice !== question()" (click)="pick(choice)">
+                <bdi class="symbol">{{ choice.symbol }}</bdi>
+                <span>{{ language.pick(choice.term.ar, choice.term.en) }}</span>
+                @if (picked() && choice === question()) {
+                  <app-icon name="check" />
+                } @else if (picked() === choice) {
+                  <app-icon name="x" />
+                }
+              </button>
+            }
+          </div>
+          <div class="answer">
+            <p role="status">
+              @if (picked(); as choice) {
+                {{ (choice === question() ? 'GAME.RIGHT' : 'GAME.WRONG') | translate: { term: language.pick(question().term.ar, question().term.en) } }}
+              }
+            </p>
+            @if (picked()) {
+              <button #focusPoint type="button" class="edu-button" (click)="proceed()">{{ 'GAME.NEXT' | translate }}</button>
+            }
+          </div>
+        }
+        @case ('end') {
+          <h3 #focusPoint tabindex="-1">{{ 'GAME.DONE' | translate }}</h3>
+          <p class="muted">{{ 'GAME.SCORE' | translate: { count: firstTry(), total: askedCount() } }}</p>
+          <div class="buttons">
+            @if (next(); as following) {
+              <button type="button" class="edu-button" (click)="start(following)">{{ 'GAME.NEXT_LESSON' | translate }}: <bdi>{{ following.code }}</bdi></button>
+            }
+            @if (video(); as lesson) {
+              <a [routerLink]="['/courses', lesson.course_id]" [queryParams]="{ lesson: lesson.id }" class="edu-button-outline"><app-icon name="play" /> {{ 'LANDING.WATCH' | translate }}</a>
+            }
+            <button type="button" class="edu-button-outline" (click)="open('map')">{{ 'GAME.MAP' | translate }}</button>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>
+
+<ng-template #tiles>
+  <div class="tiles" role="img" [attr.aria-label]="'GAME.LESSON_COUNT' | translate: { count: count(stop()), total: stop().terms.length }">
+    @for (term of stop().terms; track term.symbol) {
+      <bdi [class.lit]="collected().has(term.symbol)">{{ collected().has(term.symbol) ? term.symbol : '' }}</bdi>
+    }
+  </div>
+</ng-template>
