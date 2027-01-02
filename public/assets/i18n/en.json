@@ -350,8 +350,8 @@
   "COURSES": {
     "TITLE": "Courses",
     "SUBTITLE": "Choose your school year, then the course you want to start with.",
-    "AI_TITLE": "Important: this content is AI-generated",
-    "AI_DESC": "The videos and attachments on this page are samples created and collected with AI to help try out the system. They are not the actual curriculum lectures.",
+    "AI_TITLE": "About this page",
+    "AI_DESC": "The lessons follow the Ministry textbook. The videos come from educational YouTube channels, named in each lesson's details. The summaries and questions were written with the help of AI and may contain mistakes; the Ministry textbook is the reference.",
     "LOADING": "Loading...",
     "AVAILABLE": "Available Lessons",
     "LOCKED_TITLE": "This lesson is currently locked",

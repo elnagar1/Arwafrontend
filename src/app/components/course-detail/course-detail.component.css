@@ -25,6 +25,10 @@
   color: var(--text-secondary);
 }
 
+.description {
+  white-space: pre-line;
+}
+
 .tag {
   display: inline-block;
   padding: 3px 12px;
