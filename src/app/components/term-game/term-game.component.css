@@ -1,7 +1,8 @@
 .board {
   display: grid;
-  min-height: 560px;
-  padding: 28px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
   border: 1px solid var(--border-light);
   border-radius: 12px;
   background: var(--bg-card);
@@ -21,11 +22,194 @@ h3:focus {
   outline: none;
 }
 
-/* The path through the book */
-.map {
+/* The adventure */
+.stage {
+  position: relative;
+  overflow: hidden;
+  height: min(520px, 100svh - 110px);
+  min-height: 300px;
+  border-radius: 10px;
+  scroll-margin: 84px 0 90px;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stage > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  position: absolute;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 18px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.panel p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.panel h3 {
+  font-size: 1.2rem;
+}
+
+.panel .edu-button,
+.panel .edu-button-outline {
+  padding: 9px 20px;
+}
+
+.start {
+  inset-inline-start: 14px;
+  max-width: min(380px, 100% - 28px);
+}
+
+.say {
+  left: 50%;
+  width: max-content;
+  max-width: min(620px, 100% - 20px);
+  transform: translateX(-50%);
+}
+
+/* Beside the bug where there is room, so it stays in sight. */
+@media (min-width: 1000px) {
+  .say[data-says="question"],
+  .say[data-says="wrong"],
+  .say[data-says="right"] {
+    left: 14px;
+    max-width: 350px;
+    transform: none;
+  }
+}
+
+.clue {
+  font-weight: 600;
+}
+
+.good {
+  color: var(--success-text);
+}
+
+.bad {
+  color: var(--error-text);
+}
+
+.heroes {
+  display: flex;
+  gap: 8px;
+}
+
+.heroes button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+:host-context([dir="rtl"]) .heroes button {
+  padding: 4px 4px 4px 12px;
+}
+
+.heroes canvas {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+
+.heroes .chosen {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* Buttons for fingers */
+.controls {
+  display: none;
+  gap: 10px;
+}
+
+.controls button {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 40px;
+  place-items: center;
+  flex: 1;
+  height: 60px;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-option);
+  color: var(--text-main);
+  font-size: 1.7rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.controls button:active {
+  background: var(--tint);
+}
+
+.controls .left app-icon {
+  transform: rotate(-90deg);
+}
+
+.controls .right app-icon {
+  transform: rotate(90deg);
+}
+
+.controls .jump {
+  flex: 1.6;
+  margin-left: auto;
+}
+
+@media (pointer: coarse), (max-width: 700px) {
+  .controls {
+    display: flex;
+  }
+
+  /* Leaves room for the buttons, clear of the floating WhatsApp link. */
+  .stage {
+    height: min(520px, 100svh - 250px);
+    scroll-margin-bottom: 166px;
+  }
+
+  .keys {
+    display: none;
+  }
+}
+
+/* The path through the book */
+.path {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.foot progress {
+  flex: 1;
+  min-width: 120px;
 }
 
 .chapter {
@@ -35,10 +219,6 @@ h3:focus {
   gap: 8px 16px;
   padding: 9px 0;
   border-bottom: 1px solid var(--border-light);
-}
-
-.chapter:last-child {
-  border: 0;
 }
 
 .chapter-name b {
@@ -80,22 +260,6 @@ h3:focus {
 .stop.done {
   background: var(--tint);
   color: var(--tone);
-}
-
-.chosen-stop {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 16px;
-}
-
-.chosen-stop h3 {
-  margin-top: -12px;
-}
-
-.total {
-  margin-bottom: -10px;
 }
 
 progress {
@@ -274,17 +438,11 @@ progress::-moz-progress-bar {
 
 @media (max-width: 900px) {
   .board {
-    min-height: 0;
-    padding: 18px;
+    padding: 12px;
   }
 
-  .map {
+  .path {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .chosen-stop {
-    order: -1;
   }
 }
 

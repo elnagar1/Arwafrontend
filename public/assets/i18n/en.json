@@ -825,12 +825,12 @@
     "7": "Neural network: signals pass from one layer to the next until they reach a result."
   },
   "GAME": {
-    "TITLE": "Collect the curriculum's terms",
-    "ABOUT": "A game that takes you through the book lesson by lesson: meet four terms, then pick each one from its meaning to add it to your collection. Your progress stays on this device.",
+    "TITLE": "The curriculum adventure",
+    "ABOUT": "Pick your hero and walk through the book lesson by lesson: meet people who explain the terms, then beat the bug that blocks the gate with the right answers. Your progress stays on this device.",
     "LESSON": "Lesson",
-    "START": "Start the lesson",
-    "CONTINUE": "Continue the lesson",
-    "REVIEW": "Review the lesson",
+    "START": "Start the adventure",
+    "CONTINUE": "Continue the adventure",
+    "REVIEW": "Play the lesson again",
     "TOTAL": "{{count}} of {{total}} terms collected",
     "LESSON_COUNT": "{{count}} of {{total}} collected in this lesson",
     "LEAVE": "Map",
@@ -843,6 +843,22 @@
     "NEXT": "Next",
     "DONE": "You collected the whole lesson",
     "SCORE": "Right the first time: {{count}} of {{total}}",
-    "NEXT_LESSON": "Next lesson"
+    "NEXT_LESSON": "Next lesson",
+    "HERO": "Pick your hero",
+    "COMMA": ",",
+    "GOT_IT": "Got it",
+    "HINT": "Walk to the right and meet everyone with a ! above them.",
+    "KEYS": "Arrows to walk, space to jump.",
+    "GO_GATE": "You met everyone. Go on to the gate; somebody is waiting there.",
+    "MISSING": "There are people you have not met yet ({{count}}). Go back and look for a !",
+    "HIT": "Jump and hit the box with the right term:",
+    "NOT_IT": "Not that one. Try another box:",
+    "GATE_OPEN": "You beat the bug! The gate is open, walk through.",
+    "STAGE_DONE": "Stage complete",
+    "NEXT_STAGE": "Next stage",
+    "CARDS": "Just the questions",
+    "LEFT": "Left",
+    "RIGHTWARDS": "Right",
+    "JUMP": "Jump"
   }
 }

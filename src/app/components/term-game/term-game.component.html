@@ -1,38 +1,129 @@
 <div class="board" [attr.data-chapter]="stop().chapter">
-  @if (view() === 'map') {
-    <div class="map">
-      <div class="path">
-        @for (chapter of chapters; track chapter.number) {
-          <div class="chapter" role="group" [attr.data-chapter]="chapter.number" [attr.aria-label]="language.pick(chapter.title.ar, chapter.title.en)">
-            <span class="chapter-name"><b>{{ chapter.number }}</b> {{ language.pick(chapter.title.ar, chapter.title.en) }}</span>
-            <span class="stops">
-              @for (item of chapter.stops; track item.code) {
-                <button type="button" class="stop" [class.done]="count(item) === item.terms.length" [class.chosen]="item === stop()"
-                        [attr.aria-pressed]="item === stop()" [attr.aria-label]="item.code + ' ' + language.pick(item.title.ar, item.title.en)" (click)="stop.set(item)">
-                  <bdi>{{ item.code }}</bdi>
-                  @if (count(item) === item.terms.length) {
-                    <app-icon name="check" />
-                  } @else {
-                    <small><bdi>{{ count(item) }}/{{ item.terms.length }}</bdi></small>
-                  }
-                </button>
-              }
-            </span>
+  @if (view() === 'map' || view() === 'play') {
+    @if (view() === 'play') {
+      <div class="round-head">
+        <strong><bdi>{{ stop().code }}</bdi> {{ language.pick(stop().title.ar, stop().title.en) }}</strong>
+        <button type="button" class="leave" (click)="open('map')"><app-icon name="x" /> {{ 'GAME.LEAVE' | translate }}</button>
+      </div>
+    }
+
+    <div #stage class="stage" [attr.tabindex]="view() === 'play' ? 0 : null" role="group" [attr.aria-label]="'GAME.TITLE' | translate"
+         (keydown)="key($event, true)" (keyup)="key($event, false)" (blur)="letGo()">
+      <canvas #world aria-hidden="true"></canvas>
+
+      @if (view() === 'map') {
+        <div class="panel start">
+          <p class="muted">{{ 'GAME.LESSON' | translate }} <bdi>{{ stop().code }}</bdi></p>
+          <h3 #focusPoint tabindex="-1">{{ language.pick(stop().title.ar, stop().title.en) }}</h3>
+          <div class="heroes" role="group" [attr.aria-label]="'GAME.HERO' | translate">
+            @for (item of heroes; track item.id) {
+              <button type="button" [class.chosen]="item.id === hero()" [attr.aria-pressed]="item.id === hero()" (click)="chooseHero(item.id)">
+                <canvas #portrait width="96" height="96" aria-hidden="true"></canvas>
+                {{ language.pick(item.name.ar, item.name.en) }}
+              </button>
+            }
           </div>
+          <button type="button" class="edu-button" (click)="start(stop(), false)">
+            <app-icon name="play" /> {{ (count(stop()) === stop().terms.length ? 'GAME.REVIEW' : count(stop()) ? 'GAME.CONTINUE' : 'GAME.START') | translate }}
+          </button>
+        </div>
+      } @else {
+        <div class="panel say" [attr.data-says]="message()" aria-live="polite">
+          @switch (message()) {
+            @case ('talk') {
+              @if (speaker(); as talk) {
+                <p class="muted">{{ language.pick(talk.person.name.ar, talk.person.name.en) }}{{ 'GAME.COMMA' | translate }} {{ language.pick(talk.person.job.ar, talk.person.job.en) }}</p>
+                <h3>{{ language.pick(talk.term.term.ar, talk.term.term.en) }}
+                  @if (language.lang() === 'ar') {
+                    <bdi class="english">{{ talk.term.term.en }}</bdi>
+                  }
+                </h3>
+                <p>{{ language.pick(talk.term.definition.ar, talk.term.definition.en) }}</p>
+                <button type="button" class="edu-button" (click)="listened()">{{ 'GAME.GOT_IT' | translate }}</button>
+              }
+            }
+            @case ('question') {
+              <p class="muted">{{ 'GAME.HIT' | translate }}</p>
+              <p class="clue">{{ clue() }}</p>
+            }
+            @case ('wrong') {
+              <p class="muted bad">{{ 'GAME.NOT_IT' | translate }}</p>
+              <p class="clue">{{ clue() }}</p>
+            }
+            @case ('right') {
+              <p class="clue good"><app-icon name="check" /> {{ 'GAME.RIGHT' | translate: { term: shortName(question()) } }}</p>
+            }
+            @case ('done') {
+              <h3>{{ 'GAME.STAGE_DONE' | translate }}</h3>
+              <p class="muted">{{ 'GAME.LESSON_COUNT' | translate: { count: count(stop()), total: stop().terms.length } }}</p>
+              <button type="button" class="edu-button" (click)="nextSet()">{{ 'GAME.NEXT_STAGE' | translate }}</button>
+            }
+            @case ('end') {
+              <h3>{{ 'GAME.DONE' | translate }}</h3>
+              <p class="muted">{{ 'GAME.SCORE' | translate: { count: firstTry(), total: askedCount() } }}</p>
+              <div class="buttons">
+                @if (next(); as following) {
+                  <button type="button" class="edu-button" (click)="start(following)">{{ 'GAME.NEXT_LESSON' | translate }}: <bdi>{{ following.code }}</bdi></button>
+                }
+                <ng-container [ngTemplateOutlet]="watch" />
+              </div>
+            }
+            @case ('missing') {
+              <p>{{ 'GAME.MISSING' | translate: { count: missing() } }}</p>
+            }
+            @case ('ready') {
+              <p>{{ 'GAME.GO_GATE' | translate }}</p>
+            }
+            @case ('open') {
+              <p>{{ 'GAME.GATE_OPEN' | translate }}</p>
+            }
+            @default {
+              <p>{{ 'GAME.HINT' | translate }} <span class="keys">{{ 'GAME.KEYS' | translate }}</span></p>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    @if (view() === 'play') {
+      <div class="controls" dir="ltr">
+        @for (control of controls; track control.key) {
+          <button type="button" tabindex="-1" [class]="control.key" [attr.aria-label]="control.label | translate"
+                  (pointerdown)="touch($event, control.key, true)" (pointerup)="touch($event, control.key, false)" (pointerleave)="touch($event, control.key, false)"
+                  (pointercancel)="touch($event, control.key, false)" (contextmenu)="$event.preventDefault()"><app-icon name="chevron-up" /></button>
         }
       </div>
+    }
 
-      <div class="chosen-stop">
-        <p class="muted">{{ 'GAME.LESSON' | translate }} <bdi>{{ stop().code }}</bdi></p>
-        <h3 #focusPoint tabindex="-1">{{ language.pick(stop().title.ar, stop().title.en) }}</h3>
-        <ng-container [ngTemplateOutlet]="tiles" />
-        <button type="button" class="edu-button" (click)="start(stop())">
-          {{ (count(stop()) === stop().terms.length ? 'GAME.REVIEW' : count(stop()) ? 'GAME.CONTINUE' : 'GAME.START') | translate }}
-        </button>
-        <p class="muted total">{{ 'GAME.TOTAL' | translate: { count: collected().size, total } }}</p>
-        <progress [value]="collected().size" [max]="total" [attr.aria-label]="'GAME.TOTAL' | translate: { count: collected().size, total }"></progress>
-      </div>
+    <ng-container [ngTemplateOutlet]="tiles" />
+
+    @if (view() === 'map') {
+    <div class="path">
+      @for (chapter of chapters; track chapter.number) {
+        <div class="chapter" role="group" [attr.data-chapter]="chapter.number" [attr.aria-label]="language.pick(chapter.title.ar, chapter.title.en)">
+          <span class="chapter-name"><b>{{ chapter.number }}</b> {{ language.pick(chapter.title.ar, chapter.title.en) }}</span>
+          <span class="stops">
+            @for (item of chapter.stops; track item.code) {
+              <button type="button" class="stop" [class.done]="count(item) === item.terms.length" [class.chosen]="item === stop()"
+                      [attr.aria-pressed]="item === stop()" [attr.aria-label]="item.code + ' ' + language.pick(item.title.ar, item.title.en)" (click)="choose(item)">
+                <bdi>{{ item.code }}</bdi>
+                @if (count(item) === item.terms.length) {
+                  <app-icon name="check" />
+                } @else {
+                  <small><bdi>{{ count(item) }}/{{ item.terms.length }}</bdi></small>
+                }
+              </button>
+            }
+          </span>
+        </div>
+      }
     </div>
+      <div class="foot">
+        <p class="muted">{{ 'GAME.TOTAL' | translate: { count: collected().size, total } }}</p>
+        <progress [value]="collected().size" [max]="total" [attr.aria-label]="'GAME.TOTAL' | translate: { count: collected().size, total }"></progress>
+        <button type="button" class="leave" (click)="start(stop(), true)">{{ 'GAME.CARDS' | translate }}</button>
+      </div>
+    }
   } @else {
     <div class="round">
       <div class="round-head">
@@ -56,7 +147,7 @@
               </article>
             }
           </div>
-          <button type="button" class="edu-button" (click)="beginQuestions()">{{ 'GAME.READY' | translate }}</button>
+          <button type="button" class="edu-button" (click)="ask()">{{ 'GAME.READY' | translate }}</button>
         }
         @case ('ask') {
           <p class="muted">{{ 'GAME.WHICH' | translate }}</p>
@@ -96,9 +187,7 @@
             @if (next(); as following) {
               <button type="button" class="edu-button" (click)="start(following)">{{ 'GAME.NEXT_LESSON' | translate }}: <bdi>{{ following.code }}</bdi></button>
             }
-            @if (video(); as lesson) {
-              <a [routerLink]="['/courses', lesson.course_id]" [queryParams]="{ lesson: lesson.id }" class="edu-button-outline"><app-icon name="play" /> {{ 'LANDING.WATCH' | translate }}</a>
-            }
+            <ng-container [ngTemplateOutlet]="watch" />
             <button type="button" class="edu-button-outline" (click)="open('map')">{{ 'GAME.MAP' | translate }}</button>
           </div>
         }
@@ -106,6 +195,12 @@
     </div>
   }
 </div>
+
+<ng-template #watch>
+  @if (video(); as lesson) {
+    <a [routerLink]="['/courses', lesson.course_id]" [queryParams]="{ lesson: lesson.id }" class="edu-button-outline"><app-icon name="play" /> {{ 'LANDING.WATCH' | translate }}</a>
+  }
+</ng-template>
 
 <ng-template #tiles>
   <div class="tiles" role="img" [attr.aria-label]="'GAME.LESSON_COUNT' | translate: { count: count(stop()), total: stop().terms.length }">
