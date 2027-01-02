@@ -14,7 +14,7 @@
 
 @switch (status()) {
   @case ('loading') {
-    <p class="message">{{ 'COURSES.LOADING' | translate }} ⏳</p>
+    <p class="message">{{ 'COURSES.LOADING' | translate }}</p>
   }
   @case ('failed') {
     <p class="message" role="alert">{{ 'COURSES.ERR_LOAD' | translate }}</p>
@@ -29,16 +29,16 @@
             @if (exam.course.grade) {
               <span class="tag">{{ 'GRADES.' + exam.course.grade | translate }}</span>
             }
-            <span class="tag">❓ {{ 'EXAMS.QUESTIONS' | translate: { count: exam.question_count } }}</span>
-            <span class="tag">⏱️ {{ 'EXAMS.MINUTES' | translate: { count: exam.duration_minutes } }}</span>
+            <span class="tag"><app-icon name="circle-question-mark" /> {{ 'EXAMS.QUESTIONS' | translate: { count: exam.question_count } }}</span>
+            <span class="tag"><app-icon name="timer" /> {{ 'EXAMS.MINUTES' | translate: { count: exam.duration_minutes } }}</span>
             @if (exam.pass_percent) {
-              <span class="tag">🎯 {{ 'EXAMS.PASS_MARK' | translate: { percent: exam.pass_percent } }}</span>
+              <span class="tag"><app-icon name="target" /> {{ 'EXAMS.PASS_MARK' | translate: { percent: exam.pass_percent } }}</span>
             }
             @if (exam.max_attempts) {
-              <span class="tag">🔁 {{ (exam.attempts_left === null ? 'EXAMS.MAX_ATTEMPTS' : 'EXAMS.ATTEMPTS_LEFT') | translate: { count: exam.attempts_left ?? exam.max_attempts } }}</span>
+              <span class="tag"><app-icon name="rotate-ccw" /> {{ (exam.attempts_left === null ? 'EXAMS.MAX_ATTEMPTS' : 'EXAMS.ATTEMPTS_LEFT') | translate: { count: exam.attempts_left ?? exam.max_attempts } }}</span>
             }
             @if (!exam.show_results) {
-              <span class="tag">🔒 {{ 'EXAMS.RESULT_LATER' | translate }}</span>
+              <span class="tag"><app-icon name="lock" /> {{ 'EXAMS.RESULT_LATER' | translate }}</span>
             }
           </p>
           @if (exam.blocked === 'not_open' && exam.available_from) {

@@ -3,7 +3,7 @@
   <button *ngIf="!form" type="button" class="edu-button" (click)="openForm()">+ {{ 'ADMIN.ADD_GROUP' | translate }}</button>
 </div>
 
-<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }}</p>
 
 <div *ngIf="!loading && !form" class="modern-card table-card">
   <table *ngIf="groups.length > 0">
@@ -28,8 +28,8 @@
         <td>{{ 'ADMIN.SEATS_TAKEN' | translate: { taken: group.active_bookings_count, capacity: group.capacity } }}</td>
         <td><span class="badge" [class.off]="!group.is_active">{{ (group.is_active ? 'ADMIN.OPEN' : 'ADMIN.HIDDEN') | translate }}</span></td>
         <td class="actions">
-          <button type="button" class="action-btn" (click)="openForm(group)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
-          <button type="button" class="action-btn danger" (click)="remove(group)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+          <button type="button" class="action-btn" (click)="openForm(group)"><app-icon name="pencil" /> {{ 'ADMIN.EDIT' | translate }}</button>
+          <button type="button" class="action-btn danger" (click)="remove(group)"><app-icon name="trash-2" /> {{ 'ADMIN.DELETE' | translate }}</button>
         </td>
       </tr>
     </tbody>

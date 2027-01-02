@@ -11,11 +11,12 @@ import {
 import { LanguageService } from '../../i18n/language.service';
 import { SiteService } from '../../site/site.service';
 import { STUDENT_API, StudentService } from '../../students/student.service';
+import { IconComponent } from '../../icons/icon.component';
 
 @Component({
   selector: 'app-booking',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, TranslatePipe],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.css'
 })

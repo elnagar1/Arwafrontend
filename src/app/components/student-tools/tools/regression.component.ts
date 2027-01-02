@@ -32,7 +32,7 @@ const PLOT = { left: 50, right: 580, top: 15, bottom: 265 };
         <text [attr.x]="plot.left - 6" [attr.y]="plot.top + 14" text-anchor="end">{{ format(m.maxY, 0) }}</text>
       </svg>
       <div class="legend">
-        <span><i style="background: var(--primary-blue); border-radius: 50%"></i>{{ 'TOOLS.REG_POINTS' | translate }}</span>
+        <span><i style="background: var(--accent); border-radius: 50%"></i>{{ 'TOOLS.REG_POINTS' | translate }}</span>
         <span><i style="background: #ea580c; height: 3px"></i>{{ 'TOOLS.REG_LINE' | translate }}</span>
         <span><i style="border-top: 2px dashed var(--text-secondary); height: 0"></i>{{ 'TOOLS.REG_ERRORS' | translate }}</span>
       </div>

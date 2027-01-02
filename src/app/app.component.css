@@ -58,7 +58,7 @@
 
 .nav-links a {
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--text-main);
   white-space: nowrap;
 }
@@ -83,7 +83,6 @@
   padding: 0.5rem 1.2rem;
   font-size: 0.95rem;
   white-space: nowrap;
-  box-shadow: none;
 }
 
 .book-short,
@@ -95,33 +94,18 @@
 .theme-btn,
 .account-btn,
 .menu-btn {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
   height: 40px;
   border: 1px solid var(--border-light);
-  border-radius: 10px;
-  background: var(--bg-soft);
+  border-radius: 8px;
+  background: transparent;
   color: var(--text-main);
+  font-size: 1.1rem;
 }
 
-.lang-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.theme-btn,
-.account-btn {
-  flex-shrink: 0;
-  width: 40px;
-}
-
-.account-btn {
-  display: grid;
-  place-items: center;
-}
 
 .support-btn {
   position: fixed;
@@ -134,23 +118,20 @@
   height: 56px;
   border-radius: 50%;
   background: #25d366;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  color: white;
   font-size: 1.6rem;
 }
 
 .menu-btn {
   display: none;
-  flex-shrink: 0;
-  width: 40px;
-  font-size: 1.3rem;
-  line-height: 1;
 }
 
 .lang-btn:hover,
 .theme-btn:hover,
 .account-btn:hover,
 .menu-btn:hover {
-  border-color: var(--primary-indigo);
+  border-color: var(--text-secondary);
 }
 
 @media (max-width: 1150px) {
@@ -160,7 +141,7 @@
   }
 
   .menu-btn {
-    display: block;
+    display: grid;
   }
 
   .nav-links {
@@ -175,7 +156,7 @@
     padding: 10px 20px 20px;
     background: var(--bg-header);
     border-bottom: 1px solid var(--border-light);
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--shadow);
   }
 
   .nav-links.open {
@@ -213,12 +194,6 @@
     font-size: 0.85rem;
   }
 
-  .lang-btn {
-    padding: 0 9px;
-    font-size: 0.8rem;
-  }
-
-  .lang-btn span,
   .account-btn,
   .book-long {
     display: none;

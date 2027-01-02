@@ -7,6 +7,7 @@ import { STUDENT_API, StudentService } from '../../students/student.service';
 import { Answer, Question } from '../../students/types';
 import { QuestionCardComponent } from '../question-card/question-card.component';
 import { StudentNavComponent } from '../student-nav/student-nav.component';
+import { IconComponent } from '../../icons/icon.component';
 
 interface Daily {
   question: Question | null;
@@ -24,7 +25,7 @@ interface Leader {
 @Component({
   selector: 'app-challenge',
   standalone: true,
-  imports: [QuestionCardComponent, RouterLink, StudentNavComponent, TranslatePipe],
+  imports: [IconComponent, QuestionCardComponent, RouterLink, StudentNavComponent, TranslatePipe],
   templateUrl: './challenge.component.html',
   styleUrls: ['../../students/student-pages.css', './challenge.component.css']
 })

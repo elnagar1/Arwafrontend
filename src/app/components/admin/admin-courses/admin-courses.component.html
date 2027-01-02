@@ -3,7 +3,7 @@
   <button *ngIf="!form && !ordering" type="button" class="edu-button" (click)="openForm()">+ {{ 'ADMIN.ADD_COURSE' | translate }}</button>
 </div>
 
-<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }}</p>
 
 <div *ngIf="!loading && !form && !ordering" class="modern-card table-card">
   <table *ngIf="courses.length > 0">
@@ -19,16 +19,16 @@
     <tbody>
       <tr *ngFor="let course of courses; let i = index; let first = first; let last = last">
         <td class="actions">
-          <button type="button" class="action-btn" [disabled]="first || saving" [attr.aria-label]="'ADMIN.MOVE_UP' | translate" (click)="moveCourse(i, -1)">▲</button>
-          <button type="button" class="action-btn" [disabled]="last || saving" [attr.aria-label]="'ADMIN.MOVE_DOWN' | translate" (click)="moveCourse(i, 1)">▼</button>
+          <button type="button" class="action-btn" [disabled]="first || saving" [attr.aria-label]="'ADMIN.MOVE_UP' | translate" (click)="moveCourse(i, -1)"><app-icon name="chevron-up" /></button>
+          <button type="button" class="action-btn" [disabled]="last || saving" [attr.aria-label]="'ADMIN.MOVE_DOWN' | translate" (click)="moveCourse(i, 1)"><app-icon name="chevron-down" /></button>
         </td>
         <td><strong dir="auto">{{ language.pick(course.title, course.title_en) }}</strong></td>
         <td>{{ course.grade ? ('GRADES.' + course.grade | translate) : '—' }}</td>
         <td><span class="badge" [class.off]="!course.is_published">{{ (course.is_published ? 'ADMIN.PUBLISHED' : 'ADMIN.DRAFT') | translate }}</span></td>
         <td class="actions">
           <button type="button" class="action-btn" (click)="openLessons(course)">{{ 'ADMIN.LESSONS' | translate }} ({{ course.videos_count }})</button>
-          <button type="button" class="action-btn" (click)="openForm(course)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
-          <button type="button" class="action-btn danger" (click)="remove(course)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+          <button type="button" class="action-btn" (click)="openForm(course)"><app-icon name="pencil" /> {{ 'ADMIN.EDIT' | translate }}</button>
+          <button type="button" class="action-btn danger" (click)="remove(course)"><app-icon name="trash-2" /> {{ 'ADMIN.DELETE' | translate }}</button>
         </td>
       </tr>
     </tbody>
@@ -42,8 +42,8 @@
   <ol class="lesson-order">
     <li *ngFor="let lesson of lessons; let i = index; let first = first; let last = last">
       <span class="actions">
-        <button type="button" class="action-btn" [disabled]="first || saving" [attr.aria-label]="'ADMIN.MOVE_UP' | translate" (click)="moveLesson(i, -1)">▲</button>
-        <button type="button" class="action-btn" [disabled]="last || saving" [attr.aria-label]="'ADMIN.MOVE_DOWN' | translate" (click)="moveLesson(i, 1)">▼</button>
+        <button type="button" class="action-btn" [disabled]="first || saving" [attr.aria-label]="'ADMIN.MOVE_UP' | translate" (click)="moveLesson(i, -1)"><app-icon name="chevron-up" /></button>
+        <button type="button" class="action-btn" [disabled]="last || saving" [attr.aria-label]="'ADMIN.MOVE_DOWN' | translate" (click)="moveLesson(i, 1)"><app-icon name="chevron-down" /></button>
       </span>
       <span dir="auto">{{ language.pick(lesson.title, lesson.title_en) }}</span>
       <small *ngIf="lesson.section" dir="auto">{{ language.pick(lesson.section, lesson.section_en) }}</small>

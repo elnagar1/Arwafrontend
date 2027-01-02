@@ -10,11 +10,12 @@ import { Course, groupBySection, youtubeId } from '../../courses/course';
 import { environment } from '../../../environments/environment';
 import { LanguageService } from '../../i18n/language.service';
 import { StudentService } from '../../students/student.service';
+import { IconComponent } from '../../icons/icon.component';
 
 @Component({
   selector: 'app-course-detail',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [IconComponent, RouterLink, TranslatePipe],
   templateUrl: './course-detail.component.html',
   styleUrl: './course-detail.component.css'
 })

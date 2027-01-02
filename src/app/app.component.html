@@ -13,7 +13,7 @@
       <a routerLink="/glossary" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.GLOSSARY' | translate }}</a>
       <a routerLink="/tools" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TOOLS' | translate }}</a>
       <a routerLink="/" fragment="about-instructor" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.ABOUT' | translate }}</a>
-      <a [routerLink]="students.student() ? '/progress' : '/account'" routerLinkActive="active" class="phone-only" (click)="isMobileMenuOpen = false">👤 {{ (students.student() ? 'STUDENT.PROGRESS' : 'STUDENT.SIGN_IN_OR_UP') | translate }}</a>
+      <a [routerLink]="students.student() ? '/progress' : '/account'" routerLinkActive="active" class="phone-only" (click)="isMobileMenuOpen = false"><app-icon name="user" /> {{ (students.student() ? 'STUDENT.PROGRESS' : 'STUDENT.SIGN_IN_OR_UP') | translate }}</a>
     </nav>
 
     <div class="header-actions">
@@ -23,14 +23,13 @@
       </a>
       <a [routerLink]="students.student() ? '/progress' : '/account'" class="account-btn" (click)="isMobileMenuOpen = false"
          [attr.aria-label]="(students.student() ? 'STUDENT.PROGRESS' : 'STUDENT.SIGN_IN_OR_UP') | translate"
-         [title]="(students.student() ? 'STUDENT.PROGRESS' : 'STUDENT.SIGN_IN_OR_UP') | translate">👤</a>
-      <button type="button" class="lang-btn" [attr.lang]="language.lang() === 'ar' ? 'en' : 'ar'" (click)="language.toggle()">
-        <span aria-hidden="true">🌐</span> {{ 'NAVBAR.LANG_TOGGLE' | translate }}
-      </button>
+         [title]="(students.student() ? 'STUDENT.PROGRESS' : 'STUDENT.SIGN_IN_OR_UP') | translate"><app-icon name="user" /></a>
+      <button type="button" class="lang-btn" [attr.lang]="language.lang() === 'ar' ? 'en' : 'ar'" [attr.aria-label]="'NAVBAR.LANG_TOGGLE' | translate"
+              [title]="'NAVBAR.LANG_TOGGLE' | translate" (click)="language.toggle()"><app-icon name="languages" /></button>
       <button type="button" class="theme-btn" [attr.aria-label]="(theme.theme() === 'dark' ? 'NAVBAR.LIGHT_MODE' : 'NAVBAR.DARK_MODE') | translate"
-              [title]="(theme.theme() === 'dark' ? 'NAVBAR.LIGHT_MODE' : 'NAVBAR.DARK_MODE') | translate" (click)="theme.toggle()">{{ theme.theme() === 'dark' ? '☀️' : '🌙' }}</button>
+              [title]="(theme.theme() === 'dark' ? 'NAVBAR.LIGHT_MODE' : 'NAVBAR.DARK_MODE') | translate" (click)="theme.toggle()"><app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" /></button>
       <button type="button" class="menu-btn" aria-controls="site-menu" [attr.aria-expanded]="isMobileMenuOpen"
-              [attr.aria-label]="'NAVBAR.MENU' | translate" (click)="toggleMobileMenu()">{{ isMobileMenuOpen ? '✕' : '☰' }}</button>
+              [attr.aria-label]="'NAVBAR.MENU' | translate" (click)="toggleMobileMenu()"><app-icon [name]="isMobileMenuOpen ? 'x' : 'menu'" /></button>
     </div>
   </div>
 </header>
@@ -40,5 +39,5 @@
 </main>
 
 @if (supportLink(); as link) {
-  <a [href]="link" target="_blank" rel="noopener" class="support-btn" [attr.aria-label]="'NAVBAR.SUPPORT' | translate" [title]="'NAVBAR.SUPPORT' | translate">💬</a>
+  <a [href]="link" target="_blank" rel="noopener" class="support-btn" [attr.aria-label]="'NAVBAR.SUPPORT' | translate" [title]="'NAVBAR.SUPPORT' | translate"><app-icon name="whatsapp" /></a>
 }

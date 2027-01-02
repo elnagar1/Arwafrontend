@@ -9,6 +9,7 @@ import { environment } from '../../../../environments/environment';
 import { formatDate, formatTime, formatTimestamp } from '../../../groups/schedule';
 import { LanguageService } from '../../../i18n/language.service';
 import { whatsappLink } from '../../../site/whatsapp';
+import { IconComponent } from '../../../icons/icon.component';
 
 type Status = 'pending' | 'confirmed' | 'cancelled';
 
@@ -35,7 +36,7 @@ interface Booking {
 @Component({
   selector: 'app-admin-bookings',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './admin-bookings.component.html',
   styleUrls: ['../admin-table.css', './admin-bookings.component.css']
 })

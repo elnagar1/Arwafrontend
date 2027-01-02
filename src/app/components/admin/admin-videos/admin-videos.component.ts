@@ -6,6 +6,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment';
 import { LanguageService } from '../../../i18n/language.service';
+import { IconComponent } from '../../../icons/icon.component';
 
 interface Course {
   id: number;
@@ -35,7 +36,7 @@ interface Video {
 @Component({
   selector: 'app-admin-videos',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-videos.component.html',
   styleUrl: './admin-videos.component.css'
 })

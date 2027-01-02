@@ -1,4 +1,4 @@
-<a routerLink="/courses" class="back">{{ 'COURSES.BACK' | translate }}</a>
+<a routerLink="/courses" class="back"><app-icon name="arrow-left" /> {{ 'COURSES.BACK' | translate }}</a>
 
 @if (course(); as course) {
   <header class="course-head">
@@ -10,7 +10,7 @@
   </header>
 
   <aside class="ai-note">
-    <strong>ℹ️ {{ 'COURSES.AI_TITLE' | translate }}</strong>
+    <strong><app-icon name="info" /> {{ 'COURSES.AI_TITLE' | translate }}</strong>
     <p>{{ 'COURSES.AI_DESC' | translate }}</p>
   </aside>
 
@@ -24,7 +24,7 @@
             <iframe [src]="url" [title]="language.pick(lesson.title, lesson.title_en)" allowfullscreen></iframe>
           } @else {
             <div class="locked">
-              <span aria-hidden="true">🔒</span>
+              <span aria-hidden="true"><app-icon name="lock" /></span>
               <h3>{{ (lesson.is_locked ? 'COURSES.LOCKED_TITLE' : 'COURSES.NO_VIDEO') | translate }}</h3>
               @if (lesson.is_locked) {
                 <p>{{ 'COURSES.LOCKED_DESC' | translate }}</p>
@@ -39,23 +39,23 @@
         @if (!lesson.is_locked) {
           <div class="files">
             @if (lesson.questions_count) {
-              <button type="button" class="edu-button" [disabled]="students.starting()" (click)="students.start({ type: 'quiz', video_id: lesson.id })">{{ 'COURSES.TAKE_QUIZ' | translate }} 🧠</button>
+              <button type="button" class="edu-button" [disabled]="students.starting()" (click)="students.start({ type: 'quiz', video_id: lesson.id })"><app-icon name="list-checks" /> {{ 'COURSES.TAKE_QUIZ' | translate }}</button>
             }
             <button type="button" class="edu-button-outline" [class.done]="students.completed().has(lesson.id)" [attr.aria-pressed]="students.completed().has(lesson.id)"
-                    [disabled]="saving()" (click)="toggleDone(lesson.id)">{{ (students.completed().has(lesson.id) ? 'COURSES.DONE' : 'COURSES.MARK_DONE') | translate }}</button>
+                    [disabled]="saving()" (click)="toggleDone(lesson.id)">@if (students.completed().has(lesson.id)) { <app-icon name="check" /> }{{ (students.completed().has(lesson.id) ? 'COURSES.DONE' : 'COURSES.MARK_DONE') | translate }}</button>
           </div>
         }
 
         <div class="files">
           @if (lesson.notes_url) {
-            <a [href]="lesson.notes_url" target="_blank" rel="noopener" class="edu-button">{{ 'COURSES.NOTES' | translate }} 📄</a>
+            <a [href]="lesson.notes_url" target="_blank" rel="noopener" class="edu-button"><app-icon name="file-text" /> {{ 'COURSES.NOTES' | translate }}</a>
           }
           @if (lesson.quiz_url) {
-            <a [href]="lesson.quiz_url" target="_blank" rel="noopener" class="edu-button-outline">{{ 'COURSES.QUIZ' | translate }} ✍️</a>
+            <a [href]="lesson.quiz_url" target="_blank" rel="noopener" class="edu-button-outline"><app-icon name="square-pen" /> {{ 'COURSES.QUIZ' | translate }}</a>
           }
           @if (lesson.attachments_closed) {
             <div class="closed">
-              <strong>🔒 {{ 'COURSES.NO_ATTACHMENTS_TITLE' | translate }}</strong>
+              <strong><app-icon name="lock" /> {{ 'COURSES.NO_ATTACHMENTS_TITLE' | translate }}</strong>
               <p>{{ 'COURSES.NO_ATTACHMENTS_DESC' | translate }}</p>
             </div>
           }
@@ -75,7 +75,7 @@
             @for (item of section.lessons; track item.id) {
               <a [routerLink]="[]" [queryParams]="{ lesson: item.id }" replaceUrl
                  class="lesson" [class.active]="item.id === lesson.id" [attr.aria-current]="item.id === lesson.id ? 'true' : null">
-                <span aria-hidden="true">{{ item.is_locked ? '🔒' : students.completed().has(item.id) ? '✅' : '▶' }}</span>
+                <span aria-hidden="true"><app-icon [name]="item.is_locked ? 'lock' : students.completed().has(item.id) ? 'check' : 'play'" /></span>
                 <span dir="auto">{{ language.pick(item.title, item.title_en) }}</span>
                 @if (item.is_free && !item.is_locked) {
                   <span class="tag free">{{ 'COURSES.FREE' | translate }}</span>
@@ -92,5 +92,5 @@
 } @else if (error()) {
   <p class="message" role="alert">{{ error()! | translate }}</p>
 } @else {
-  <p class="message">{{ 'COURSES.LOADING' | translate }} ⏳</p>
+  <p class="message">{{ 'COURSES.LOADING' | translate }}</p>
 }

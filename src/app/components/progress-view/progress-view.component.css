@@ -80,12 +80,12 @@ progress::-webkit-progress-bar {
 
 progress::-webkit-progress-value {
   border-radius: 8px;
-  background: var(--primary-blue);
+  background: var(--accent);
 }
 
 progress::-moz-progress-bar {
   border-radius: 8px;
-  background: var(--primary-blue);
+  background: var(--accent);
 }
 
 .weak progress::-webkit-progress-value {

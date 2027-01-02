@@ -24,7 +24,7 @@
   </section>
 
   <section class="panel">
-    <h2>🏆 {{ 'CHALLENGE.LEADERBOARD' | translate }}</h2>
+    <h2><app-icon name="trophy" /> {{ 'CHALLENGE.LEADERBOARD' | translate }}</h2>
     <p class="muted">{{ 'CHALLENGE.LEADERBOARD_HINT' | translate }}</p>
     @if (!students.student()) {
       <p class="message"><a routerLink="/account">{{ 'STUDENT.SIGN_IN_OR_UP' | translate }}</a></p>
@@ -32,7 +32,7 @@
       <ol>
         @for (leader of leaders(); track leader.rank) {
           <li [class.me]="leader.me">
-            <span>{{ leader.rank <= 3 ? ['🥇', '🥈', '🥉'][leader.rank - 1] : leader.rank }}</span>
+            <span class="rank" [attr.data-rank]="leader.rank">{{ leader.rank }}</span>
             <strong dir="auto">{{ leader.name }}</strong>
             @if (leader.me) {
               <span class="tag">{{ 'CHALLENGE.YOU' | translate }}</span>

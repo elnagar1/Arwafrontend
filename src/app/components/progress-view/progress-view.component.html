@@ -10,7 +10,7 @@
 
   @if (data.homework?.length) {
     <section class="panel">
-      <h2>📌 {{ 'PROGRESS.HOMEWORK' | translate }}</h2>
+      <h2><app-icon name="clipboard-list" /> {{ 'PROGRESS.HOMEWORK' | translate }}</h2>
       <ul>
         @for (item of data.homework; track item.id) {
           <li>
@@ -29,11 +29,11 @@
 
   @if (badges().length) {
     <section class="panel">
-      <h2>🏅 {{ 'PROGRESS.BADGES' | translate }}</h2>
+      <h2><app-icon name="award" /> {{ 'PROGRESS.BADGES' | translate }}</h2>
       <ul class="badges">
         @for (badge of badges(); track badge.label) {
           <li [class.locked]="!badge.earned">
-            <span aria-hidden="true">{{ badge.icon }}</span>{{ badge.label | translate }}
+            <span aria-hidden="true"><app-icon [name]="badge.icon" /></span>{{ badge.label | translate }}
             <small>{{ (badge.earned ? 'BADGES.EARNED' : 'BADGES.NOT_YET') | translate }}</small>
           </li>
         }
@@ -43,7 +43,7 @@
 
   <div class="columns">
     <section class="panel">
-      <h2>📚 {{ 'PROGRESS.COURSES' | translate }}</h2>
+      <h2><app-icon name="library" /> {{ 'PROGRESS.COURSES' | translate }}</h2>
       <ul>
         @for (course of data.courses; track course.id) {
           <li class="bar">
@@ -56,7 +56,7 @@
     </section>
 
     <section class="panel">
-      <h2>🎯 {{ 'PROGRESS.TOPICS' | translate }}</h2>
+      <h2><app-icon name="target" /> {{ 'PROGRESS.TOPICS' | translate }}</h2>
       <ul>
         @for (topic of data.topics; track topic.id) {
           <li class="bar" [class.weak]="topic.right / topic.total < weakBelow">
@@ -77,7 +77,7 @@
   </div>
 
   <section class="panel">
-    <h2>📒 {{ 'PROGRESS.MISTAKES' | translate: { count: data.mistakes_count } }}</h2>
+    <h2><app-icon name="notebook-text" /> {{ 'PROGRESS.MISTAKES' | translate: { count: data.mistakes_count } }}</h2>
     @if (data.mistakes.length) {
       <div class="row">
         @if (!readonly()) {
@@ -98,7 +98,7 @@
 
   <div class="columns">
     <section class="panel">
-      <h2>📝 {{ 'PROGRESS.RESULTS' | translate }}</h2>
+      <h2><app-icon name="notebook-pen" /> {{ 'PROGRESS.RESULTS' | translate }}</h2>
       <ul>
         @for (attempt of data.attempts; track attempt.id) {
           <li>
@@ -117,7 +117,7 @@
                 <span class="tag" [class]="attempt.passed ? 'good' : 'bad'">{{ (attempt.passed ? 'EXAMS.PASSED' : 'EXAMS.FAILED') | translate }}</span>
               }
               @if (attempt.results_hidden) {
-                <span class="tag">🔒 {{ 'PROGRESS.HIDDEN_FROM_STUDENT' | translate }}</span>
+                <span class="tag"><app-icon name="lock" /> {{ 'PROGRESS.HIDDEN_FROM_STUDENT' | translate }}</span>
               }
             }
           </li>
@@ -129,7 +129,7 @@
 
     @if (data.attendance?.length) {
       <section class="panel">
-        <h2>🗓️ {{ 'PROGRESS.ATTENDANCE' | translate }}</h2>
+        <h2><app-icon name="calendar-days" /> {{ 'PROGRESS.ATTENDANCE' | translate }}</h2>
         <ul>
           @for (item of data.attendance; track $index) {
             <li>{{ day(item.date) }} <span class="tag" [class]="tone(item.status)">{{ 'ATTENDANCE.' + item.status | translate }}</span></li>

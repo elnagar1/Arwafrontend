@@ -9,11 +9,12 @@ import { LanguageService } from './i18n/language.service';
 import { SiteService } from './site/site.service';
 import { ThemeService } from './site/theme.service';
 import { StudentService } from './students/student.service';
+import { IconComponent } from './icons/icon.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterModule, TranslatePipe, TranslateDirective, CommonModule],
+  imports: [IconComponent, RouterOutlet, RouterModule, TranslatePipe, TranslateDirective, CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

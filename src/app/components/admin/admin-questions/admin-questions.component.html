@@ -30,7 +30,7 @@
   </label>
 </div>
 
-<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }}</p>
 
 <ng-container *ngIf="!loading && !form && !importing">
   <p class="hint">{{ 'ADMIN.QUESTION_COUNT' | translate: { count: visible.length } }}</p>
@@ -39,8 +39,8 @@
       <span class="badge off" dir="auto">{{ lessonTitle(question.video_id) }}</span>
       <span class="badge off">{{ 'DIFFICULTY.' + question.difficulty | translate }}</span>
       <span class="actions">
-        <button type="button" class="action-btn" (click)="openForm(question)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
-        <button type="button" class="action-btn danger" (click)="remove(question)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+        <button type="button" class="action-btn" (click)="openForm(question)"><app-icon name="pencil" /> {{ 'ADMIN.EDIT' | translate }}</button>
+        <button type="button" class="action-btn danger" (click)="remove(question)"><app-icon name="trash-2" /> {{ 'ADMIN.DELETE' | translate }}</button>
       </span>
     </div>
     <app-question-card [question]="question" [answer]="question.correct" />
@@ -84,7 +84,7 @@
       <input type="radio" name="correct" [value]="i" [(ngModel)]="form.correct" [attr.aria-label]="'ADMIN.CORRECT_OPTION' | translate: { number: i + 1 }">
       <input type="text" [name]="'ar' + i" [(ngModel)]="option.ar" required maxlength="500" dir="auto" [placeholder]="'ADMIN.OPTION_AR' | translate: { number: i + 1 }" [attr.aria-label]="'ADMIN.OPTION_AR' | translate: { number: i + 1 }">
       <input type="text" [name]="'en' + i" [(ngModel)]="option.en" maxlength="500" dir="ltr" [placeholder]="'ADMIN.OPTION_EN' | translate: { number: i + 1 }" [attr.aria-label]="'ADMIN.OPTION_EN' | translate: { number: i + 1 }">
-      <button type="button" class="action-btn danger" [disabled]="form.options.length <= 2" [attr.aria-label]="'ADMIN.DELETE' | translate" (click)="removeOption(i)">✕</button>
+      <button type="button" class="action-btn danger" [disabled]="form.options.length <= 2" [attr.aria-label]="'ADMIN.DELETE' | translate" (click)="removeOption(i)"><app-icon name="x" /></button>
     </div>
     <button *ngIf="form.options.length < maxOptions" type="button" class="action-btn" (click)="form.options.push({ ar: '', en: '' })">+ {{ 'ADMIN.ADD_OPTION' | translate }}</button>
   </fieldset>

@@ -68,16 +68,14 @@
   background: rgba(37, 99, 235, 0.2) !important;
   color: var(--text-main) !important;
   font-weight: bold;
-  border-inline-start: 3px solid var(--primary-blue);
 }
 
 .back-link {
-  color: var(--accent-orange);
-  background: rgba(249, 115, 22, 0.1);
+  background: var(--bg-soft);
 }
 
 .back-link:hover {
-  background: rgba(249, 115, 22, 0.2);
+  color: var(--text-main);
 }
 
 .logout-btn {
@@ -109,7 +107,6 @@
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
   z-index: 1000;
-  backdrop-filter: blur(4px);
 }
 
 @media (max-width: 768px) {

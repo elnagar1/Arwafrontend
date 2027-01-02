@@ -7,9 +7,9 @@
       <input type="radio" [name]="name()" [value]="$index" [checked]="answer() === $index" (change)="choose.emit($index)">
       <span class="text" dir="auto">{{ option }}</span>
       @if (corrected() && question().correct === $index) {
-        <span class="mark">✓ {{ 'EXAMS.RIGHT_ANSWER' | translate }}</span>
+        <span class="mark"><app-icon name="check" /> {{ 'EXAMS.RIGHT_ANSWER' | translate }}</span>
       } @else if (corrected() && answer() === $index) {
-        <span class="mark">✗ {{ 'EXAMS.YOUR_ANSWER' | translate }}</span>
+        <span class="mark"><app-icon name="x" /> {{ 'EXAMS.YOUR_ANSWER' | translate }}</span>
       }
     </label>
   }
@@ -18,6 +18,6 @@
     <p class="skipped">{{ 'EXAMS.NOT_ANSWERED' | translate }}</p>
   }
   @if (corrected() && question().explanation) {
-    <p class="explanation" dir="auto">💡 {{ language.pick(question().explanation, question().explanation_en) }}</p>
+    <p class="explanation" dir="auto"><app-icon name="lightbulb" /> {{ language.pick(question().explanation, question().explanation_en) }}</p>
   }
 </fieldset>

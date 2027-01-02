@@ -5,7 +5,7 @@
 .page-head h1 {
   margin-bottom: 10px;
   font-size: 2.5rem;
-  color: var(--primary-indigo);
+  color: var(--text-main);
 }
 
 .page-head p,
@@ -38,14 +38,13 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border-light);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--bg-card);
   color: var(--text-main);
 }
 
 .course-card:hover {
-  border-color: var(--primary-indigo);
-  box-shadow: var(--glass-shadow-hover);
+  border-color: var(--accent);
 }
 
 .course-card img {
@@ -65,8 +64,8 @@
 .grade {
   margin-bottom: 10px;
   padding: 3px 12px;
-  border-radius: 20px;
-  background: rgba(99, 102, 241, 0.15);
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.15);
   font-size: 0.85rem;
 }
 
@@ -98,3 +97,15 @@
 .course-foot strong {
   color: var(--primary-blue);
 }
+
+.cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 7;
+  background: #1e3a5f;
+  color: #dbe7f5;
+  font-size: 3.4rem;
+}
+
+.cover[data-tone="1"] { background: #1d4a4a; color: #d5ecea; }
+.cover[data-tone="2"] { background: #4a3a63; color: #e8dff3; }

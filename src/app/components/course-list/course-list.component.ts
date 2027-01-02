@@ -4,15 +4,19 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { Course, DEFAULT_COURSE_IMAGE, GRADES } from '../../courses/course';
+import { Course, GRADES } from '../../courses/course';
 import { environment } from '../../../environments/environment';
 import { LanguageService } from '../../i18n/language.service';
 import { imageUrl } from '../../site/site.service';
+import { IconComponent } from '../../icons/icon.component';
+import { IconName } from '../../icons/icons';
+
+const COVER_ICONS: IconName[] = ['code-xml', 'globe', 'chart-scatter', 'binary', 'network', 'workflow'];
 
 @Component({
   selector: 'app-course-list',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [IconComponent, RouterLink, TranslatePipe],
   templateUrl: './course-list.component.html',
   styleUrl: './course-list.component.css'
 })
@@ -48,7 +52,12 @@ export class CourseListComponent implements OnInit {
     });
   }
 
-  image(course: Course): string {
-    return imageUrl(course.image_url) || DEFAULT_COURSE_IMAGE;
+  image(course: Course): string | null {
+    return imageUrl(course.image_url) || null;
+  }
+
+  /** Drawn on the cover when the course has no picture; neighbours get different ones. */
+  icon(course: Course): IconName {
+    return COVER_ICONS[course.id % COVER_ICONS.length];
   }
 }

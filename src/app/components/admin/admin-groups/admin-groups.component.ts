@@ -7,6 +7,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 import { Slot, StudyGroup, WEEK_DAYS, cairoNow, formatDate, formatDay, formatTime } from '../../../groups/schedule';
 import { LanguageService } from '../../../i18n/language.service';
+import { IconComponent } from '../../../icons/icon.component';
 
 interface AdminGroup extends StudyGroup {
   capacity: number;
@@ -22,7 +23,7 @@ interface DayRow extends Slot {
 @Component({
   selector: 'app-admin-groups',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-groups.component.html',
   styleUrls: ['../admin-table.css', './admin-groups.component.css']
 })

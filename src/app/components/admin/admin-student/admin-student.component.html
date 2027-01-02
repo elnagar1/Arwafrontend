@@ -7,8 +7,8 @@
       <span class="muted">{{ 'GRADES.' + student.grade | translate }} · <a [href]="whatsappLink(student.username)" target="_blank" rel="noopener" dir="ltr">{{ student.username }}</a></span>
     </div>
     <div>
-      <button type="button" class="action-btn" (click)="resetPassword()">{{ 'ADMIN.RESET_PASSWORD' | translate }} 🔑</button>
-      <button type="button" class="action-btn danger" (click)="remove()">{{ 'ADMIN.DELETE_ACCOUNT' | translate }} 🗑️</button>
+      <button type="button" class="action-btn" (click)="resetPassword()"><app-icon name="key-round" /> {{ 'ADMIN.RESET_PASSWORD' | translate }}</button>
+      <button type="button" class="action-btn danger" (click)="remove()"><app-icon name="trash-2" /> {{ 'ADMIN.DELETE_ACCOUNT' | translate }}</button>
     </div>
   </div>
 
@@ -25,7 +25,7 @@
       {{ 'ADMIN.PARENT_REPORT_HINT' | translate }}
       <textarea name="report" [ngModel]="report()" (ngModelChange)="report.set($event)" rows="11" dir="rtl"></textarea>
     </label>
-    <a [href]="whatsappLink(student.parent_phone, report())" target="_blank" rel="noopener" class="edu-button">{{ 'ADMIN.SEND_REPORT' | translate }} 💬</a>
+    <a [href]="whatsappLink(student.parent_phone, report())" target="_blank" rel="noopener" class="edu-button"><app-icon name="whatsapp" /> {{ 'ADMIN.SEND_REPORT' | translate }}</a>
   </section>
 
   <app-progress-view [progress]="student.progress" [readonly]="true" />

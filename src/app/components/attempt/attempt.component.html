@@ -33,7 +33,7 @@
     <div class="bar">
       <span>{{ 'EXAMS.ANSWERED' | translate: { count: answered(), total: attempt.total } }}</span>
       @if (secondsLeft() !== null) {
-        <strong role="timer" [class.error]="secondsLeft()! < 60">⏱️ <bdi>{{ clock() }}</bdi></strong>
+        <strong role="timer" [class.error]="secondsLeft()! < 60"><app-icon name="timer" />&ngsp;<bdi>{{ clock() }}</bdi></strong>
       }
     </div>
   }
@@ -53,5 +53,5 @@
 } @else if (error()) {
   <p class="message" role="alert">{{ error() | translate }}</p>
 } @else {
-  <p class="message">{{ 'COURSES.LOADING' | translate }} ⏳</p>
+  <p class="message">{{ 'COURSES.LOADING' | translate }}</p>
 }

@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../../icons/icon.component';
 
 const STORAGE_KEY = 'web_playground';
 
@@ -46,7 +47,7 @@ const ERROR_REPORTER = `<script>addEventListener('error', (event) => {
 @Component({
   selector: 'app-web-playground',
   standalone: true,
-  imports: [FormsModule, TranslatePipe],
+  imports: [IconComponent, FormsModule, TranslatePipe],
   template: `
     <div class="web-layout" dir="ltr">
       <div>
@@ -60,8 +61,8 @@ const ERROR_REPORTER = `<script>addEventListener('error', (event) => {
       </div>
       <div>
         <div class="tool-pills" style="justify-content: flex-start">
-          <button type="button" class="tool-pill" [class.active]="!phone()" (click)="phone.set(false)">🖥️ {{ 'TOOLS.WEB_WIDE' | translate }}</button>
-          <button type="button" class="tool-pill" [class.active]="phone()" (click)="phone.set(true)">📱 {{ 'TOOLS.WEB_PHONE' | translate }}</button>
+          <button type="button" class="tool-pill" [class.active]="!phone()" (click)="phone.set(false)"><app-icon name="monitor" /> {{ 'TOOLS.WEB_WIDE' | translate }}</button>
+          <button type="button" class="tool-pill" [class.active]="phone()" (click)="phone.set(true)"><app-icon name="smartphone" /> {{ 'TOOLS.WEB_PHONE' | translate }}</button>
         </div>
         <!-- The sandbox keeps the student's code away from this site and its storage. -->
         <iframe sandbox="allow-scripts" [srcdoc]="page()" [title]="'TOOLS.WEB_RESULT' | translate" [style.max-width]="phone() ? '320px' : '100%'"></iframe>
@@ -69,7 +70,7 @@ const ERROR_REPORTER = `<script>addEventListener('error', (event) => {
     </div>
     <p class="tool-note">{{ 'TOOLS.WEB_ROLE_' + tab().toUpperCase() | translate }}</p>
     <div class="tool-pills">
-      <button type="button" class="edu-button" (click)="run()">▶ {{ 'TOOLS.WEB_RUN' | translate }}</button>
+      <button type="button" class="edu-button" (click)="run()"><app-icon name="play" /> {{ 'TOOLS.WEB_RUN' | translate }}</button>
       <button type="button" class="tool-pill" (click)="restore()">{{ 'TOOLS.WEB_RESTORE' | translate }}</button>
     </div>
   `,

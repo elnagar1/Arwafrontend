@@ -40,8 +40,6 @@ export interface Section {
 /** School years in order; the same list as Booking::GRADES on the backend. */
 export const GRADES = ['prep_1', 'prep_2', 'prep_3', 'sec_1', 'sec_2', 'sec_3', 'other'];
 
-export const DEFAULT_COURSE_IMAGE = '/assets/curriculum_preview.jpg';
-
 /** Groups lessons by section, keeping the order in which the sections first appear. */
 export function groupBySection(lessons: Lesson[]): Section[] {
   const sections = new Map<string, Section>();

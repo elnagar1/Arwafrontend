@@ -2,7 +2,7 @@
   <h2>{{ 'ADMIN.NAV_CLASSROOM' | translate }}</h2>
 </div>
 
-<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }}</p>
 <p *ngIf="!loading && !group" class="message">{{ 'ADMIN.NO_GROUPS' | translate }}</p>
 
 <ng-container *ngIf="group">
@@ -40,7 +40,7 @@
     <p *ngIf="rows.length === 0" class="muted">{{ 'ADMIN.NO_GROUP_STUDENTS' | translate }}</p>
     <div *ngIf="rows.length" class="form-actions">
       <button type="button" class="edu-button" [disabled]="saving || !date" (click)="saveAttendance()">{{ 'ADMIN.SAVE_ATTENDANCE' | translate }}</button>
-      <span *ngIf="attendanceSaved" class="saved" role="status">✓ {{ 'ACCOUNT.SAVED' | translate }}</span>
+      <span *ngIf="attendanceSaved" class="saved" role="status"><app-icon name="check" /> {{ 'ACCOUNT.SAVED' | translate }}</span>
     </div>
   </section>
 
@@ -85,7 +85,7 @@
           <span class="badge" [class.off]="student.status !== 'done'" [class.error]="student.status === 'missing'">{{ 'HOMEWORK_STATUS.' + student.status | translate }}</span>
         </li>
       </ul>
-      <button type="button" class="action-btn danger" (click)="removeHomework(homework)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+      <button type="button" class="action-btn danger" (click)="removeHomework(homework)"><app-icon name="trash-2" /> {{ 'ADMIN.DELETE' | translate }}</button>
     </details>
   </section>
 </ng-container>

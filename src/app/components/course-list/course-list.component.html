@@ -4,7 +4,7 @@
 </header>
 
 @if (loading()) {
-  <p class="message">{{ 'COURSES.LOADING' | translate }} ⏳</p>
+  <p class="message">{{ 'COURSES.LOADING' | translate }}</p>
 } @else if (failed()) {
   <p class="message" role="alert">{{ 'COURSES.ERR_LOAD' | translate }}</p>
 } @else {
@@ -20,7 +20,11 @@
   <div class="course-grid">
     @for (course of visible(); track course.id) {
       <a class="course-card" [routerLink]="['/courses', course.id]">
-        <img [src]="image(course)" alt="" loading="lazy">
+        @if (image(course); as picture) {
+          <img [src]="picture" alt="" loading="lazy">
+        } @else {
+          <span class="cover" [attr.data-tone]="course.id % 3"><app-icon [name]="icon(course)" /></span>
+        }
         <div class="course-body">
           @if (course.grade) {
             <span class="grade">{{ 'GRADES.' + course.grade | translate }}</span>
@@ -29,7 +33,7 @@
           <p dir="auto">{{ language.pick(course.description, course.description_en) }}</p>
           <div class="course-foot">
             <span>{{ 'COURSES.LESSON_COUNT' | translate: { count: course.videos_count } }}</span>
-            <strong>{{ 'COURSES.OPEN' | translate }}</strong>
+            <strong>{{ 'COURSES.OPEN' | translate }} <app-icon name="arrow-right" /></strong>
           </div>
         </div>
       </a>

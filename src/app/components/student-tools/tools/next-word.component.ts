@@ -41,7 +41,7 @@ const SCORES = [3.2, 2.4, 1.6, 1.2, -1];
   `,
   styles: `
     td:nth-child(2) { width: 55%; text-align: start; }
-    .word-bar { height: 10px; min-width: 2px; border-radius: 5px; background: var(--primary-blue); }
+    .word-bar { height: 10px; min-width: 2px; border-radius: 5px; background: var(--accent); }
   `
 })
 export class NextWordComponent {

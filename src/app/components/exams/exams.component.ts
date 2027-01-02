@@ -9,11 +9,12 @@ import { LanguageService } from '../../i18n/language.service';
 import { STUDENT_API, StudentService } from '../../students/student.service';
 import { OpenExam } from '../../students/types';
 import { StudentNavComponent } from '../student-nav/student-nav.component';
+import { IconComponent } from '../../icons/icon.component';
 
 @Component({
   selector: 'app-exams',
   standalone: true,
-  imports: [RouterLink, StudentNavComponent, TranslatePipe],
+  imports: [IconComponent, RouterLink, StudentNavComponent, TranslatePipe],
   templateUrl: './exams.component.html',
   styleUrls: ['../../students/student-pages.css', './exams.component.css']
 })

@@ -10,13 +10,14 @@ import { Course, GRADES, Lesson } from '../../../courses/course';
 import { LanguageService } from '../../../i18n/language.service';
 import { shrinkImage } from '../../../site/shrink-image';
 import { imageUrl } from '../../../site/site.service';
+import { IconComponent } from '../../../icons/icon.component';
 
 const API = `${environment.apiUrl}/courses`;
 
 @Component({
   selector: 'app-admin-courses',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-courses.component.html',
   styleUrls: ['../admin-table.css', '../admin-form.css', './admin-courses.component.css']
 })

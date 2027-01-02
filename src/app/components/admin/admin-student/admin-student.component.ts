@@ -10,6 +10,7 @@ import { SiteService } from '../../../site/site.service';
 import { whatsappLink } from '../../../site/whatsapp';
 import { Progress, WEAK_BELOW } from '../../../students/types';
 import { ProgressViewComponent } from '../../progress-view/progress-view.component';
+import { IconComponent } from '../../../icons/icon.component';
 
 interface StudentDetails {
   id: number;
@@ -24,7 +25,7 @@ interface StudentDetails {
 @Component({
   selector: 'app-admin-student',
   standalone: true,
-  imports: [FormsModule, ProgressViewComponent, RouterLink, TranslatePipe],
+  imports: [IconComponent, FormsModule, ProgressViewComponent, RouterLink, TranslatePipe],
   templateUrl: './admin-student.component.html',
   styleUrls: ['../admin-table.css', '../admin-form.css', './admin-student.component.css']
 })

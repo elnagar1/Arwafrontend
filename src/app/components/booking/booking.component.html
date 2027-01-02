@@ -4,12 +4,12 @@
     <p>{{ 'BOOKING.SUBTITLE' | translate }}</p>
   </header>
 
-  <p *ngIf="status() === 'loading'" class="page-message">{{ 'BOOKING.LOADING' | translate }} ⏳</p>
+  <p *ngIf="status() === 'loading'" class="page-message">{{ 'BOOKING.LOADING' | translate }}</p>
   <p *ngIf="status() === 'failed'" class="page-message" role="alert">{{ 'BOOKING.ERR_LOAD' | translate }}</p>
   <p *ngIf="status() === 'ready' && groups().length === 0" class="page-message">{{ 'BOOKING.NO_GROUPS' | translate }}</p>
 
   <div *ngIf="booked() as done" #successCard class="modern-card success-card" role="status">
-    <h2>✅ {{ 'BOOKING.SUCCESS_TITLE' | translate }}</h2>
+    <h2><app-icon name="check" /> {{ 'BOOKING.SUCCESS_TITLE' | translate }}</h2>
     <p><strong dir="auto">{{ language.pick(done.group.name, done.group.name_en) }}</strong></p>
     <p>{{ dateText(done.date) }} · <bdi>{{ timeText(done) }}</bdi></p>
     <p class="muted">{{ 'BOOKING.SUCCESS_DESC' | translate }}</p>
@@ -50,7 +50,7 @@
 
       <article *ngFor="let item of daySessions()" class="session" [class.chosen]="session()?.group?.id === item.group.id">
         <h3 dir="auto">{{ language.pick(item.group.name, item.group.name_en) }}</h3>
-        <p>🕓 <bdi>{{ timeText(item) }}</bdi></p>
+        <p><app-icon name="clock" />&ngsp;<bdi>{{ timeText(item) }}</bdi></p>
         <p *ngIf="language.pick(item.group.details, item.group.details_en) as details" class="muted details" dir="auto">{{ details }}</p>
         <div class="session-footer">
           <span *ngIf="item.group.seats_left > 0" class="seats">{{ 'BOOKING.SEATS_LEFT' | translate: { count: item.group.seats_left } }}</span>

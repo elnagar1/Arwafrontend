@@ -3,11 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { caesar, powMod, rsaKeys } from './tools-logic';
+import { IconComponent } from '../../../icons/icon.component';
 
 @Component({
   selector: 'app-encryption',
   standalone: true,
-  imports: [FormsModule, TranslatePipe],
+  imports: [IconComponent, FormsModule, TranslatePipe],
   template: `
     <div class="tool-pills">
       <button type="button" class="tool-pill" [class.active]="mode() === 'SYMMETRIC'" (click)="mode.set('SYMMETRIC')">{{ 'TOOLS.CRYPTO_SYMMETRIC' | translate }}</button>
@@ -21,8 +22,8 @@ import { caesar, powMod, rsaKeys } from './tools-logic';
         <label>{{ 'TOOLS.CRYPTO_KEY' | translate }}: <span dir="ltr">{{ key() }}</span><input type="range" min="1" max="25" dir="ltr" [(ngModel)]="key"></label>
       </div>
       <div class="crypto-flow">
-        <div class="tool-stat"><span>{{ 'TOOLS.CRYPTO_ENCRYPTED' | translate }} 🔒</span><strong dir="auto">{{ encrypted() || '—' }}</strong></div>
-        <div class="tool-stat"><span>{{ 'TOOLS.CRYPTO_DECRYPTED' | translate: { key: key() } }} 🔓</span><strong dir="auto">{{ decrypted() || '—' }}</strong></div>
+        <div class="tool-stat"><span><app-icon name="lock" /> {{ 'TOOLS.CRYPTO_ENCRYPTED' | translate }}</span><strong dir="auto">{{ encrypted() || '—' }}</strong></div>
+        <div class="tool-stat"><span><app-icon name="lock-open" /> {{ 'TOOLS.CRYPTO_DECRYPTED' | translate: { key: key() } }}</span><strong dir="auto">{{ decrypted() || '—' }}</strong></div>
       </div>
       <button type="button" class="tool-pill" (click)="showAttempts.set(!showAttempts())">{{ (showAttempts() ? 'TOOLS.CRYPTO_HIDE' : 'TOOLS.CRYPTO_BREAK') | translate }}</button>
       @if (showAttempts()) {
@@ -46,14 +47,14 @@ import { caesar, powMod, rsaKeys } from './tools-logic';
         <label>{{ 'TOOLS.CRYPTO_NUMBER' | translate: { max: keys().n - 1 } }}<input type="number" min="0" [max]="keys().n - 1" dir="ltr" [(ngModel)]="number"></label>
       </div>
       <div class="crypto-flow">
-        <div class="tool-stat"><span>{{ 'TOOLS.CRYPTO_PUBLIC_KEY' | translate }}</span><strong dir="ltr">(e = {{ keys().e }}, n = {{ keys().n }})</strong></div>
-        <div class="tool-stat"><span>{{ 'TOOLS.CRYPTO_PRIVATE_KEY' | translate }}</span><strong dir="ltr">(d = {{ keys().d }}, n = {{ keys().n }})</strong></div>
+        <div class="tool-stat"><span><app-icon name="globe" /> {{ 'TOOLS.CRYPTO_PUBLIC_KEY' | translate }}</span><strong dir="ltr">(e = {{ keys().e }}, n = {{ keys().n }})</strong></div>
+        <div class="tool-stat"><span><app-icon name="key-round" /> {{ 'TOOLS.CRYPTO_PRIVATE_KEY' | translate }}</span><strong dir="ltr">(d = {{ keys().d }}, n = {{ keys().n }})</strong></div>
       </div>
       @if (cipher() !== null) {
         <p class="tool-formula" dir="ltr">
           n = {{ keys().p }} × {{ keys().q }} = {{ keys().n }}<br>
-          🔒 {{ number() }}<sup>{{ keys().e }}</sup> mod {{ keys().n }} = <strong>{{ cipher() }}</strong><br>
-          🔓 {{ cipher() }}<sup>{{ keys().d }}</sup> mod {{ keys().n }} = <strong>{{ opened() }}</strong>
+          <app-icon name="lock" /> {{ number() }}<sup>{{ keys().e }}</sup> mod {{ keys().n }} = <strong>{{ cipher() }}</strong><br>
+          <app-icon name="lock-open" /> {{ cipher() }}<sup>{{ keys().d }}</sup> mod {{ keys().n }} = <strong>{{ opened() }}</strong>
         </p>
       } @else {
         <p class="tool-error">{{ 'TOOLS.CRYPTO_ERR_NUMBER' | translate: { max: keys().n - 1 } }}</p>

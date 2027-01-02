@@ -8,13 +8,14 @@ import { environment } from '../../../../environments/environment';
 import { Course } from '../../../courses/course';
 import { LanguageService } from '../../../i18n/language.service';
 import { Exam } from '../../../students/types';
+import { IconComponent } from '../../../icons/icon.component';
 
 const API = `${environment.apiUrl}/exams`;
 
 @Component({
   selector: 'app-admin-exams',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-exams.component.html',
   styleUrls: ['../admin-table.css', '../admin-form.css']
 })

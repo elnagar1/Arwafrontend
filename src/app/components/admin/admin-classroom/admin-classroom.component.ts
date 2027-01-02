@@ -10,6 +10,7 @@ import { Lesson } from '../../../courses/course';
 import { StudyGroup, addDays, cairoNow, formatDate } from '../../../groups/schedule';
 import { LanguageService } from '../../../i18n/language.service';
 import { AttendanceStatus, Exam, HomeworkStatus } from '../../../students/types';
+import { IconComponent } from '../../../icons/icon.component';
 
 interface AttendanceRow {
   /** The booking's id. */
@@ -32,7 +33,7 @@ interface Homework {
 @Component({
   selector: 'app-admin-classroom',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './admin-classroom.component.html',
   styleUrls: ['../admin-table.css', '../admin-form.css', './admin-classroom.component.css']
 })

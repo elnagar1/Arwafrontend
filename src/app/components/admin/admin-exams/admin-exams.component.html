@@ -4,7 +4,7 @@
 </div>
 
 <p *ngIf="!form" class="hint">{{ 'ADMIN.EXAMS_HINT' | translate }}</p>
-<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }}</p>
 
 <div *ngIf="!loading && !form" class="modern-card table-card">
   <table *ngIf="exams.length > 0">
@@ -30,12 +30,12 @@
         <td>
           {{ 'EXAMS.MINUTES' | translate: { count: exam.duration_minutes } }}
           <div *ngIf="exam.max_attempts" class="muted">{{ 'EXAMS.MAX_ATTEMPTS' | translate: { count: exam.max_attempts } }}</div>
-          <div *ngIf="!exam.show_results" class="muted">🔒 {{ 'ADMIN.EXAM_RESULTS_HIDDEN' | translate }}</div>
+          <div *ngIf="!exam.show_results" class="muted"><app-icon name="lock" /> {{ 'ADMIN.EXAM_RESULTS_HIDDEN' | translate }}</div>
         </td>
         <td><span class="badge" [class.off]="!exam.is_published">{{ (exam.is_published ? 'ADMIN.PUBLISHED' : 'ADMIN.DRAFT') | translate }}</span></td>
         <td class="actions">
-          <button type="button" class="action-btn" (click)="openForm(exam)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
-          <button type="button" class="action-btn danger" (click)="remove(exam)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+          <button type="button" class="action-btn" (click)="openForm(exam)"><app-icon name="pencil" /> {{ 'ADMIN.EDIT' | translate }}</button>
+          <button type="button" class="action-btn danger" (click)="remove(exam)"><app-icon name="trash-2" /> {{ 'ADMIN.DELETE' | translate }}</button>
         </td>
       </tr>
     </tbody>

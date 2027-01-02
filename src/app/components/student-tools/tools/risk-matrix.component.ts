@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { riskGrade } from './tools-logic';
+import { IconComponent } from '../../../icons/icon.component';
 
 interface Risk {
   id: number;
@@ -14,7 +15,7 @@ interface Risk {
 @Component({
   selector: 'app-risk-matrix',
   standalone: true,
-  imports: [FormsModule, TranslatePipe],
+  imports: [IconComponent, FormsModule, TranslatePipe],
   template: `
     <p class="tool-formula">{{ 'TOOLS.RISK_FORMULA' | translate }}</p>
     <form class="tool-fields" (ngSubmit)="add()">
@@ -55,7 +56,7 @@ interface Risk {
         @for (risk of sorted(); track risk.id) {
           <li><span>{{ risk.name }}</span>
             <strong [class]="'risk-' + grade(risk.impact, risk.likelihood)"><bdi dir="ltr">{{ risk.impact }} × {{ risk.likelihood }} = {{ risk.impact * risk.likelihood }}</bdi></strong>
-            <button type="button" class="tool-pill" [attr.aria-label]="('TOOLS.RISK_REMOVE' | translate) + ' ' + risk.name" (click)="remove(risk)">✕</button>
+            <button type="button" class="tool-pill" [attr.aria-label]="('TOOLS.RISK_REMOVE' | translate) + ' ' + risk.name" (click)="remove(risk)"><app-icon name="x" /></button>
           </li>
         }
       </ol>

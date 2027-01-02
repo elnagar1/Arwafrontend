@@ -1,39 +1,111 @@
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: 80vh;">
-  
-  <div style="text-align: center; margin-bottom: 50px;">
-    <h1 style="color: var(--primary-indigo); font-size: 2.5rem; margin-bottom: 10px;">{{ 'GLOSSARY.TITLE' | translate }}</h1>
-    <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
-      {{ 'GLOSSARY.SUBTITLE' | translate }}
-    </p>
-  </div>
+<div class="page">
+  <header class="intro">
+    <h1>{{ 'GLOSSARY.TITLE' | translate }}</h1>
+    <p>{{ 'GLOSSARY.SUBTITLE' | translate: { count: total } }}</p>
+  </header>
 
-  <!-- Search Bar -->
-  <div style="max-width: 600px; margin: 0 auto 40px;">
-    <div style="position: relative;">
-      <input type="text" [(ngModel)]="searchQuery" [placeholder]="'GLOSSARY.SEARCH_PLACEHOLDER' | translate" 
-             style="width: 100%; padding-block: 15px; padding-inline: 50px 20px; font-size: 1.1rem; font-family: var(--font-sans); border: 2px solid var(--border-light); border-radius: 50px; outline: none; transition: border-color 0.3s; box-shadow: var(--glass-shadow); background: rgba(255,255,255,0.05); color: var(--text-main);">
-      <span style="position: absolute; inset-inline-start: 20px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 1.2rem;">🔍</span>
+  <div class="tools">
+    <div class="search">
+      <label for="term-search">{{ 'GLOSSARY.SEARCH' | translate }}</label>
+      <input id="term-search" type="search" autocomplete="off" [(ngModel)]="query" [placeholder]="'GLOSSARY.SEARCH_PLACEHOLDER' | translate">
+    </div>
+
+    <div class="views" role="group" [attr.aria-label]="'GLOSSARY.VIEW' | translate">
+      <button type="button" [attr.aria-pressed]="!showCards()" [disabled]="searching()" (click)="view.set('table')">{{ 'GLOSSARY.VIEW_TABLE' | translate }}</button>
+      <button type="button" [attr.aria-pressed]="showCards()" [disabled]="searching()" (click)="view.set('cards')">{{ 'GLOSSARY.VIEW_CARDS' | translate }}</button>
     </div>
   </div>
 
-  <!-- Empty State -->
-  <div *ngIf="filteredGroups().length === 0" style="text-align: center; padding: 50px; color: var(--text-secondary);">
-    <span style="font-size: 3rem; display: block; margin-bottom: 15px;">😕</span>
-    <h3>{{ 'GLOSSARY.NO_RESULTS' | translate }}</h3>
+  <div class="chapters" role="group" [attr.aria-label]="'GLOSSARY.CHAPTERS' | translate">
+    <button type="button" class="all" [attr.aria-pressed]="chapter() === 0" (click)="chapter.set(0)">{{ 'GLOSSARY.ALL' | translate }}</button>
+    @for (item of chapters; track item.number) {
+      <button type="button" [attr.data-chapter]="item.number" [attr.aria-pressed]="chapter() === item.number" (click)="chapter.set(item.number)">
+        <b>{{ item.number }}</b> {{ language.pick(item.title.ar, item.title.en) }}
+      </button>
+    }
   </div>
 
-  <!-- Glossary Groups -->
-  <div *ngFor="let group of filteredGroups()" style="margin-bottom: 40px;">
-    <h2 style="color: var(--primary-blue); font-size: 1.5rem; margin-bottom: 20px; border-bottom: 2px solid var(--border-light); padding-bottom: 10px;">
-      {{ 'GLOSSARY.LESSON' | translate }} <!-- &lrm; keeps "1-2" from being shown as "2-1" after Arabic text -->&lrm;{{ group.chapter }}
-    </h2>
-    
-    <div class="glossary-grid">
-      <div *ngFor="let term of group.terms" class="modern-card glossary-card">
-        <h3 class="term-title">{{ term.term }}</h3>
-        <p class="term-def">{{ term.definition }}</p>
-      </div>
+  <p class="found" role="status">
+    @if (searching() && visible().length) {
+      {{ 'GLOSSARY.FOUND' | translate: { count: visible().length } }}
+    }
+  </p>
+
+  @if (!visible().length) {
+    <div class="empty">
+      <p>{{ 'GLOSSARY.NO_RESULTS' | translate }}</p>
+      <button type="button" class="edu-button-outline" (click)="query.set(''); chapter.set(0)">{{ 'GLOSSARY.CLEAR' | translate }}</button>
     </div>
-  </div>
+  }
 
+  <div class="layout" [class.with-detail]="!showCards()">
+    <div>
+      @for (group of groups(); track group.number) {
+        <section class="chapter" [attr.data-chapter]="group.number">
+          <h2>
+            <span>{{ 'GLOSSARY.CHAPTER' | translate: { number: group.number } }}</span>
+            {{ language.pick(group.title.ar, group.title.en) }}
+          </h2>
+
+          @for (lesson of group.lessons; track lesson.code) {
+            <h3><bdi dir="ltr">{{ lesson.code }}</bdi> {{ language.pick(lesson.title.ar, lesson.title.en) }}</h3>
+
+            @if (showCards()) {
+              <ul class="cards">
+                @for (entry of lesson.entries; track entry.number) {
+                  <li>
+                    <span class="badge" dir="ltr" aria-hidden="true">{{ entry.term.symbol }}</span>
+                    <div>
+                      <ng-container *ngTemplateOutlet="meaning; context: { $implicit: entry }" />
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <ul class="tiles">
+                @for (entry of lesson.entries; track entry.number) {
+                  <li>
+                    <button type="button" class="tile" [class.current]="entry === current()" [attr.aria-pressed]="entry === picked()" (click)="picked.set(entry)">
+                      <span class="number" aria-hidden="true">{{ entry.number }}</span>
+                      <span class="symbol" dir="ltr" aria-hidden="true">{{ entry.term.symbol }}</span>
+                      <span class="name">{{ language.pick(entry.term.term.ar, entry.term.term.en) }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          }
+        </section>
+      }
+    </div>
+
+    @if (!showCards() && current(); as entry) {
+      <aside class="detail" [class.open]="entry === picked()" [attr.data-chapter]="entry.chapter" [attr.aria-label]="'GLOSSARY.DETAILS' | translate">
+        <button type="button" class="close" [attr.aria-label]="'GLOSSARY.CLOSE' | translate" (click)="picked.set(null)"><app-icon name="x" /></button>
+        <div class="element" aria-hidden="true">
+          <span class="number">{{ entry.number }}</span>
+          <span class="symbol" dir="ltr">{{ entry.term.symbol }}</span>
+        </div>
+        <div class="text" aria-live="polite">
+          <ng-container *ngTemplateOutlet="meaning; context: { $implicit: entry }" />
+        </div>
+        <p class="lesson">
+          {{ 'GLOSSARY.LESSON' | translate }} <bdi dir="ltr">{{ entry.term.lesson }}</bdi>: {{ lessonTitle(entry.term.lesson) }}
+        </p>
+        <div class="actions">
+          <button type="button" [attr.aria-label]="'GLOSSARY.PREVIOUS' | translate" (click)="step(-1)"><app-icon name="arrow-left" /></button>
+          <button type="button" [attr.aria-label]="'GLOSSARY.NEXT' | translate" (click)="step(1)"><app-icon name="arrow-right" /></button>
+          @if (lessonOf(entry.term.lesson); as lesson) {
+            <a [routerLink]="['/courses', lesson.course_id]" [queryParams]="{ lesson: lesson.id }">{{ 'GLOSSARY.WATCH' | translate }}</a>
+          }
+        </div>
+      </aside>
+    }
+  </div>
 </div>
+
+<ng-template #meaning let-entry>
+  <h4>{{ language.pick(entry.term.term.ar, entry.term.term.en) }}</h4>
+  <p class="other"><bdi [attr.lang]="language.lang() === 'ar' ? 'en' : 'ar'">{{ language.pick(entry.term.term.en, entry.term.term.ar) }}</bdi></p>
+  <p class="definition">{{ language.pick(entry.term.definition.ar, entry.term.definition.en) }}</p>
+</ng-template>

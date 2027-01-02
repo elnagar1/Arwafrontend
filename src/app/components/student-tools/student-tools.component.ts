@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe, TranslateDirective } from '@ngx-translate/core';
 
 import { AbTestComponent } from './tools/ab-test.component';
@@ -15,12 +16,14 @@ import { NextWordComponent } from './tools/next-word.component';
 import { RegressionComponent } from './tools/regression.component';
 import { RiskMatrixComponent } from './tools/risk-matrix.component';
 import { WebPlaygroundComponent } from './tools/web-playground.component';
+import { IconComponent } from '../../icons/icon.component';
+import { IconName } from '../../icons/icons';
 
 type Grade = '1' | '2';
 
 interface Tool {
   id: string;
-  icon: string;
+  icon: IconName;
   grades: Grade[];
   /** Lessons in the ministry's second secondary textbook. */
   lessons?: string;
@@ -30,35 +33,35 @@ const TOOL_GROUPS: { id: string; tools: Tool[] }[] = [
   {
     id: 'COMPUTER',
     tools: [
-      { id: 'converter', icon: '🔢', grades: ['1'] },
-      { id: 'gates', icon: '🔌', grades: ['1'] },
-      { id: 'size', icon: '💾', grades: ['1'] }
+      { id: 'converter', icon: 'binary', grades: ['1'] },
+      { id: 'gates', icon: 'circuit-board', grades: ['1'] },
+      { id: 'size', icon: 'hard-drive', grades: ['1'] }
     ]
   },
   {
     id: 'CODE',
     tools: [
-      { id: 'algorithms', icon: '🧩', grades: ['1'] },
-      { id: 'compiler', icon: '💻', grades: ['1'] },
-      { id: 'web', icon: '🌐', grades: ['1', '2'], lessons: '3-3' }
+      { id: 'algorithms', icon: 'workflow', grades: ['1'] },
+      { id: 'compiler', icon: 'square-terminal', grades: ['1'] },
+      { id: 'web', icon: 'app-window', grades: ['1', '2'], lessons: '3-3' }
     ]
   },
   {
     id: 'SECURITY',
     tools: [
-      { id: 'encryption', icon: '🔐', grades: ['2'], lessons: '2-1' },
-      { id: 'risk', icon: '⚠️', grades: ['2'], lessons: '2-3' },
-      { id: 'http', icon: '📡', grades: ['2'], lessons: '3-2' }
+      { id: 'encryption', icon: 'lock', grades: ['2'], lessons: '2-1' },
+      { id: 'risk', icon: 'triangle-alert', grades: ['2'], lessons: '2-3' },
+      { id: 'http', icon: 'arrow-left-right', grades: ['2'], lessons: '3-2' }
     ]
   },
   {
     id: 'DATA',
     tools: [
-      { id: 'ab', icon: '🆎', grades: ['2'], lessons: '4-3, 4-4' },
-      { id: 'data', icon: '🧹', grades: ['2'], lessons: '5-2' },
-      { id: 'regression', icon: '📈', grades: ['2'], lessons: '6-2' },
-      { id: 'neuron', icon: '🧠', grades: ['2'], lessons: '7-2' },
-      { id: 'word', icon: '💬', grades: ['2'], lessons: '7-3' }
+      { id: 'ab', icon: 'split', grades: ['2'], lessons: '4-3, 4-4' },
+      { id: 'data', icon: 'funnel', grades: ['2'], lessons: '5-2' },
+      { id: 'regression', icon: 'chart-scatter', grades: ['2'], lessons: '6-2' },
+      { id: 'neuron', icon: 'network', grades: ['2'], lessons: '7-2' },
+      { id: 'word', icon: 'text-cursor-input', grades: ['2'], lessons: '7-3' }
     ]
   }
 ];
@@ -73,7 +76,7 @@ interface TruthTableRow {
   selector: 'app-student-tools',
   standalone: true,
   imports: [
-    CommonModule, FormsModule, TranslatePipe, TranslateDirective,
+    IconComponent, CommonModule, FormsModule, TranslatePipe, TranslateDirective,
     DataSizeComponent, AlgorithmsComponent, WebPlaygroundComponent, EncryptionComponent, HttpSimulatorComponent,
     RiskMatrixComponent, AbTestComponent, DataLabComponent, RegressionComponent, NeuronComponent, NextWordComponent
   ],
@@ -82,6 +85,7 @@ interface TruthTableRow {
 })
 export class StudentToolsComponent implements OnInit {
   private sanitizer = inject(DomSanitizer);
+  private route = inject(ActivatedRoute);
 
   decimalValue: number | null = 0;
   binaryValue: string = '00000000';
@@ -107,6 +111,10 @@ export class StudentToolsComponent implements OnInit {
   bitWeights: number[] = [128, 64, 32, 16, 8, 4, 2, 1];
   
   ngOnInit() {
+    const asked = this.route.snapshot.queryParamMap.get('tool');
+    if (TOOL_GROUPS.some((group) => group.tools.some((tool) => tool.id === asked))) {
+      this.activeTab = asked!;
+    }
     this.updateCompilerUrl();
     this.calculateGateOutput();
     this.updateBitsFromDecimal();

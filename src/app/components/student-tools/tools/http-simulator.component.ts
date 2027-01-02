@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../../icons/icon.component';
 
 interface Scenario {
   id: string;
@@ -22,7 +23,7 @@ const STATUS_TEXT = { 200: 'OK', 404: 'Not Found', 500: 'Internal Server Error' 
 @Component({
   selector: 'app-http-simulator',
   standalone: true,
-  imports: [FormsModule, TranslatePipe],
+  imports: [IconComponent, FormsModule, TranslatePipe],
   template: `
     <div class="tool-pills">
       @for (option of scenarios; track option.id) {
@@ -31,7 +32,7 @@ const STATUS_TEXT = { 200: 'OK', 404: 'Not Found', 500: 'Internal Server Error' 
     </div>
     <div class="tool-pills">
       <button type="button" class="tool-pill" [class.active]="!secure()" (click)="secure.set(false)">HTTP</button>
-      <button type="button" class="tool-pill" [class.active]="secure()" (click)="secure.set(true)">HTTPS 🔒</button>
+      <button type="button" class="tool-pill" [class.active]="secure()" (click)="secure.set(true)"><app-icon name="lock" /> HTTPS</button>
     </div>
 
     <div class="http-flow">
@@ -39,14 +40,14 @@ const STATUS_TEXT = { 200: 'OK', 404: 'Not Found', 500: 'Internal Server Error' 
         <p class="tool-note">{{ 'TOOLS.HTTP_ABOUT_' + scenario().method | translate }}</p></section>
       <section><h3>{{ 'TOOLS.HTTP_RESPONSE' | translate }}</h3><pre class="tool-code" dir="ltr">{{ response() }}</pre>
         <p class="tool-note">{{ 'TOOLS.HTTP_ABOUT_' + scenario().status | translate }}</p></section>
-      <section><h3>{{ 'TOOLS.HTTP_SPY' | translate }} 🕵️</h3><pre class="tool-code" dir="ltr">{{ intercepted() }}</pre>
+      <section><h3><app-icon name="eye" /> {{ 'TOOLS.HTTP_SPY' | translate }}</h3><pre class="tool-code" dir="ltr">{{ intercepted() }}</pre>
         <p class="tool-note">{{ (secure() ? 'TOOLS.HTTP_SPY_HTTPS' : 'TOOLS.HTTP_SPY_HTTP') | translate }}</p></section>
     </div>
 
     <h3>{{ 'TOOLS.JSON_TITLE' | translate }}</h3>
     <textarea class="tool-code" dir="ltr" rows="6" spellcheck="false" [attr.aria-label]="'TOOLS.JSON_TITLE' | translate" [(ngModel)]="json"></textarea>
     @if (parsed(); as result) {
-      <p class="tool-result">✅ {{ 'TOOLS.JSON_VALID' | translate }}</p>
+      <p class="tool-result"><app-icon name="check" /> {{ 'TOOLS.JSON_VALID' | translate }}</p>
       @if (result.rows.length) {
         <div class="tool-table-wrap">
           <table class="tool-table">

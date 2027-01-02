@@ -31,7 +31,6 @@
   color: var(--text-main) !important;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
 .tab-button small {
@@ -42,14 +41,13 @@
 }
 
 .tab-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  border-color: var(--text-secondary);
 }
 
 .active-tab {
-  background: var(--primary-indigo) !important;
+  background: var(--accent) !important;
   color: white !important;
-  border-color: var(--primary-indigo) !important;
+  border-color: var(--accent) !important;
 }
 
 /* Simulator styling */
@@ -91,24 +89,20 @@
 }
 
 .gate-btn.active {
-  background: var(--primary-blue);
+  background: var(--accent);
   color: white;
   border-color: var(--primary-blue);
-  box-shadow: 0 4px 10px rgba(37,99,235,0.3);
 }
 
 .sim-board {
-  background: radial-gradient(circle, #334155 8%, transparent 9%);
-  background-size: 24px 24px;
   border: 2px solid var(--border-light);
-  border-radius: 20px;
+  border-radius: 6px;
   padding: 45px 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 280px;
   position: relative;
-  box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
   background-color: var(--bg-card);
 }
 
@@ -142,14 +136,12 @@
   justify-content: center;
   font-weight: bold;
   font-family: var(--font-mono);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   transition: all 0.2s;
 }
 
 .switch-val.active {
-  background: var(--primary-blue);
+  background: var(--accent);
   color: white;
-  box-shadow: 0 2px 10px rgba(37,99,235,0.4);
 }
 
 /* Toggle switch styling */
@@ -185,11 +177,10 @@
   background-color: white;
   transition: .4s;
   border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
 }
 
 input:checked + .slider-round {
-  background-color: var(--primary-blue);
+  background-color: var(--accent);
 }
 
 input:checked + .slider-round:before {
@@ -210,14 +201,12 @@ input:checked + .slider-round:before {
   width: 140px;
   height: 90px;
   z-index: 5;
-  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.08));
 }
 
 /* Connection wires */
 .active-wire {
   stroke: #f59e0b !important; /* Bright glowing amber */
   stroke-width: 6px !important; /* Make it thicker when active */
-  filter: drop-shadow(0 0 12px rgba(245,158,11,0.9));
   transition: all 0.3s ease;
 }
 
@@ -290,18 +279,15 @@ input:checked + .slider-round:before {
 .bulb-container.active .bulb-glass {
   fill: rgba(253, 224, 71, 0.75);
   stroke: #d97706;
-  filter: drop-shadow(0 0 15px rgba(253,224,71,0.5));
   animation: bulb-flicker 0.4s ease-out;
 }
 
 .bulb-container.active .bulb-filament {
   stroke: #ef4444;
-  filter: drop-shadow(0 0 6px #ef4444);
 }
 
 .bulb-container.active .bulb-glow-bg {
   opacity: 0.6;
-  filter: blur(12px);
   animation: bulb-glow-pulse 2s infinite ease-in-out;
 }
 
@@ -334,10 +320,9 @@ input:checked + .slider-round:before {
 /* Truth Table */
 .table-card {
   padding: 24px;
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px solid var(--border-light);
   background: var(--bg-card) !important;
-  box-shadow: var(--glass-shadow);
 }
 
 .styled-table {
@@ -420,19 +405,17 @@ input:checked + .slider-round:before {
   cursor: pointer;
   user-select: none;
   transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
   color: var(--text-main);
 }
 
 .bit-block:hover {
   transform: scale(1.05);
-  border-color: var(--primary-indigo);
+  border-color: var(--text-secondary);
 }
 
 .bit-block.active {
-  background: var(--primary-indigo);
+  background: var(--accent);
   color: white;
-  border-color: var(--primary-indigo);
-  box-shadow: 0 4px 12px rgba(79,70,229,0.4);
+  border-color: var(--accent);
 }
 

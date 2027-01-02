@@ -1,11 +1,11 @@
 <div class="admin-container">
   <div style="margin-bottom: 30px;">
-    <h2 style="color: var(--primary-indigo); font-size: 2rem;">{{ 'ADMIN.NAV_SETTINGS' | translate }} ⚙️</h2>
+    <h2 style="font-size: 2rem;"><app-icon name="settings" /> {{ 'ADMIN.NAV_SETTINGS' | translate }}</h2>
     <p style="color: var(--text-secondary);">{{ 'ADMIN.SETTINGS_DESC' | translate }}</p>
   </div>
 
   <div *ngIf="loading" style="text-align: center; padding: 30px;">
-    <span style="font-size: 2rem; color: var(--primary-blue);">{{ 'ADMIN.LOADING' | translate }} ⏳</span>
+    <span style="font-size: 2rem; color: var(--primary-blue);">{{ 'ADMIN.LOADING' | translate }}</span>
   </div>
 
   <div *ngIf="!loading && !loadFailed" class="modern-card" style="padding: 30px; max-width: 800px;">

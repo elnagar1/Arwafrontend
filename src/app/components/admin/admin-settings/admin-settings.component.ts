@@ -8,11 +8,12 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { shrinkImage } from '../../../site/shrink-image';
 import { Settings, SiteService, imageUrl } from '../../../site/site.service';
+import { IconComponent } from '../../../icons/icon.component';
 
 @Component({
   selector: 'app-admin-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, TranslatePipe],
   templateUrl: './admin-settings.component.html',
   styleUrl: './admin-settings.component.css'
 })

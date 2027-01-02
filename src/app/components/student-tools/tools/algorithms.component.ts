@@ -1,6 +1,7 @@
 import { Component, OnDestroy, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
+import { IconComponent } from '../../../icons/icon.component';
 
 import { AlgorithmId, parseNumbers, runAlgorithm } from './tools-logic';
 
@@ -9,7 +10,7 @@ const MAX_ITEMS = 12;
 @Component({
   selector: 'app-algorithms',
   standalone: true,
-  imports: [FormsModule, TranslatePipe],
+  imports: [IconComponent, FormsModule, TranslatePipe],
   template: `
     <div class="tool-pills">
       @for (id of algorithms; track id) {
@@ -41,7 +42,7 @@ const MAX_ITEMS = 12;
 
       <div class="tool-pills">
         <button type="button" class="tool-pill" [disabled]="index() === 0" (click)="move(-1)">{{ 'TOOLS.ALGO_PREV' | translate }}</button>
-        <button type="button" class="tool-pill active" (click)="togglePlay()">{{ (playing() ? 'TOOLS.ALGO_PAUSE' : 'TOOLS.ALGO_PLAY') | translate }}</button>
+        <button type="button" class="tool-pill active" (click)="togglePlay()"><app-icon [name]="playing() ? 'pause' : 'play'" /> {{ (playing() ? 'TOOLS.ALGO_PAUSE' : 'TOOLS.ALGO_PLAY') | translate }}</button>
         <button type="button" class="tool-pill" [disabled]="isLast()" (click)="move(1)">{{ 'TOOLS.ALGO_NEXT' | translate }}</button>
         <button type="button" class="tool-pill" (click)="reset()">{{ 'TOOLS.ALGO_RESET' | translate }}</button>
       </div>
@@ -60,7 +61,7 @@ const MAX_ITEMS = 12;
   styles: `
     .algo-bars { display: flex; align-items: flex-end; justify-content: center; gap: 6px; min-height: 190px; margin: 20px 0; }
     .algo-bar { flex: 0 1 48px; min-width: 0; text-align: center; font-family: var(--font-mono); }
-    .algo-bar div { background: var(--primary-blue); border-radius: 6px 6px 0 0; }
+    .algo-bar div { background: var(--accent); border-radius: 6px 6px 0 0; }
     .algo-bar.active div { background: var(--accent-orange); }
     .algo-bar.done div { background: #22c55e; }
     .algo-bar.excluded { opacity: 0.3; }

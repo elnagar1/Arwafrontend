@@ -37,3 +37,18 @@ li.me {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.rank {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  font-weight: 700;
+}
+
+.rank[data-rank="1"] { background: #d4a72c; color: #1c1400; }
+.rank[data-rank="2"] { background: #b4bcc8; color: #14181f; }
+.rank[data-rank="3"] { background: #b9794a; color: #1a0d04; }

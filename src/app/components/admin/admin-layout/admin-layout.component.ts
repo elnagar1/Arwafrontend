@@ -6,11 +6,12 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthService } from '../../../auth/auth.service';
 import { SiteService } from '../../../site/site.service';
+import { IconComponent } from '../../../icons/icon.component';
 
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe],
+  imports: [IconComponent, CommonModule, RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe],
   templateUrl: './admin-layout.component.html',
   styleUrl: './admin-layout.component.css'
 })

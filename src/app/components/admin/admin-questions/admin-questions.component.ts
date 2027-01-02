@@ -10,6 +10,7 @@ import { LanguageService } from '../../../i18n/language.service';
 import { Question } from '../../../students/types';
 import { QuestionCardComponent } from '../../question-card/question-card.component';
 import { IMPORT_COLUMNS, ImportResult, parseQuestions } from './import';
+import { IconComponent } from '../../../icons/icon.component';
 
 const API = `${environment.apiUrl}/questions`;
 const MAX_OPTIONS = 6;
@@ -29,7 +30,7 @@ interface QuestionForm extends Omit<AdminQuestion, 'id' | 'options' | 'options_e
 @Component({
   selector: 'app-admin-questions',
   standalone: true,
-  imports: [CommonModule, FormsModule, QuestionCardComponent, TranslatePipe],
+  imports: [IconComponent, CommonModule, FormsModule, QuestionCardComponent, TranslatePipe],
   templateUrl: './admin-questions.component.html',
   styleUrls: ['../admin-table.css', '../admin-form.css', './admin-questions.component.css']
 })

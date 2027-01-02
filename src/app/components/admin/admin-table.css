@@ -11,17 +11,13 @@
 .page-title h2 {
   margin: 0;
   font-size: 2rem;
-  color: var(--primary-indigo);
+  color: var(--text-main);
 }
 
 .message {
   padding: 30px;
   text-align: center;
   color: var(--text-secondary);
-}
-
-.modern-card:hover {
-  transform: none;
 }
 
 .table-card {
@@ -49,7 +45,7 @@ th {
 
 .badge {
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: 6px;
   font-size: 0.85rem;
   white-space: nowrap;
   background: rgba(34, 197, 94, 0.15);
@@ -72,7 +68,7 @@ th {
   border-radius: 6px;
   font-weight: 700;
   background: rgba(59, 130, 246, 0.15);
-  color: var(--primary-blue);
+  color: var(--link-active);
 }
 
 .action-btn.danger {

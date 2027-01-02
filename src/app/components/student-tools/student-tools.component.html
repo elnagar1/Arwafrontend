@@ -1,7 +1,7 @@
 <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: 80vh;">
   
   <div style="text-align: center; margin-bottom: 50px;">
-    <h1 style="color: var(--primary-indigo); font-size: 2.5rem; margin-bottom: 10px;">{{ 'TOOLS.TITLE' | translate }}</h1>
+    <h1 style="font-size: 2.5rem; margin-bottom: 10px;">{{ 'TOOLS.TITLE' | translate }}</h1>
     <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
       {{ 'TOOLS.SUBTITLE' | translate }}
     </p>
@@ -22,7 +22,7 @@
         @for (tool of group.tools; track tool.id) {
           <button type="button" (click)="setActiveTab(tool.id); panel.scrollIntoView({ behavior: 'smooth' })"
                   [class.active-tab]="activeTab === tool.id" [attr.aria-pressed]="activeTab === tool.id" class="tab-button">
-            <span>{{ tool.icon }}</span>
+            <app-icon [name]="tool.icon" />
             <span>{{ 'TOOLS.TAB_' + tool.id.toUpperCase() | translate }}
               <small>
                 @for (year of tool.grades; track year) { {{ $first ? '' : '· ' }}{{ 'TOOLS.GRADE_' + year | translate }} }
@@ -38,7 +38,7 @@
   <div #panel class="tool-panel">
   <!-- Tab Content: Number Systems Converter -->
   <div *ngIf="activeTab === 'converter'" class="modern-card" style="padding: 40px; max-width: 900px; margin: 0 auto;">
-    <h2 style="color: var(--primary-blue); margin-bottom: 10px; text-align: center;">{{ 'TOOLS.CONV_TITLE' | translate }}</h2>
+    <h2 style="margin-bottom: 10px; text-align: center;">{{ 'TOOLS.CONV_TITLE' | translate }}</h2>
     <p style="color: var(--text-secondary); margin-bottom: 40px; text-align: center;">{{ 'TOOLS.CONV_HINT' | translate }}</p>
     
     <!-- Three column inputs grid -->
@@ -82,11 +82,11 @@
     </div>
 
     <!-- Mathematical Formula / Step-by-Step Explanation -->
-    <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 25px; font-family: var(--font-mono); font-size: 1.05rem; text-align: center; box-shadow: var(--glass-shadow);">
+    <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 12px; padding: 25px; font-family: var(--font-mono); font-size: 1.05rem; text-align: center;">
       <span style="color: var(--text-secondary); font-weight: bold; display: block; margin-bottom: 12px;">{{ 'TOOLS.FORMULA' | translate }}</span>
-      <span style="font-weight: bold; color: var(--primary-indigo); font-size: 1.2rem; line-height: 1.6; display: inline-block;" dir="ltr">
+      <span style="font-weight: bold; color: var(--text-main); font-size: 1.2rem; line-height: 1.6; display: inline-block;" dir="ltr">
         (<span *ngFor="let bit of bits; let i = index">
-          <span [style.color]="bit === 1 ? 'var(--primary-indigo)' : '#94a3b8'">{{ bit }} &times; {{ bitWeights[i] }}</span>
+          <span [style.color]="bit === 1 ? 'var(--primary-blue)' : '#94a3b8'">{{ bit }} &times; {{ bitWeights[i] }}</span>
           <span *ngIf="i < 7" style="color: #cbd5e1;"> + </span>
         </span>) = {{ decimalValue || 0 }}
       </span>
@@ -97,7 +97,7 @@
   <!-- Tab Content: Logic Gates Simulator -->
   <div *ngIf="activeTab === 'gates'" style="animation: fadeIn 0.5s ease;">
     <div class="modern-card" style="padding: 30px; margin-bottom: 40px; text-align: center;">
-      <h2 style="color: var(--accent-orange); margin-bottom: 10px;">{{ 'TOOLS.GATES_TITLE' | translate }}</h2>
+      <h2 style="margin-bottom: 10px;">{{ 'TOOLS.GATES_TITLE' | translate }}</h2>
       <p style="color: var(--text-secondary); margin-bottom: 25px;">{{ 'TOOLS.GATES_DESC' | translate }}</p>
       
       <!-- Gate Selection Pills -->
@@ -111,7 +111,7 @@
       </div>
 
       <!-- Explanatory Subtitle -->
-      <div style="background: var(--bg-card); border-radius: 12px; padding: 15px; max-width: 600px; margin: 0 auto 30px; border-inline-start: 4px solid var(--accent-orange);">
+      <div style="background: var(--bg-card); border-radius: 12px; padding: 15px; max-width: 600px; margin: 0 auto 30px;">
         <strong style="color: var(--text-main);">{{ selectedGate }}:</strong> 
         <span style="color: var(--text-secondary); margin-inline-start: 5px;">{{ 'TOOLS.GATES_EXPLAIN_' + selectedGate | translate }}</span>
       </div>
@@ -276,7 +276,7 @@
 
   <!-- Tab Content: Compiler -->
   <div *ngIf="activeTab === 'compiler'" class="modern-card" style="padding: 20px; text-align: start;">
-    <h2 style="color: var(--primary-indigo); margin-bottom: 15px;">{{ 'TOOLS.COMPILER_TITLE' | translate }}</h2>
+    <h2 style="margin-bottom: 15px;">{{ 'TOOLS.COMPILER_TITLE' | translate }}</h2>
     <p style="color: var(--text-secondary); margin-bottom: 20px;">{{ 'TOOLS.COMPILER_DESC' | translate }}</p>
     
     <div class="tool-pills" style="justify-content: flex-start;" dir="ltr">
@@ -285,7 +285,7 @@
       }
     </div>
 
-    <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: 0 10px 25px rgba(0,0,0,0.1); height: 600px;">
+    <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-light); height: 600px;">
       <iframe [title]="'TOOLS.COMPILER_TITLE' | translate" [src]="compilerUrl" width="100%" height="100%" frameborder="0" style="border:0;" allowfullscreen></iframe>
     </div>
   </div>

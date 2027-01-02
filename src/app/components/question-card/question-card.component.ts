@@ -3,12 +3,13 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { LanguageService } from '../../i18n/language.service';
 import { Answer, Question } from '../../students/types';
+import { IconComponent } from '../../icons/icon.component';
 
 /** One question. Once its right answer is known, it shows the correction instead of taking an answer. */
 @Component({
   selector: 'app-question-card',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [IconComponent, TranslatePipe],
   templateUrl: './question-card.component.html',
   styleUrl: './question-card.component.css'
 })

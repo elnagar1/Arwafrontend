@@ -9,12 +9,13 @@ import { LanguageService } from '../../i18n/language.service';
 import { STUDENT_API, StudentService } from '../../students/student.service';
 import { Answer, Attempt } from '../../students/types';
 import { QuestionCardComponent } from '../question-card/question-card.component';
+import { IconComponent } from '../../icons/icon.component';
 
 /** Takes a quiz or exam, then shows its correction. */
 @Component({
   selector: 'app-attempt',
   standalone: true,
-  imports: [QuestionCardComponent, RouterLink, TranslatePipe],
+  imports: [IconComponent, QuestionCardComponent, RouterLink, TranslatePipe],
   templateUrl: './attempt.component.html',
   styleUrls: ['../../students/student-pages.css', './attempt.component.css']
 })
