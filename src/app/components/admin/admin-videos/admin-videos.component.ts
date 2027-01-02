@@ -26,6 +26,9 @@ interface Video {
   available_from?: string;
   available_until?: string;
   is_locked?: boolean;
+  is_free?: boolean;
+  section?: string | null;
+  section_en?: string | null;
   course?: Course;
 }
 
@@ -59,7 +62,7 @@ export class AdminVideosComponent implements OnInit {
     this.loading = true;
     
     // Fetch courses for the dropdown
-    this.http.get<Course[]>(`${environment.apiUrl}/courses`).subscribe(c => {
+    this.http.get<Course[]>(`${environment.apiUrl}/courses?admin=1`).subscribe(c => {
       this.courses = c;
       
       // Fetch videos with admin=1 to get all URLs even if locked
@@ -75,6 +78,23 @@ export class AdminVideosComponent implements OnInit {
         }
       });
     });
+  }
+
+  /** Sections already used in the chosen course, offered while typing. */
+  get sections(): string[] {
+    return [...new Set(this.courseVideos.map((video) => video.section).filter((section): section is string => !!section))];
+  }
+
+  /** A section used before brings its English name with it. */
+  fillSectionEnglish() {
+    const known = this.courseVideos.find((video) => video.section === this.currentVideo.section && video.section_en);
+    if (known) {
+      this.currentVideo.section_en = known.section_en;
+    }
+  }
+
+  private get courseVideos(): Video[] {
+    return this.videos.filter((video) => video.course_id === Number(this.currentVideo.course_id));
   }
 
   openForm() {
@@ -173,7 +193,10 @@ export class AdminVideosComponent implements OnInit {
       quiz_url: '',
       available_from: '',
       available_until: '',
-      is_locked: false
+      is_locked: false,
+      is_free: false,
+      section: '',
+      section_en: ''
     };
   }
 }

@@ -1,0 +1,39 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 20px;
+}
+
+ol {
+  margin-top: 15px;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+li > span:first-child {
+  min-width: 28px;
+  text-align: center;
+}
+
+li.me {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.points {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -7,8 +7,8 @@
 
 .mobile-admin-header {
   display: none;
-  background: rgba(30, 41, 59, 0.95);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-light);
   padding: 15px 20px;
   align-items: center;
   justify-content: space-between;
@@ -22,15 +22,15 @@
 .admin-menu-toggle {
   background: none;
   border: none;
-  color: white;
+  color: var(--text-main);
   font-size: 1.5rem;
   cursor: pointer;
 }
 
 .admin-sidebar {
   width: 250px;
-  background: rgba(30, 41, 59, 0.95);
-  border-inline-end: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-header);
+  border-inline-end: 1px solid var(--border-light);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -61,19 +61,14 @@
 }
 
 .sidebar-link:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-soft);
 }
 
 .active-admin-link {
   background: rgba(37, 99, 235, 0.2) !important;
-  color: white !important;
+  color: var(--text-main) !important;
   font-weight: bold;
   border-inline-start: 3px solid var(--primary-blue);
-}
-
-.disabled-link {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .back-link {
@@ -90,7 +85,7 @@
   margin-top: 10px;
   border: none;
   background: rgba(239, 68, 68, 0.1);
-  color: #f87171;
+  color: var(--error-text);
   font-size: 1rem;
 }
 

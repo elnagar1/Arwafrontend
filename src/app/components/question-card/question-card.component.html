@@ -1,0 +1,23 @@
+<fieldset [disabled]="corrected() || disabled()">
+  <legend dir="auto">@if (number()) {{{ number() }}.&nbsp;}{{ language.pick(question().text, question().text_en) }}</legend>
+
+  @for (option of options(); track $index) {
+    <label [class.chosen]="answer() === $index" [class.right]="corrected() && question().correct === $index"
+           [class.wrong]="corrected() && answer() === $index && question().correct !== $index">
+      <input type="radio" [name]="name()" [value]="$index" [checked]="answer() === $index" (change)="choose.emit($index)">
+      <span class="text" dir="auto">{{ option }}</span>
+      @if (corrected() && question().correct === $index) {
+        <span class="mark">✓ {{ 'EXAMS.RIGHT_ANSWER' | translate }}</span>
+      } @else if (corrected() && answer() === $index) {
+        <span class="mark">✗ {{ 'EXAMS.YOUR_ANSWER' | translate }}</span>
+      }
+    </label>
+  }
+
+  @if (corrected() && answer() === null) {
+    <p class="skipped">{{ 'EXAMS.NOT_ANSWERED' | translate }}</p>
+  }
+  @if (corrected() && question().explanation) {
+    <p class="explanation" dir="auto">💡 {{ language.pick(question().explanation, question().explanation_en) }}</p>
+  }
+</fieldset>

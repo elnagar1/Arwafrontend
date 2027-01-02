@@ -38,7 +38,7 @@ input:focus {
 
 .login-error {
   margin-bottom: 20px;
-  color: #f87171;
+  color: var(--error-text);
   text-align: center;
 }
 

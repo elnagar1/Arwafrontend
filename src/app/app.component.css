@@ -11,7 +11,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #0d1424; /* solid, so the page doesn't show through while scrolling */
+  background: var(--bg-header); /* solid, so the page doesn't show through while scrolling */
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -64,12 +64,12 @@
 }
 
 .nav-links a:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-soft);
 }
 
 .nav-links a.active {
   background: rgba(59, 130, 246, 0.15);
-  color: #60a5fa;
+  color: var(--link-active);
 }
 
 .header-actions {
@@ -86,16 +86,19 @@
   box-shadow: none;
 }
 
-.book-short {
+.book-short,
+.nav-links .phone-only {
   display: none;
 }
 
 .lang-btn,
+.theme-btn,
+.account-btn,
 .menu-btn {
   height: 40px;
   border: 1px solid var(--border-light);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-soft);
   color: var(--text-main);
 }
 
@@ -109,6 +112,32 @@
   white-space: nowrap;
 }
 
+.theme-btn,
+.account-btn {
+  flex-shrink: 0;
+  width: 40px;
+}
+
+.account-btn {
+  display: grid;
+  place-items: center;
+}
+
+.support-btn {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  font-size: 1.6rem;
+}
+
 .menu-btn {
   display: none;
   flex-shrink: 0;
@@ -118,6 +147,8 @@
 }
 
 .lang-btn:hover,
+.theme-btn:hover,
+.account-btn:hover,
 .menu-btn:hover {
   border-color: var(--primary-indigo);
 }
@@ -142,7 +173,7 @@
     max-height: calc(100vh - 68px);
     overflow-y: auto;
     padding: 10px 20px 20px;
-    background: #0d1424;
+    background: var(--bg-header);
     border-bottom: 1px solid var(--border-light);
     box-shadow: var(--glass-shadow);
   }
@@ -188,11 +219,16 @@
   }
 
   .lang-btn span,
+  .account-btn,
   .book-long {
     display: none;
   }
 
   .book-short {
     display: inline;
+  }
+
+  .nav-links .phone-only {
+    display: block;
   }
 }

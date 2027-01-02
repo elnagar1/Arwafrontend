@@ -39,6 +39,7 @@
             <strong dir="auto">{{ booking.student_name }}</strong>
             <div class="muted">{{ 'GRADES.' + booking.grade | translate }}</div>
             <div class="muted" dir="auto">{{ booking.school }}</div>
+            <a *ngIf="booking.user_id" [routerLink]="['/admin/students', booking.user_id]">👤 {{ 'ADMIN.STUDENT_PAGE' | translate }}</a>
             <div *ngIf="booking.notes" class="notes" dir="auto">📝 {{ booking.notes }}</div>
           </td>
           <td>
@@ -54,6 +55,7 @@
           <td class="actions">
             <button *ngIf="booking.status !== 'confirmed'" type="button" class="action-btn" (click)="setStatus(booking, 'confirmed')">{{ 'ADMIN.CONFIRM_BOOKING' | translate }}</button>
             <button *ngIf="booking.status !== 'cancelled'" type="button" class="action-btn danger" (click)="setStatus(booking, 'cancelled')">{{ 'ADMIN.CANCEL_BOOKING' | translate }}</button>
+            <button *ngIf="!booking.user_id && booking.matching_account" type="button" class="action-btn" (click)="linkAccount(booking)">{{ 'ADMIN.LINK_ACCOUNT' | translate }} 🔗</button>
             <button *ngIf="booking.status === 'cancelled'" type="button" class="action-btn danger" (click)="remove(booking)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
           </td>
         </tr>

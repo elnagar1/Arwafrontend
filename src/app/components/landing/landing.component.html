@@ -35,15 +35,15 @@
     <div class="animate-blob-spin" style="position: absolute; top: 50%; left: 50%; width: 450px; height: 450px; background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(249,115,22,0.2)); filter: blur(60px); border-radius: 50%; z-index: -1;"></div>
     
     <!-- Floating Tech Icons -->
-    <div class="animate-float" style="position: absolute; top: 10%; right: -20px; z-index: 2; animation-delay: 1s; background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); padding: 10px 15px; border-radius: 12px; color: var(--primary-blue); font-weight: bold; font-family: var(--font-mono); box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+    <div class="animate-float" style="position: absolute; top: 10%; right: -20px; z-index: 2; animation-delay: 1s; background: var(--bg-header); border: 1px solid var(--border-light); padding: 10px 15px; border-radius: 12px; color: var(--primary-blue); font-weight: bold; font-family: var(--font-mono); box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
       &lt;/&gt;
     </div>
     
-    <div class="animate-float" style="position: absolute; bottom: 20%; right: -40px; z-index: 2; animation-delay: 2.5s; background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); padding: 10px 15px; border-radius: 12px; color: var(--accent-orange); font-weight: bold; font-family: var(--font-mono); box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+    <div class="animate-float" style="position: absolute; bottom: 20%; right: -40px; z-index: 2; animation-delay: 2.5s; background: var(--bg-header); border: 1px solid var(--border-light); padding: 10px 15px; border-radius: 12px; color: var(--accent-orange); font-weight: bold; font-family: var(--font-mono); box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
       {{ '{' }} {{ '}' }}
     </div>
     
-    <div class="animate-float" style="position: absolute; top: 30%; left: -20px; z-index: 2; animation-delay: 0.5s; background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); padding: 10px 15px; border-radius: 12px; color: var(--primary-indigo); font-weight: bold; font-family: var(--font-mono); box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+    <div class="animate-float" style="position: absolute; top: 30%; left: -20px; z-index: 2; animation-delay: 0.5s; background: var(--bg-header); border: 1px solid var(--border-light); padding: 10px 15px; border-radius: 12px; color: var(--primary-indigo); font-weight: bold; font-family: var(--font-mono); box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
       01
     </div>
     
@@ -62,6 +62,23 @@
     </div>
   </div>
 </div>
+
+<!-- Free lessons -->
+@if (freeLessons().length > 0) {
+  <section class="free-lessons">
+    <h2>{{ 'LANDING.FREE_TITLE' | translate }}</h2>
+    <p>{{ 'LANDING.FREE_DESC' | translate }}</p>
+    <div class="free-grid">
+      @for (lesson of freeLessons(); track lesson.id) {
+        <a [routerLink]="['/courses', lesson.course_id]" [queryParams]="{ lesson: lesson.id }" class="free-card">
+          <img [src]="thumbnail(lesson)" alt="" loading="lazy">
+          <strong dir="auto">{{ language.pick(lesson.title, lesson.title_en) }}</strong>
+          <span>▶ {{ 'LANDING.WATCH' | translate }}</span>
+        </a>
+      }
+    </div>
+  </section>
+}
 
 <!-- Intro Header -->
 <div data-aos="fade-up" style="text-align: center; margin-bottom: 80px;">

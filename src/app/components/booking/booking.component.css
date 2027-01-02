@@ -189,11 +189,11 @@
 
 .seats {
   font-size: 0.9rem;
-  color: #4ade80;
+  color: var(--success-text);
 }
 
 .seats.full {
-  color: #f87171;
+  color: var(--error-text);
 }
 
 /* Form */
@@ -251,7 +251,7 @@ textarea {
 
 .fields small,
 .form-error {
-  color: #f87171;
+  color: var(--error-text);
 }
 
 .form-error {

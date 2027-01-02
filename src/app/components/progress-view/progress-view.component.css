@@ -1,0 +1,140 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stats .panel {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.stats strong {
+  display: block;
+  color: var(--text-main);
+  font-size: 2rem;
+  line-height: 1.3;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
+  column-gap: 20px;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+li:last-child {
+  border: 0;
+}
+
+li > strong:last-child,
+li > .tag:last-child,
+li > .link {
+  margin-inline-start: auto;
+}
+
+.link {
+  border: 0;
+  background: none;
+  color: var(--primary-blue);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.bar {
+  justify-content: space-between;
+}
+
+.weak > span {
+  color: var(--accent-orange);
+}
+
+progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--bg-inset);
+}
+
+progress::-webkit-progress-value {
+  border-radius: 8px;
+  background: var(--primary-blue);
+}
+
+progress::-moz-progress-bar {
+  border-radius: 8px;
+  background: var(--primary-blue);
+}
+
+.weak progress::-webkit-progress-value {
+  background: var(--accent-orange);
+}
+
+.weak progress::-moz-progress-bar {
+  background: var(--accent-orange);
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.badges li {
+  flex-direction: column;
+  padding: 15px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.badges span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.badges small {
+  color: var(--success-text);
+}
+
+.badges .locked span {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.badges .locked small {
+  color: var(--text-secondary);
+}
+
+summary {
+  margin: 15px 0;
+  color: var(--primary-blue);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details app-question-card {
+  margin-bottom: 25px;
+}

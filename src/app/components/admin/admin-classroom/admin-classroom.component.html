@@ -1,0 +1,91 @@
+<div class="page-title">
+  <h2>{{ 'ADMIN.NAV_CLASSROOM' | translate }}</h2>
+</div>
+
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+<p *ngIf="!loading && !group" class="message">{{ 'ADMIN.NO_GROUPS' | translate }}</p>
+
+<ng-container *ngIf="group">
+  <div class="filters">
+    <label>
+      {{ 'ADMIN.GROUP' | translate }}
+      <select name="group" [(ngModel)]="group" (ngModelChange)="loadGroup()">
+        <option *ngFor="let item of groups" [ngValue]="item">{{ language.pick(item.name, item.name_en) }}</option>
+      </select>
+    </label>
+  </div>
+
+  <section class="modern-card block">
+    <h3>{{ 'PROGRESS.ATTENDANCE' | translate }}</h3>
+    <div class="filters">
+      <label>
+        {{ 'ADMIN.SESSION_DATE' | translate }}
+        <input type="date" name="date" [(ngModel)]="date" (ngModelChange)="loadAttendance()" [max]="today">
+      </label>
+      <button *ngIf="rows.length" type="button" class="action-btn" (click)="markAllPresent()">{{ 'ADMIN.MARK_REST_PRESENT' | translate }}</button>
+    </div>
+
+    <ul>
+      <li *ngFor="let row of rows">
+        <span dir="auto">
+          <a *ngIf="row.user_id; else plainName" [routerLink]="['/admin/students', row.user_id]">{{ row.student_name }}</a>
+          <ng-template #plainName>{{ row.student_name }}</ng-template>
+        </span>
+        <span class="statuses">
+          <button *ngFor="let status of statuses" type="button" class="tool-pill" [ngClass]="status" [class.active]="row.status === status"
+                  [attr.aria-pressed]="row.status === status" (click)="mark(row, status)">{{ 'ATTENDANCE.' + status | translate }}</button>
+        </span>
+      </li>
+    </ul>
+    <p *ngIf="rows.length === 0" class="muted">{{ 'ADMIN.NO_GROUP_STUDENTS' | translate }}</p>
+    <div *ngIf="rows.length" class="form-actions">
+      <button type="button" class="edu-button" [disabled]="saving || !date" (click)="saveAttendance()">{{ 'ADMIN.SAVE_ATTENDANCE' | translate }}</button>
+      <span *ngIf="attendanceSaved" class="saved" role="status">✓ {{ 'ACCOUNT.SAVED' | translate }}</span>
+    </div>
+  </section>
+
+  <section class="modern-card block">
+    <h3>{{ 'PROGRESS.HOMEWORK' | translate }}</h3>
+    <p class="hint">{{ 'ADMIN.HOMEWORK_HINT' | translate }}</p>
+    <form #homeworkForm="ngForm" (ngSubmit)="addHomework()">
+      <div class="fields">
+        <label>
+          {{ 'ADMIN.HOMEWORK_TITLE' | translate }} *
+          <input type="text" name="title" [(ngModel)]="form.title" required maxlength="255" dir="auto">
+        </label>
+        <label>
+          {{ 'ADMIN.HOMEWORK_TARGET' | translate }} *
+          <select name="target" [(ngModel)]="form.target" required>
+            <option value="" disabled>—</option>
+            <optgroup [label]="'ADMIN.LESSON_QUIZZES' | translate">
+              <option *ngFor="let lesson of lessons" [value]="'video:' + lesson.id">{{ language.pick(lesson.title, lesson.title_en) }}</option>
+            </optgroup>
+            <optgroup [label]="'STUDENT.EXAMS' | translate">
+              <option *ngFor="let exam of exams" [value]="'exam:' + exam.id">{{ language.pick(exam.title, exam.title_en) }}</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>
+          {{ 'PROGRESS.DUE' | translate }} *
+          <input type="date" name="due_date" [(ngModel)]="form.due_date" required [min]="today">
+        </label>
+      </div>
+      <button type="submit" class="edu-button" [disabled]="homeworkForm.invalid || saving">+ {{ 'ADMIN.ADD_HOMEWORK' | translate }}</button>
+    </form>
+
+    <details *ngFor="let homework of homeworks">
+      <summary>
+        <strong dir="auto">{{ homework.title }}</strong>
+        <span class="muted">{{ 'PROGRESS.DUE' | translate }} {{ day(homework.due_date) }} · {{ 'ADMIN.HOMEWORK_DONE' | translate: { done: count(homework, 'done', 'late'), total: homework.students.length } }}</span>
+      </summary>
+      <p class="muted" dir="auto">{{ language.pick((homework.video ?? homework.exam)?.title, (homework.video ?? homework.exam)?.title_en) }}</p>
+      <ul>
+        <li *ngFor="let student of homework.students">
+          <span dir="auto">{{ student.name }}</span>
+          <span class="badge" [class.off]="student.status !== 'done'" [class.error]="student.status === 'missing'">{{ 'HOMEWORK_STATUS.' + student.status | translate }}</span>
+        </li>
+      </ul>
+      <button type="button" class="action-btn danger" (click)="removeHomework(homework)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+    </details>
+  </section>
+</ng-container>

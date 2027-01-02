@@ -1,0 +1,25 @@
+.exams {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+
+.exams .panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+}
+
+.exams h2 {
+  margin: 0;
+}
+
+.exams .edu-button {
+  margin-top: auto;
+}
+
+.exams .message {
+  grid-column: 1 / -1;
+}

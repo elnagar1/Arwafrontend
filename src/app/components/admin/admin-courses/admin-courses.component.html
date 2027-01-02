@@ -1,0 +1,104 @@
+<div class="page-title">
+  <h2>{{ 'ADMIN.NAV_COURSES' | translate }}</h2>
+  <button *ngIf="!form && !ordering" type="button" class="edu-button" (click)="openForm()">+ {{ 'ADMIN.ADD_COURSE' | translate }}</button>
+</div>
+
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+
+<div *ngIf="!loading && !form && !ordering" class="modern-card table-card">
+  <table *ngIf="courses.length > 0">
+    <thead>
+      <tr>
+        <th>{{ 'ADMIN.ORDER' | translate }}</th>
+        <th>{{ 'ADMIN.COURSE' | translate }}</th>
+        <th>{{ 'BOOKING.GRADE' | translate }}</th>
+        <th>{{ 'ADMIN.STATUS' | translate }}</th>
+        <th>{{ 'ADMIN.ACTIONS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let course of courses; let i = index; let first = first; let last = last">
+        <td class="actions">
+          <button type="button" class="action-btn" [disabled]="first || saving" [attr.aria-label]="'ADMIN.MOVE_UP' | translate" (click)="moveCourse(i, -1)">▲</button>
+          <button type="button" class="action-btn" [disabled]="last || saving" [attr.aria-label]="'ADMIN.MOVE_DOWN' | translate" (click)="moveCourse(i, 1)">▼</button>
+        </td>
+        <td><strong dir="auto">{{ language.pick(course.title, course.title_en) }}</strong></td>
+        <td>{{ course.grade ? ('GRADES.' + course.grade | translate) : '—' }}</td>
+        <td><span class="badge" [class.off]="!course.is_published">{{ (course.is_published ? 'ADMIN.PUBLISHED' : 'ADMIN.DRAFT') | translate }}</span></td>
+        <td class="actions">
+          <button type="button" class="action-btn" (click)="openLessons(course)">{{ 'ADMIN.LESSONS' | translate }} ({{ course.videos_count }})</button>
+          <button type="button" class="action-btn" (click)="openForm(course)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
+          <button type="button" class="action-btn danger" (click)="remove(course)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="courses.length === 0" class="message">{{ 'ADMIN.NO_COURSES' | translate }}</p>
+</div>
+
+<div *ngIf="ordering" class="modern-card form-card">
+  <h3 dir="auto">{{ 'ADMIN.LESSONS_OF' | translate: { course: language.pick(ordering.title, ordering.title_en) } }}</h3>
+  <p class="hint">{{ 'ADMIN.ORDER_HINT' | translate }}</p>
+  <ol class="lesson-order">
+    <li *ngFor="let lesson of lessons; let i = index; let first = first; let last = last">
+      <span class="actions">
+        <button type="button" class="action-btn" [disabled]="first || saving" [attr.aria-label]="'ADMIN.MOVE_UP' | translate" (click)="moveLesson(i, -1)">▲</button>
+        <button type="button" class="action-btn" [disabled]="last || saving" [attr.aria-label]="'ADMIN.MOVE_DOWN' | translate" (click)="moveLesson(i, 1)">▼</button>
+      </span>
+      <span dir="auto">{{ language.pick(lesson.title, lesson.title_en) }}</span>
+      <small *ngIf="lesson.section" dir="auto">{{ language.pick(lesson.section, lesson.section_en) }}</small>
+    </li>
+  </ol>
+  <p *ngIf="lessons.length === 0" class="message">{{ 'ADMIN.NO_VIDEOS' | translate }}</p>
+  <button type="button" class="edu-button-outline" (click)="ordering = null">{{ 'ADMIN.BACK_TO_COURSES' | translate }}</button>
+</div>
+
+<form *ngIf="form" #courseForm="ngForm" class="modern-card form-card" (ngSubmit)="save()">
+  <h3>{{ (form.id ? 'ADMIN.EDIT_COURSE' : 'ADMIN.ADD_COURSE') | translate }}</h3>
+
+  <div class="fields">
+    <label>
+      {{ 'ADMIN.COURSE_TITLE_AR' | translate }} *
+      <input type="text" name="title" [(ngModel)]="form.title" required maxlength="255" dir="rtl">
+    </label>
+    <label>
+      {{ 'ADMIN.COURSE_TITLE_EN' | translate }}
+      <input type="text" name="title_en" [(ngModel)]="form.title_en" maxlength="255" dir="ltr">
+    </label>
+    <label>
+      {{ 'ADMIN.DESCRIPTION_AR' | translate }}
+      <textarea name="description" [(ngModel)]="form.description" rows="4" dir="rtl"></textarea>
+    </label>
+    <label>
+      {{ 'ADMIN.DESCRIPTION_EN' | translate }}
+      <textarea name="description_en" [(ngModel)]="form.description_en" rows="4" dir="ltr"></textarea>
+    </label>
+    <label>
+      {{ 'BOOKING.GRADE' | translate }}
+      <select name="grade" [(ngModel)]="form.grade">
+        <option [ngValue]="null">{{ 'ADMIN.NO_GRADE' | translate }}</option>
+        <option *ngFor="let grade of grades" [ngValue]="grade">{{ 'GRADES.' + grade | translate }}</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="image-field">
+    <img *ngIf="form.image_url" [src]="imageUrl(form.image_url)" alt="">
+    <div>
+      <strong>{{ 'ADMIN.COURSE_IMAGE' | translate }}</strong>
+      <p class="hint">{{ 'ADMIN.COURSE_IMAGE_HINT' | translate }}</p>
+      <input #file type="file" accept="image/*" hidden (change)="uploadImage(file)">
+      <button type="button" class="action-btn" [disabled]="uploading" (click)="file.click()">{{ (uploading ? 'ADMIN.UPLOADING' : 'ADMIN.CHOOSE_IMAGE') | translate }}</button>
+      <button *ngIf="form.image_url" type="button" class="action-btn danger" [disabled]="uploading" (click)="form.image_url = null">{{ 'ADMIN.USE_DEFAULT_IMAGE' | translate }}</button>
+    </div>
+  </div>
+
+  <label class="check">
+    <input type="checkbox" name="is_published" [(ngModel)]="form.is_published"> {{ 'ADMIN.PUBLISH_COURSE' | translate }}
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" class="edu-button" [disabled]="courseForm.invalid || saving || uploading">{{ (saving ? 'ADMIN.SAVING' : 'ADMIN.SAVE_COURSE') | translate }}</button>
+    <button type="button" class="edu-button-outline" (click)="form = null">{{ 'ADMIN.CANCEL' | translate }}</button>
+  </div>
+</form>

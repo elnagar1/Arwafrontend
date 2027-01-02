@@ -19,11 +19,6 @@
     <div [innerHTML]="lesson()?.content ?? ('LESSON.NOT_FOUND_DESC' | translate)" style="color: var(--text-main); font-size: 1.1rem; line-height: 1.8;">
     </div>
 
-    <div style="margin-top: 50px; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border-light);">
-      <p style="margin: 0; color: var(--text-secondary); font-weight: 500;">{{ 'LESSON.FINISHED' | translate }}</p>
-      <button class="edu-button" style="padding: 0.5rem 1.5rem; font-size: 0.95rem;">{{ 'LESSON.COMPLETE' | translate }}</button>
-    </div>
-
   </div>
 
 </div>

@@ -1,0 +1,55 @@
+.narrow {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+[dir="ltr"].intro {
+  text-align: start;
+}
+
+form {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+form h2 {
+  margin: 0;
+}
+
+label {
+  width: 100%;
+  font-weight: 600;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: white;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+small {
+  font-weight: 400;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.check input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}

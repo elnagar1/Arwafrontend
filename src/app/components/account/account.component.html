@@ -1,0 +1,78 @@
+<app-student-nav />
+
+<div class="narrow">
+  @if (students.student(); as student) {
+    <h1 dir="auto">{{ student.name }}</h1>
+    <p class="intro" dir="ltr">{{ student.phone }}</p>
+
+    <form class="panel" #form="ngForm" (ngSubmit)="saveDetails()">
+      <h2>{{ 'ACCOUNT.DETAILS' | translate }}</h2>
+      <app-account-fields [details]="details" [rejected]="rejected()" />
+      <button type="submit" class="edu-button" [disabled]="form.invalid || sending()">{{ 'ACCOUNT.SAVE' | translate }}</button>
+    </form>
+
+    <form class="panel" #passwords="ngForm" (ngSubmit)="changePassword()">
+      <h2>{{ 'ACCOUNT.CHANGE_PASSWORD' | translate }}</h2>
+      <label>
+        {{ 'ACCOUNT.CURRENT_PASSWORD' | translate }}
+        <input type="password" name="current" [(ngModel)]="password" required autocomplete="current-password" dir="ltr">
+      </label>
+      <label>
+        {{ 'ACCOUNT.NEW_PASSWORD' | translate }}
+        <input type="password" name="new" [(ngModel)]="newPassword" required minlength="8" maxlength="72" autocomplete="new-password" dir="ltr">
+        <small class="muted">{{ 'ACCOUNT.PASSWORD_HINT' | translate }}</small>
+      </label>
+      <button type="submit" class="edu-button-outline" [disabled]="passwords.invalid || sending()">{{ 'ACCOUNT.CHANGE_PASSWORD' | translate }}</button>
+    </form>
+
+    <ng-container [ngTemplateOutlet]="messages" />
+    <button type="button" class="edu-button-outline" (click)="logout()">{{ 'ADMIN.LOGOUT' | translate }}</button>
+  } @else {
+    <h1>{{ 'STUDENT.ACCOUNT' | translate }}</h1>
+    <p class="intro">{{ 'ACCOUNT.INTRO' | translate }}</p>
+
+    <div class="tool-pills" role="group">
+      <button type="button" class="tool-pill" [class.active]="mode() === 'login'" [attr.aria-pressed]="mode() === 'login'" (click)="mode.set('login')">{{ 'ACCOUNT.LOGIN' | translate }}</button>
+      <button type="button" class="tool-pill" [class.active]="mode() === 'register'" [attr.aria-pressed]="mode() === 'register'" (click)="mode.set('register')">{{ 'ACCOUNT.REGISTER' | translate }}</button>
+    </div>
+
+    <form class="panel" #form="ngForm" (ngSubmit)="signIn()">
+      <label>
+        {{ 'ACCOUNT.PHONE' | translate }}
+        <input type="tel" name="phone" [(ngModel)]="details.phone" required maxlength="25" autocomplete="username" placeholder="01XXXXXXXXX" dir="ltr">
+        @if (rejected().includes('phone')) {
+          <small class="error">{{ 'ACCOUNT.ERR_PHONE' | translate }}</small>
+        }
+      </label>
+      @if (mode() === 'register') {
+        <app-account-fields [details]="details" [rejected]="rejected()" />
+      }
+      <label>
+        {{ 'ADMIN.PASSWORD' | translate }}
+        <input type="password" name="password" [(ngModel)]="password" required [minlength]="mode() === 'register' ? 8 : 1" maxlength="72"
+               [attr.autocomplete]="mode() === 'register' ? 'new-password' : 'current-password'" dir="ltr">
+        @if (mode() === 'register') {
+          <small class="muted">{{ 'ACCOUNT.PASSWORD_HINT' | translate }}</small>
+        }
+      </label>
+
+      <ng-container [ngTemplateOutlet]="messages" />
+      <button type="submit" class="edu-button" [disabled]="form.invalid || sending()">{{ (mode() === 'login' ? 'ACCOUNT.LOGIN' : 'ACCOUNT.REGISTER') | translate }}</button>
+
+      @if (mode() === 'register') {
+        <p class="muted">{{ 'ACCOUNT.PRIVACY_HINT' | translate }} <a routerLink="/privacy">{{ 'PRIVACY.TITLE' | translate }}</a></p>
+      } @else if (site.supportLink()) {
+        <p class="muted">{{ 'ACCOUNT.FORGOT' | translate }} <a [href]="site.supportLink()" target="_blank" rel="noopener">{{ 'BOOKING.CHAT_NOW' | translate }}</a></p>
+      }
+    </form>
+  }
+</div>
+
+<ng-template #messages>
+  @if (error()) {
+    <p class="error" role="alert">{{ error() | translate }}</p>
+  }
+  @if (saved()) {
+    <p class="success" role="status">{{ saved() | translate }}</p>
+  }
+</ng-template>

@@ -1,0 +1,63 @@
+<app-student-nav />
+
+<h1>{{ 'STUDENT.EXAMS' | translate }}</h1>
+<p class="intro">{{ 'EXAMS.INTRO' | translate }}</p>
+
+@if (grades().length > 1) {
+  <div class="tool-pills" role="group" [attr.aria-label]="'COURSES.CHOOSE_GRADE' | translate">
+    <button type="button" class="tool-pill" [class.active]="!grades().includes(grade())" [attr.aria-pressed]="!grades().includes(grade())" (click)="grade.set('')">{{ 'COURSES.ALL_GRADES' | translate }}</button>
+    @for (item of grades(); track item) {
+      <button type="button" class="tool-pill" [class.active]="grade() === item" [attr.aria-pressed]="grade() === item" (click)="grade.set(item)">{{ 'GRADES.' + item | translate }}</button>
+    }
+  </div>
+}
+
+@switch (status()) {
+  @case ('loading') {
+    <p class="message">{{ 'COURSES.LOADING' | translate }} ⏳</p>
+  }
+  @case ('failed') {
+    <p class="message" role="alert">{{ 'COURSES.ERR_LOAD' | translate }}</p>
+  }
+  @default {
+    <div class="exams">
+      @for (exam of visible(); track exam.id) {
+        <article class="panel">
+          <h2 dir="auto">{{ language.pick(exam.title, exam.title_en) }}</h2>
+          <p class="muted" dir="auto">{{ language.pick(exam.course.title, exam.course.title_en) }}</p>
+          <p class="row">
+            @if (exam.course.grade) {
+              <span class="tag">{{ 'GRADES.' + exam.course.grade | translate }}</span>
+            }
+            <span class="tag">❓ {{ 'EXAMS.QUESTIONS' | translate: { count: exam.question_count } }}</span>
+            <span class="tag">⏱️ {{ 'EXAMS.MINUTES' | translate: { count: exam.duration_minutes } }}</span>
+            @if (exam.pass_percent) {
+              <span class="tag">🎯 {{ 'EXAMS.PASS_MARK' | translate: { percent: exam.pass_percent } }}</span>
+            }
+            @if (exam.max_attempts) {
+              <span class="tag">🔁 {{ (exam.attempts_left === null ? 'EXAMS.MAX_ATTEMPTS' : 'EXAMS.ATTEMPTS_LEFT') | translate: { count: exam.attempts_left ?? exam.max_attempts } }}</span>
+            }
+            @if (!exam.show_results) {
+              <span class="tag">🔒 {{ 'EXAMS.RESULT_LATER' | translate }}</span>
+            }
+          </p>
+          @if (exam.blocked === 'not_open' && exam.available_from) {
+            <p>{{ 'EXAMS.OPENS' | translate: { time: time(exam.available_from) } }}</p>
+          } @else if (exam.available_until && exam.blocked !== 'closed') {
+            <p>{{ 'EXAMS.CLOSES' | translate: { time: time(exam.available_until) } }}</p>
+          }
+          @if (exam.blocked && !exam.unfinished) {
+            <p class="muted">{{ 'EXAMS.BLOCKED_' + exam.blocked.toUpperCase() | translate }}</p>
+            @if (exam.blocked === 'login_required') {
+              <a routerLink="/account" class="edu-button">{{ 'STUDENT.SIGN_IN_OR_UP' | translate }}</a>
+            }
+          } @else {
+            <button type="button" class="edu-button" [disabled]="students.starting()" (click)="students.start({ type: 'exam', exam_id: exam.id })">{{ (exam.unfinished ? 'EXAMS.CONTINUE' : 'EXAMS.START') | translate }}</button>
+          }
+        </article>
+      } @empty {
+        <p class="message">{{ 'EXAMS.NONE' | translate }}</p>
+      }
+    </div>
+  }
+}

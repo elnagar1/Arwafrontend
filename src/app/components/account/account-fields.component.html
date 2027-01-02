@@ -1,0 +1,24 @@
+<label>
+  {{ 'ACCOUNT.NAME' | translate }}
+  <input type="text" name="name" [(ngModel)]="details().name" required minlength="3" maxlength="255" autocomplete="name" dir="auto">
+</label>
+<label>
+  {{ 'BOOKING.PARENT_PHONE' | translate }}
+  <input type="tel" name="parent_phone" [(ngModel)]="details().parent_phone" required maxlength="25" autocomplete="off" placeholder="01XXXXXXXXX" dir="ltr">
+  @if (rejected().includes('parent_phone')) {
+    <small class="error">{{ 'BOOKING.ERR_PHONE' | translate }}</small>
+  }
+</label>
+<label>
+  {{ 'BOOKING.GRADE' | translate }}
+  <select name="grade" [(ngModel)]="details().grade" required>
+    <option value="" disabled>{{ 'BOOKING.CHOOSE_GRADE' | translate }}</option>
+    @for (grade of grades; track grade) {
+      <option [value]="grade">{{ 'GRADES.' + grade | translate }}</option>
+    }
+  </select>
+</label>
+<label class="check">
+  <input type="checkbox" name="on_leaderboard" [(ngModel)]="details().on_leaderboard">
+  {{ 'ACCOUNT.ON_LEADERBOARD' | translate }}
+</label>

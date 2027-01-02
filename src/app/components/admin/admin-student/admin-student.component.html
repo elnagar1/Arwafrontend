@@ -1,0 +1,34 @@
+<p><a routerLink="/admin/students">{{ 'ADMIN.ALL_STUDENTS' | translate }}</a></p>
+
+@if (student(); as student) {
+  <div class="page-title">
+    <div>
+      <h2 dir="auto">{{ student.name }}</h2>
+      <span class="muted">{{ 'GRADES.' + student.grade | translate }} · <a [href]="whatsappLink(student.username)" target="_blank" rel="noopener" dir="ltr">{{ student.username }}</a></span>
+    </div>
+    <div>
+      <button type="button" class="action-btn" (click)="resetPassword()">{{ 'ADMIN.RESET_PASSWORD' | translate }} 🔑</button>
+      <button type="button" class="action-btn danger" (click)="remove()">{{ 'ADMIN.DELETE_ACCOUNT' | translate }} 🗑️</button>
+    </div>
+  </div>
+
+  @if (newPassword()) {
+    <p class="modern-card new-password" role="status">
+      {{ 'ADMIN.NEW_PASSWORD' | translate }} <strong dir="ltr">{{ newPassword() }}</strong>
+      <span class="muted">{{ 'ADMIN.NEW_PASSWORD_HINT' | translate }}</span>
+    </p>
+  }
+
+  <section class="modern-card report">
+    <h3>{{ 'ADMIN.PARENT_REPORT' | translate }}</h3>
+    <label>
+      {{ 'ADMIN.PARENT_REPORT_HINT' | translate }}
+      <textarea name="report" [ngModel]="report()" (ngModelChange)="report.set($event)" rows="11" dir="rtl"></textarea>
+    </label>
+    <a [href]="whatsappLink(student.parent_phone, report())" target="_blank" rel="noopener" class="edu-button">{{ 'ADMIN.SEND_REPORT' | translate }} 💬</a>
+  </section>
+
+  <app-progress-view [progress]="student.progress" [readonly]="true" />
+} @else {
+  <p class="message">{{ (error() || 'ADMIN.LOADING') | translate }}</p>
+}

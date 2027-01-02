@@ -2,11 +2,13 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../environments/environment';
 import { formatDate, formatTime, formatTimestamp } from '../../../groups/schedule';
 import { LanguageService } from '../../../i18n/language.service';
+import { whatsappLink } from '../../../site/whatsapp';
 
 type Status = 'pending' | 'confirmed' | 'cancelled';
 
@@ -24,12 +26,16 @@ interface Booking {
   school: string;
   notes?: string | null;
   created_at: string;
+  /** The student's account, when the booking is tied to one. */
+  user_id: number | null;
+  /** An account with the same number. Numbers aren't verified, so the admin decides. */
+  matching_account?: { id: number; name: string } | null;
 }
 
 @Component({
   selector: 'app-admin-bookings',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './admin-bookings.component.html',
   styleUrls: ['../admin-table.css', './admin-bookings.component.css']
 })
@@ -41,6 +47,7 @@ export class AdminBookingsComponent implements OnInit {
   readonly statuses: Status[] = ['pending', 'confirmed', 'cancelled'];
   bookings: Booking[] = [];
   loading = true;
+  readonly whatsappLink = whatsappLink;
 
   groupFilter = '';
   statusFilter = '';
@@ -72,6 +79,15 @@ export class AdminBookingsComponent implements OnInit {
     });
   }
 
+  linkAccount(booking: Booking) {
+    const account = booking.matching_account!;
+    if (!confirm(this.translate.instant('ADMIN.CONFIRM_LINK', { student: booking.student_name, account: account.name }))) return;
+    this.http.put(`${environment.apiUrl}/bookings/${booking.id}`, { user_id: account.id }).subscribe({
+      next: () => (booking.user_id = account.id),
+      error: (err) => this.report(err, 'ADMIN.ERR_SAVE')
+    });
+  }
+
   remove(booking: Booking) {
     if (!confirm(this.translate.instant('ADMIN.CONFIRM_DELETE_BOOKING'))) return;
     this.http.delete(`${environment.apiUrl}/bookings/${booking.id}`).subscribe({
@@ -91,11 +107,6 @@ export class AdminBookingsComponent implements OnInit {
 
   bookedAt(booking: Booking): string {
     return formatTimestamp(booking.created_at, this.language.lang());
-  }
-
-  /** Egyptian numbers are stored as 01XXXXXXXXX, foreign ones with their country code. */
-  whatsappLink(phone: string): string {
-    return `https://wa.me/${phone.startsWith('+') ? phone.slice(1) : '2' + phone}`;
   }
 
   private load() {

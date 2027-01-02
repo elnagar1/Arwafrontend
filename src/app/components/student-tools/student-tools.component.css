@@ -348,7 +348,7 @@ input:checked + .slider-round:before {
 }
 
 .styled-table th {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-soft);
   padding: 12px;
   font-weight: bold;
   border-bottom: 2px solid var(--border-light);

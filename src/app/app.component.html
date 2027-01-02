@@ -8,10 +8,12 @@
     <nav id="site-menu" class="nav-links" [class.open]="isMobileMenuOpen" [attr.aria-label]="'NAVBAR.MENU' | translate">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.HOME' | translate }}</a>
       <a routerLink="/courses" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.CURRICULUM' | translate }}</a>
+      <a routerLink="/exams" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.EXAMS' | translate }}</a>
       <a routerLink="/textbook" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TEXTBOOK' | translate }}</a>
       <a routerLink="/glossary" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.GLOSSARY' | translate }}</a>
       <a routerLink="/tools" routerLinkActive="active" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.TOOLS' | translate }}</a>
       <a routerLink="/" fragment="about-instructor" (click)="isMobileMenuOpen = false">{{ 'NAVBAR.ABOUT' | translate }}</a>
+      <a [routerLink]="students.student() ? '/progress' : '/account'" routerLinkActive="active" class="phone-only" (click)="isMobileMenuOpen = false">👤 {{ (students.student() ? 'STUDENT.PROGRESS' : 'STUDENT.SIGN_IN_OR_UP') | translate }}</a>
     </nav>
 
     <div class="header-actions">
@@ -19,9 +21,14 @@
         <span class="book-long">{{ 'NAVBAR.BOOK_SESSION' | translate }}</span>
         <span class="book-short">{{ 'NAVBAR.BOOK_SHORT' | translate }}</span>
       </a>
+      <a [routerLink]="students.student() ? '/progress' : '/account'" class="account-btn" (click)="isMobileMenuOpen = false"
+         [attr.aria-label]="(students.student() ? 'STUDENT.PROGRESS' : 'STUDENT.SIGN_IN_OR_UP') | translate"
+         [title]="(students.student() ? 'STUDENT.PROGRESS' : 'STUDENT.SIGN_IN_OR_UP') | translate">👤</a>
       <button type="button" class="lang-btn" [attr.lang]="language.lang() === 'ar' ? 'en' : 'ar'" (click)="language.toggle()">
         <span aria-hidden="true">🌐</span> {{ 'NAVBAR.LANG_TOGGLE' | translate }}
       </button>
+      <button type="button" class="theme-btn" [attr.aria-label]="(theme.theme() === 'dark' ? 'NAVBAR.LIGHT_MODE' : 'NAVBAR.DARK_MODE') | translate"
+              [title]="(theme.theme() === 'dark' ? 'NAVBAR.LIGHT_MODE' : 'NAVBAR.DARK_MODE') | translate" (click)="theme.toggle()">{{ theme.theme() === 'dark' ? '☀️' : '🌙' }}</button>
       <button type="button" class="menu-btn" aria-controls="site-menu" [attr.aria-expanded]="isMobileMenuOpen"
               [attr.aria-label]="'NAVBAR.MENU' | translate" (click)="toggleMobileMenu()">{{ isMobileMenuOpen ? '✕' : '☰' }}</button>
     </div>
@@ -31,3 +38,7 @@
 <main style="max-width: 1300px; margin: 0 auto; padding: 40px 20px;">
   <router-outlet></router-outlet>
 </main>
+
+@if (supportLink(); as link) {
+  <a [href]="link" target="_blank" rel="noopener" class="support-btn" [attr.aria-label]="'NAVBAR.SUPPORT' | translate" [title]="'NAVBAR.SUPPORT' | translate">💬</a>
+}

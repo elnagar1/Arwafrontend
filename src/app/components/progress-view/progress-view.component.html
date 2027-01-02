@@ -1,0 +1,141 @@
+@if (progress(); as data) {
+  <div class="stats">
+    <div class="panel"><strong>{{ data.completed.length }}</strong>{{ 'PROGRESS.LESSONS_DONE' | translate }}</div>
+    <div class="panel"><strong><bdi>{{ average() === null ? '—' : average() + '%' }}</bdi></strong>{{ 'PROGRESS.AVERAGE' | translate }}</div>
+    @if (data.points !== undefined) {
+      <div class="panel"><strong>{{ data.points }}</strong>{{ 'PROGRESS.POINTS' | translate }}</div>
+      <div class="panel"><strong>{{ data.streak }}</strong>{{ 'PROGRESS.STREAK' | translate }}</div>
+    }
+  </div>
+
+  @if (data.homework?.length) {
+    <section class="panel">
+      <h2>📌 {{ 'PROGRESS.HOMEWORK' | translate }}</h2>
+      <ul>
+        @for (item of data.homework; track item.id) {
+          <li>
+            <strong dir="auto">{{ item.title }}</strong>
+            <span class="muted">{{ 'PROGRESS.DUE' | translate }} {{ day(item.due_date) }}</span>
+            <span class="tag" [class]="tone(item.status)">{{ 'HOMEWORK_STATUS.' + item.status | translate }}</span>
+            @if (!readonly() && (item.status === 'pending' || item.status === 'missing')) {
+              <button type="button" class="link" [disabled]="students.starting()"
+                      (click)="students.start(item.exam_id ? { type: 'exam', exam_id: item.exam_id } : { type: 'quiz', video_id: item.video_id })">{{ 'PROGRESS.SOLVE' | translate }}</button>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (badges().length) {
+    <section class="panel">
+      <h2>🏅 {{ 'PROGRESS.BADGES' | translate }}</h2>
+      <ul class="badges">
+        @for (badge of badges(); track badge.label) {
+          <li [class.locked]="!badge.earned">
+            <span aria-hidden="true">{{ badge.icon }}</span>{{ badge.label | translate }}
+            <small>{{ (badge.earned ? 'BADGES.EARNED' : 'BADGES.NOT_YET') | translate }}</small>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <div class="columns">
+    <section class="panel">
+      <h2>📚 {{ 'PROGRESS.COURSES' | translate }}</h2>
+      <ul>
+        @for (course of data.courses; track course.id) {
+          <li class="bar">
+            <a [routerLink]="['/courses', course.id]" dir="auto">{{ language.pick(course.title, course.title_en) }}</a>
+            <bdi>{{ course.done }} / {{ course.lessons }}</bdi>
+            <progress [value]="course.done" [max]="course.lessons"></progress>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>🎯 {{ 'PROGRESS.TOPICS' | translate }}</h2>
+      <ul>
+        @for (topic of data.topics; track topic.id) {
+          <li class="bar" [class.weak]="topic.right / topic.total < weakBelow">
+            <a [routerLink]="['/courses', topic.course_id]" [queryParams]="{ lesson: topic.id }" dir="auto">{{ language.pick(topic.title, topic.title_en) }}</a>
+            <span>
+              @if (topic.right / topic.total < weakBelow) {
+                {{ 'PROGRESS.REVIEW' | translate }}
+              }
+              <bdi>{{ topic.right }} / {{ topic.total }}</bdi>
+            </span>
+            <progress [value]="topic.right" [max]="topic.total"></progress>
+          </li>
+        } @empty {
+          <li class="muted">{{ 'PROGRESS.NO_RESULTS' | translate }}</li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>📒 {{ 'PROGRESS.MISTAKES' | translate: { count: data.mistakes_count } }}</h2>
+    @if (data.mistakes.length) {
+      <div class="row">
+        @if (!readonly()) {
+          <button type="button" class="edu-button" [disabled]="students.starting()" (click)="students.start({ type: 'mistakes' })">{{ 'PROGRESS.PRACTICE' | translate }}</button>
+        }
+        <p class="muted">{{ 'PROGRESS.MISTAKES_HINT' | translate }}</p>
+      </div>
+      <details>
+        <summary>{{ 'PROGRESS.SHOW_MISTAKES' | translate }}</summary>
+        @for (mistake of data.mistakes; track mistake.id) {
+          <app-question-card [question]="mistake" [number]="$index + 1" [answer]="mistake.answer" />
+        }
+      </details>
+    } @else {
+      <p class="muted">{{ 'PROGRESS.NO_MISTAKES' | translate }}</p>
+    }
+  </section>
+
+  <div class="columns">
+    <section class="panel">
+      <h2>📝 {{ 'PROGRESS.RESULTS' | translate }}</h2>
+      <ul>
+        @for (attempt of data.attempts; track attempt.id) {
+          <li>
+            <span class="tag">{{ 'PROGRESS.TYPE_' + attempt.type.toUpperCase() | translate }}</span>
+            @if (readonly()) {
+              <span dir="auto">{{ language.pick(attempt.title, attempt.title_en) }}</span>
+            } @else {
+              <a [routerLink]="['/attempt', attempt.id]" dir="auto">{{ language.pick(attempt.title, attempt.title_en) || ('EXAMS.MISTAKES_TITLE' | translate) }}</a>
+            }
+            <small class="muted">{{ time(attempt.submitted_at) }}</small>
+            @if (attempt.score === null) {
+              <span class="muted">{{ 'PROGRESS.HIDDEN' | translate }}</span>
+            } @else {
+              <strong><bdi>{{ attempt.score }} / {{ attempt.total }}</bdi></strong>
+              @if (attempt.passed !== null) {
+                <span class="tag" [class]="attempt.passed ? 'good' : 'bad'">{{ (attempt.passed ? 'EXAMS.PASSED' : 'EXAMS.FAILED') | translate }}</span>
+              }
+              @if (attempt.results_hidden) {
+                <span class="tag">🔒 {{ 'PROGRESS.HIDDEN_FROM_STUDENT' | translate }}</span>
+              }
+            }
+          </li>
+        } @empty {
+          <li class="muted">{{ 'PROGRESS.NO_RESULTS' | translate }}</li>
+        }
+      </ul>
+    </section>
+
+    @if (data.attendance?.length) {
+      <section class="panel">
+        <h2>🗓️ {{ 'PROGRESS.ATTENDANCE' | translate }}</h2>
+        <ul>
+          @for (item of data.attendance; track $index) {
+            <li>{{ day(item.date) }} <span class="tag" [class]="tone(item.status)">{{ 'ATTENDANCE.' + item.status | translate }}</span></li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+}

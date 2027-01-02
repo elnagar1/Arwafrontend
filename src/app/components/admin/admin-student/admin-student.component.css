@@ -1,0 +1,19 @@
+.new-password {
+  margin-bottom: 20px;
+  padding: 15px 20px;
+}
+
+.new-password strong {
+  margin: 0 8px;
+  font: 700 1.3rem var(--font-mono);
+  user-select: all;
+}
+
+.report {
+  margin-bottom: 20px;
+  padding: 20px;
+}
+
+.report .edu-button {
+  margin-top: 15px;
+}

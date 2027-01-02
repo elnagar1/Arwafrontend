@@ -28,11 +28,35 @@
     </div>
 
     <nav class="sidebar-nav">
+      <a routerLink="/admin/courses" 
+         routerLinkActive="active-admin-link"
+         (click)="isSidebarOpen = false"
+         class="sidebar-link">
+        <span>📚</span> {{ 'ADMIN.NAV_COURSES' | translate }}
+      </a>
       <a routerLink="/admin/videos" 
          routerLinkActive="active-admin-link"
          (click)="isSidebarOpen = false"
          class="sidebar-link">
         <span>📹</span> {{ 'ADMIN.NAV_VIDEOS' | translate }}
+      </a>
+      <a routerLink="/admin/questions" 
+         routerLinkActive="active-admin-link"
+         (click)="isSidebarOpen = false"
+         class="sidebar-link">
+        <span>❓</span> {{ 'ADMIN.NAV_QUESTIONS' | translate }}
+      </a>
+      <a routerLink="/admin/exams" 
+         routerLinkActive="active-admin-link"
+         (click)="isSidebarOpen = false"
+         class="sidebar-link">
+        <span>📝</span> {{ 'ADMIN.NAV_EXAMS' | translate }}
+      </a>
+      <a routerLink="/admin/students" 
+         routerLinkActive="active-admin-link"
+         (click)="isSidebarOpen = false"
+         class="sidebar-link">
+        <span>🎓</span> {{ 'ADMIN.NAV_STUDENTS' | translate }}
       </a>
       <a routerLink="/admin/groups" 
          routerLinkActive="active-admin-link"
@@ -46,15 +70,17 @@
          class="sidebar-link">
         <span>🗓️</span> {{ 'ADMIN.NAV_BOOKINGS' | translate }}
       </a>
+      <a routerLink="/admin/classroom" 
+         routerLinkActive="active-admin-link"
+         (click)="isSidebarOpen = false"
+         class="sidebar-link">
+        <span>✅</span> {{ 'ADMIN.NAV_CLASSROOM' | translate }}
+      </a>
       <a routerLink="/admin/settings" 
          routerLinkActive="active-admin-link"
          (click)="isSidebarOpen = false"
          class="sidebar-link">
         <span>⚙️</span> {{ 'ADMIN.NAV_SETTINGS' | translate }}
-      </a>
-      <a routerLink="/admin/courses" 
-         class="sidebar-link disabled-link">
-        <span>📚</span> {{ 'ADMIN.NAV_COURSES' | translate }}
       </a>
     </nav>
 

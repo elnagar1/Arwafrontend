@@ -68,7 +68,7 @@ legend {
 }
 
 fieldset small {
-  color: #f87171;
+  color: var(--error-text);
 }
 
 .form-actions {

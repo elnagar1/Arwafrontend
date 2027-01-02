@@ -1,0 +1,139 @@
+<div class="page-title">
+  <h2>{{ 'ADMIN.NAV_QUESTIONS' | translate }}</h2>
+  <div *ngIf="courseId && !form && !importing" class="title-actions">
+    <button type="button" class="edu-button" (click)="openForm()">+ {{ 'ADMIN.ADD_QUESTION' | translate }}</button>
+    <button type="button" class="edu-button-outline" (click)="openImport()">{{ 'IMPORT.TITLE' | translate }}</button>
+  </div>
+</div>
+
+<div *ngIf="!form && !importing" class="filters">
+  <label>
+    {{ 'ADMIN.COURSE' | translate }}
+    <select name="course" [(ngModel)]="courseId" (ngModelChange)="loadCourse()">
+      <option *ngFor="let course of courses" [ngValue]="course.id">{{ language.pick(course.title, course.title_en) }}</option>
+    </select>
+  </label>
+  <label>
+    {{ 'ADMIN.LESSON' | translate }}
+    <select name="lesson" [(ngModel)]="lessonFilter">
+      <option value="">{{ 'ADMIN.ALL' | translate }}</option>
+      <option value="none">{{ 'ADMIN.WHOLE_COURSE' | translate }}</option>
+      <option *ngFor="let lesson of lessons" [ngValue]="lesson.id">{{ language.pick(lesson.title, lesson.title_en) }} ({{ lesson.questions_count }})</option>
+    </select>
+  </label>
+  <label>
+    {{ 'ADMIN.DIFFICULTY' | translate }}
+    <select name="difficulty" [(ngModel)]="difficultyFilter">
+      <option value="">{{ 'ADMIN.ALL' | translate }}</option>
+      <option *ngFor="let level of difficulties" [value]="level">{{ 'DIFFICULTY.' + level | translate }}</option>
+    </select>
+  </label>
+</div>
+
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+
+<ng-container *ngIf="!loading && !form && !importing">
+  <p class="hint">{{ 'ADMIN.QUESTION_COUNT' | translate: { count: visible.length } }}</p>
+  <article *ngFor="let question of visible" class="modern-card question">
+    <div class="question-head">
+      <span class="badge off" dir="auto">{{ lessonTitle(question.video_id) }}</span>
+      <span class="badge off">{{ 'DIFFICULTY.' + question.difficulty | translate }}</span>
+      <span class="actions">
+        <button type="button" class="action-btn" (click)="openForm(question)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
+        <button type="button" class="action-btn danger" (click)="remove(question)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+      </span>
+    </div>
+    <app-question-card [question]="question" [answer]="question.correct" />
+  </article>
+  <p *ngIf="visible.length === 0" class="message">{{ (courses.length ? 'ADMIN.NO_QUESTIONS' : 'ADMIN.NO_COURSES') | translate }}</p>
+</ng-container>
+
+<form *ngIf="form" #questionForm="ngForm" class="modern-card" (ngSubmit)="save()">
+  <h3>{{ (form.id ? 'ADMIN.EDIT_QUESTION' : 'ADMIN.ADD_QUESTION') | translate }}</h3>
+
+  <div class="fields">
+    <label>
+      {{ 'ADMIN.LESSON' | translate }}
+      <select name="video_id" [(ngModel)]="form.video_id">
+        <option [ngValue]="null">{{ 'ADMIN.WHOLE_COURSE' | translate }}</option>
+        <option *ngFor="let lesson of lessons" [ngValue]="lesson.id">{{ language.pick(lesson.title, lesson.title_en) }}</option>
+      </select>
+    </label>
+    <label>
+      {{ 'ADMIN.DIFFICULTY' | translate }}
+      <select name="difficulty" [(ngModel)]="form.difficulty">
+        <option *ngFor="let level of difficulties" [value]="level">{{ 'DIFFICULTY.' + level | translate }}</option>
+      </select>
+    </label>
+  </div>
+  <div class="fields">
+    <label>
+      {{ 'ADMIN.QUESTION_AR' | translate }} *
+      <textarea name="text" [(ngModel)]="form.text" required maxlength="2000" rows="3" dir="auto"></textarea>
+    </label>
+    <label>
+      {{ 'ADMIN.QUESTION_EN' | translate }}
+      <textarea name="text_en" [(ngModel)]="form.text_en" maxlength="2000" rows="3" dir="ltr"></textarea>
+    </label>
+  </div>
+
+  <fieldset>
+    <legend>{{ 'ADMIN.OPTIONS' | translate }}</legend>
+    <p class="hint">{{ 'ADMIN.OPTIONS_HINT' | translate }}</p>
+    <div *ngFor="let option of form.options; let i = index" class="option">
+      <input type="radio" name="correct" [value]="i" [(ngModel)]="form.correct" [attr.aria-label]="'ADMIN.CORRECT_OPTION' | translate: { number: i + 1 }">
+      <input type="text" [name]="'ar' + i" [(ngModel)]="option.ar" required maxlength="500" dir="auto" [placeholder]="'ADMIN.OPTION_AR' | translate: { number: i + 1 }" [attr.aria-label]="'ADMIN.OPTION_AR' | translate: { number: i + 1 }">
+      <input type="text" [name]="'en' + i" [(ngModel)]="option.en" maxlength="500" dir="ltr" [placeholder]="'ADMIN.OPTION_EN' | translate: { number: i + 1 }" [attr.aria-label]="'ADMIN.OPTION_EN' | translate: { number: i + 1 }">
+      <button type="button" class="action-btn danger" [disabled]="form.options.length <= 2" [attr.aria-label]="'ADMIN.DELETE' | translate" (click)="removeOption(i)">✕</button>
+    </div>
+    <button *ngIf="form.options.length < maxOptions" type="button" class="action-btn" (click)="form.options.push({ ar: '', en: '' })">+ {{ 'ADMIN.ADD_OPTION' | translate }}</button>
+  </fieldset>
+
+  <div class="fields">
+    <label>
+      {{ 'ADMIN.EXPLANATION_AR' | translate }}
+      <textarea name="explanation" [(ngModel)]="form.explanation" maxlength="2000" rows="3" dir="auto"></textarea>
+    </label>
+    <label>
+      {{ 'ADMIN.EXPLANATION_EN' | translate }}
+      <textarea name="explanation_en" [(ngModel)]="form.explanation_en" maxlength="2000" rows="3" dir="ltr"></textarea>
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="edu-button" [disabled]="questionForm.invalid || saving">{{ (saving ? 'ADMIN.SAVING' : 'ACCOUNT.SAVE') | translate }}</button>
+    <button type="button" class="edu-button-outline" (click)="form = null">{{ 'ADMIN.CANCEL' | translate }}</button>
+  </div>
+</form>
+
+<section *ngIf="importing" class="modern-card">
+  <h3>{{ 'IMPORT.TITLE' | translate }}</h3>
+  <ol class="steps">
+    <li>{{ 'IMPORT.STEP_1' | translate }} <button type="button" class="action-btn" (click)="copyHeader()">{{ (headerCopied ? 'IMPORT.COPIED' : 'IMPORT.COPY_HEADER') | translate }}</button></li>
+    <li>{{ 'IMPORT.STEP_2' | translate }}</li>
+    <li>{{ 'IMPORT.STEP_3' | translate }}</li>
+  </ol>
+  <div class="fields">
+    <label>
+      {{ 'ADMIN.LESSON' | translate }}
+      <select name="importLesson" [(ngModel)]="importLesson">
+        <option [ngValue]="null">{{ 'ADMIN.WHOLE_COURSE' | translate }}</option>
+        <option *ngFor="let lesson of lessons" [ngValue]="lesson.id">{{ language.pick(lesson.title, lesson.title_en) }}</option>
+      </select>
+    </label>
+  </div>
+  <label>
+    {{ 'IMPORT.PASTE' | translate }}
+    <textarea name="importText" [(ngModel)]="importText" (ngModelChange)="parseImport()" rows="8" wrap="off" dir="auto"></textarea>
+  </label>
+
+  <p *ngIf="importText.trim()" class="hint" role="status">{{ 'IMPORT.READY' | translate: { count: imported.rows.length } }}</p>
+  <ul *ngIf="imported.errors.length" class="error">
+    <li *ngFor="let error of imported.errors">{{ 'IMPORT.ROW' | translate: { row: error.row } }}: {{ error.message | translate }}</li>
+  </ul>
+
+  <div class="form-actions">
+    <button type="button" class="edu-button" [disabled]="!imported.rows.length || imported.errors.length > 0 || saving" (click)="saveImport()">{{ (saving ? 'ADMIN.SAVING' : 'IMPORT.SAVE') | translate }}</button>
+    <button type="button" class="edu-button-outline" (click)="importing = false">{{ 'ADMIN.CANCEL' | translate }}</button>
+  </div>
+</section>

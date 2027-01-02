@@ -32,6 +32,12 @@ export class SiteService {
   readonly logo = computed(() => imageUrl(this.settings()['platform_logo_url']) || DEFAULT_LOGO);
   readonly instructorImage = computed(() => imageUrl(this.settings()['instructor_image_url']) || DEFAULT_INSTRUCTOR_IMAGE);
 
+  /** WhatsApp chat with the number from the settings. */
+  readonly supportLink = computed(() => {
+    const number = this.settings()['whatsapp_number']?.replace(/\D/g, '');
+    return number ? `https://wa.me/${number.startsWith('0') ? '2' + number : number}` : null;
+  });
+
   constructor() {
     effect(() => {
       document.title = this.customName() || this.translated('NAVBAR.PAGE_TITLE');

@@ -1,0 +1,99 @@
+<div class="page-title">
+  <h2>{{ 'ADMIN.NAV_EXAMS' | translate }}</h2>
+  <button *ngIf="!form && courses.length" type="button" class="edu-button" (click)="openForm()">+ {{ 'ADMIN.ADD_EXAM' | translate }}</button>
+</div>
+
+<p *ngIf="!form" class="hint">{{ 'ADMIN.EXAMS_HINT' | translate }}</p>
+<p *ngIf="loading" class="message">{{ 'ADMIN.LOADING' | translate }} ⏳</p>
+
+<div *ngIf="!loading && !form" class="modern-card table-card">
+  <table *ngIf="exams.length > 0">
+    <thead>
+      <tr>
+        <th>{{ 'ADMIN.EXAM' | translate }}</th>
+        <th>{{ 'ADMIN.QUESTIONS' | translate }}</th>
+        <th>{{ 'ADMIN.DURATION' | translate }}</th>
+        <th>{{ 'ADMIN.STATUS' | translate }}</th>
+        <th>{{ 'ADMIN.ACTIONS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let exam of exams">
+        <td>
+          <strong dir="auto">{{ language.pick(exam.title, exam.title_en) }}</strong>
+          <div class="muted" dir="auto">{{ language.pick(exam.course.title, exam.course.title_en) }}</div>
+        </td>
+        <td>
+          {{ exam.question_count }}
+          <div *ngIf="exam.course.questions_count < exam.question_count" class="error">{{ 'ADMIN.FEW_QUESTIONS' | translate: { count: exam.course.questions_count } }}</div>
+        </td>
+        <td>
+          {{ 'EXAMS.MINUTES' | translate: { count: exam.duration_minutes } }}
+          <div *ngIf="exam.max_attempts" class="muted">{{ 'EXAMS.MAX_ATTEMPTS' | translate: { count: exam.max_attempts } }}</div>
+          <div *ngIf="!exam.show_results" class="muted">🔒 {{ 'ADMIN.EXAM_RESULTS_HIDDEN' | translate }}</div>
+        </td>
+        <td><span class="badge" [class.off]="!exam.is_published">{{ (exam.is_published ? 'ADMIN.PUBLISHED' : 'ADMIN.DRAFT') | translate }}</span></td>
+        <td class="actions">
+          <button type="button" class="action-btn" (click)="openForm(exam)">{{ 'ADMIN.EDIT' | translate }} ✏️</button>
+          <button type="button" class="action-btn danger" (click)="remove(exam)">{{ 'ADMIN.DELETE' | translate }} 🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="exams.length === 0" class="message">{{ 'ADMIN.NO_EXAMS' | translate }}</p>
+</div>
+
+<form *ngIf="form" #examForm="ngForm" class="modern-card" (ngSubmit)="save()">
+  <h3>{{ (form.id ? 'ADMIN.EDIT_EXAM' : 'ADMIN.ADD_EXAM') | translate }}</h3>
+  <div class="fields">
+    <label>
+      {{ 'ADMIN.EXAM_TITLE_AR' | translate }} *
+      <input type="text" name="title" [(ngModel)]="form.title" required maxlength="255" dir="auto">
+    </label>
+    <label>
+      {{ 'ADMIN.EXAM_TITLE_EN' | translate }}
+      <input type="text" name="title_en" [(ngModel)]="form.title_en" maxlength="255" dir="ltr">
+    </label>
+    <label>
+      {{ 'ADMIN.COURSE' | translate }} *
+      <select name="course_id" [(ngModel)]="form.course_id" required>
+        <option *ngFor="let course of courses" [ngValue]="course.id">{{ language.pick(course.title, course.title_en) }}</option>
+      </select>
+    </label>
+    <label>
+      {{ 'ADMIN.QUESTIONS' | translate }} *
+      <input type="number" name="question_count" [(ngModel)]="form.question_count" required min="1" max="100">
+    </label>
+    <label>
+      {{ 'ADMIN.DURATION_MINUTES' | translate }} *
+      <input type="number" name="duration_minutes" [(ngModel)]="form.duration_minutes" required min="1" max="300">
+    </label>
+    <label>
+      {{ 'ADMIN.EXAM_PASS' | translate }}
+      <input type="number" name="pass_percent" [(ngModel)]="form.pass_percent" min="1" max="100">
+    </label>
+    <label>
+      {{ 'ADMIN.EXAM_MAX_ATTEMPTS' | translate }}
+      <input type="number" name="max_attempts" [(ngModel)]="form.max_attempts" min="1" max="20">
+    </label>
+    <label>
+      {{ 'ADMIN.EXAM_FROM' | translate }}
+      <input type="datetime-local" name="available_from" [(ngModel)]="form.available_from">
+    </label>
+    <label>
+      {{ 'ADMIN.EXAM_UNTIL' | translate }}
+      <input type="datetime-local" name="available_until" [(ngModel)]="form.available_until">
+    </label>
+  </div>
+  <p class="hint">{{ 'ADMIN.EXAM_SETTINGS_HINT' | translate }}</p>
+  <label class="check">
+    <input type="checkbox" name="show_results" [(ngModel)]="form.show_results"> {{ 'ADMIN.EXAM_SHOW_RESULTS' | translate }}
+  </label>
+  <label class="check">
+    <input type="checkbox" name="is_published" [(ngModel)]="form.is_published"> {{ 'ADMIN.PUBLISH_EXAM' | translate }}
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="edu-button" [disabled]="examForm.invalid || saving">{{ (saving ? 'ADMIN.SAVING' : 'ACCOUNT.SAVE') | translate }}</button>
+    <button type="button" class="edu-button-outline" (click)="form = null">{{ 'ADMIN.CANCEL' | translate }}</button>
+  </div>
+</form>

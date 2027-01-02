@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <title>شفرة تك (Shafra Tech)</title>
   <base href="/">
+  <script>
+    // Before the page is drawn, so the light theme doesn't start with a dark flash.
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <!-- AOS CSS -->

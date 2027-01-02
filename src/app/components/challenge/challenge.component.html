@@ -1,0 +1,48 @@
+<app-student-nav />
+
+<h1>{{ 'STUDENT.CHALLENGE' | translate }}</h1>
+<p class="intro">{{ 'CHALLENGE.INTRO' | translate }}</p>
+
+<div class="columns">
+  <section class="panel">
+    <h2>{{ 'CHALLENGE.TODAY' | translate }}</h2>
+    @if (error()) {
+      <p class="error" role="alert">{{ error() | translate }}</p>
+    }
+    @if (daily()?.question; as question) {
+      <app-question-card [question]="question" [answer]="choice()" [disabled]="!students.student() || sending()" (choose)="choice.set($event)" />
+      @if (question.correct !== undefined) {
+        <p [class.success]="choice() === question.correct">{{ (choice() === question.correct ? 'CHALLENGE.RIGHT' : 'CHALLENGE.WRONG') | translate }}</p>
+      } @else if (students.student()) {
+        <button type="button" class="edu-button" [disabled]="choice() === null || sending()" (click)="send(question)">{{ 'CHALLENGE.SEND' | translate }}</button>
+      } @else {
+        <p class="muted">{{ 'CHALLENGE.NEEDS_ACCOUNT' | translate }} <a routerLink="/account">{{ 'STUDENT.SIGN_IN_OR_UP' | translate }}</a></p>
+      }
+    } @else if (daily()) {
+      <p class="message">{{ 'CHALLENGE.NONE' | translate }}</p>
+    }
+  </section>
+
+  <section class="panel">
+    <h2>🏆 {{ 'CHALLENGE.LEADERBOARD' | translate }}</h2>
+    <p class="muted">{{ 'CHALLENGE.LEADERBOARD_HINT' | translate }}</p>
+    @if (!students.student()) {
+      <p class="message"><a routerLink="/account">{{ 'STUDENT.SIGN_IN_OR_UP' | translate }}</a></p>
+    } @else if (leaders()) {
+      <ol>
+        @for (leader of leaders(); track leader.rank) {
+          <li [class.me]="leader.me">
+            <span>{{ leader.rank <= 3 ? ['🥇', '🥈', '🥉'][leader.rank - 1] : leader.rank }}</span>
+            <strong dir="auto">{{ leader.name }}</strong>
+            @if (leader.me) {
+              <span class="tag">{{ 'CHALLENGE.YOU' | translate }}</span>
+            }
+            <span class="points">{{ 'CHALLENGE.POINTS' | translate: { count: leader.points } }}</span>
+          </li>
+        } @empty {
+          <li class="muted">{{ 'CHALLENGE.NO_LEADERS' | translate }}</li>
+        }
+      </ol>
+    }
+  </section>
+</div>

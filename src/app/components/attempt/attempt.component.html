@@ -1,0 +1,57 @@
+@if (attempt(); as attempt) {
+  <h1 dir="auto">{{ language.pick(attempt.title, attempt.title_en) || ('EXAMS.MISTAKES_TITLE' | translate) }}</h1>
+
+  @if (attempt.submitted_at) {
+    <section class="panel result" role="status">
+      @if (attempt.score === null) {
+        <strong class="score">{{ 'EXAMS.SUBMITTED' | translate }}</strong>
+        <p>{{ 'EXAMS.HIDDEN' | translate }}</p>
+      } @else {
+        <strong class="score" [class.low]="!good()"><bdi>{{ attempt.score }} / {{ attempt.total }}</bdi></strong>
+        @if (attempt.passed !== null) {
+          <p><span class="tag" [class]="attempt.passed ? 'good' : 'bad'">{{ (attempt.passed ? 'EXAMS.PASSED' : 'EXAMS.FAILED') | translate }}</span></p>
+        }
+        <p>{{ (percent() === 100 ? 'EXAMS.PERFECT' : good() ? 'EXAMS.GOOD' : attempt.can_retry ? 'EXAMS.KEEP_GOING' : 'EXAMS.READ_EXPLANATIONS') | translate }} (<bdi>{{ percent() }}%</bdi>)</p>
+      }
+      <div class="row">
+        @if (attempt.can_retry && (attempt.type === 'mistakes' || attempt.video_id || attempt.exam_id)) {
+          <button type="button" class="edu-button" [disabled]="students.starting()" (click)="retry(attempt)">{{ 'EXAMS.RETRY' | translate }}</button>
+        }
+        @if (attempt.video_id) {
+          <a [routerLink]="['/videos', attempt.video_id]" class="edu-button-outline">{{ 'EXAMS.BACK_TO_LESSON' | translate }}</a>
+        }
+        <a routerLink="/progress" class="edu-button-outline">{{ 'STUDENT.PROGRESS' | translate }}</a>
+      </div>
+      @if (!students.student()) {
+        <p class="muted">{{ 'EXAMS.GUEST_HINT' | translate }} <a routerLink="/account">{{ 'STUDENT.SIGN_IN_OR_UP' | translate }}</a></p>
+      }
+    </section>
+    @if (attempt.questions.length) {
+      <h2>{{ 'EXAMS.CORRECTION' | translate }}</h2>
+    }
+  } @else {
+    <div class="bar">
+      <span>{{ 'EXAMS.ANSWERED' | translate: { count: answered(), total: attempt.total } }}</span>
+      @if (secondsLeft() !== null) {
+        <strong role="timer" [class.error]="secondsLeft()! < 60">⏱️ <bdi>{{ clock() }}</bdi></strong>
+      }
+    </div>
+  }
+
+  @for (question of attempt.questions; track question.id) {
+    <section class="panel">
+      <app-question-card [question]="question" [number]="$index + 1" [answer]="answers()[$index]" [disabled]="submitting()" (choose)="choose($index, $event)" />
+    </section>
+  }
+
+  @if (!attempt.submitted_at) {
+    @if (error()) {
+      <p class="error" role="alert">{{ error() | translate }}</p>
+    }
+    <button type="button" class="edu-button" [disabled]="submitting()" (click)="finish()">{{ (submitting() ? 'EXAMS.SUBMITTING' : 'EXAMS.SUBMIT') | translate }}</button>
+  }
+} @else if (error()) {
+  <p class="message" role="alert">{{ error() | translate }}</p>
+} @else {
+  <p class="message">{{ 'COURSES.LOADING' | translate }} ⏳</p>
+}

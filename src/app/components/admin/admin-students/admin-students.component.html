@@ -1,0 +1,60 @@
+<div class="page-title">
+  <h2>{{ 'ADMIN.NAV_STUDENTS' | translate }}</h2>
+</div>
+
+<div class="filters">
+  <label>
+    {{ 'ADMIN.SEARCH_STUDENT' | translate }}
+    <input type="search" name="search" [ngModel]="search()" (ngModelChange)="search.set($event)" dir="auto">
+  </label>
+  <label>
+    {{ 'BOOKING.GRADE' | translate }}
+    <select name="grade" [ngModel]="grade()" (ngModelChange)="grade.set($event)">
+      <option value="">{{ 'ADMIN.ALL' | translate }}</option>
+      @for (item of grades; track item) {
+        <option [value]="item">{{ 'GRADES.' + item | translate }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+@if (status() !== 'ready') {
+  <p class="message">{{ (status() === 'failed' ? 'ADMIN.ERR_LOAD' : 'ADMIN.LOADING') | translate }}</p>
+} @else {
+  <div class="modern-card table-card">
+    @if (visible().length) {
+      <table>
+        <thead>
+          <tr>
+            <th>{{ 'ADMIN.STUDENT' | translate }}</th>
+            <th>{{ 'ADMIN.PHONES' | translate }}</th>
+            <th>{{ 'PROGRESS.LESSONS_DONE' | translate }}</th>
+            <th>{{ 'PROGRESS.RESULTS' | translate }}</th>
+            <th>{{ 'PROGRESS.POINTS' | translate }}</th>
+            <th>{{ 'ADMIN.LAST_ATTEMPT' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of visible(); track student.id) {
+            <tr>
+              <td>
+                <a [routerLink]="['/admin/students', student.id]"><strong dir="auto">{{ student.name }}</strong></a>
+                <div class="muted">{{ 'GRADES.' + student.grade | translate }}</div>
+              </td>
+              <td>
+                <div>{{ 'ADMIN.STUDENT' | translate }}: <a [href]="whatsappLink(student.username)" target="_blank" rel="noopener" dir="ltr">{{ student.username }}</a></div>
+                <div>{{ 'ADMIN.PARENT' | translate }}: <a [href]="whatsappLink(student.parent_phone)" target="_blank" rel="noopener" dir="ltr">{{ student.parent_phone }}</a></div>
+              </td>
+              <td>{{ student.completions_count }}</td>
+              <td>{{ student.attempts_count }}</td>
+              <td>{{ student.points_sum_points ?? 0 }}</td>
+              <td>{{ lastSeen(student) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="message">{{ (students().length ? 'ADMIN.NO_STUDENT_MATCH' : 'ADMIN.NO_STUDENTS') | translate }}</p>
+    }
+  </div>
+}

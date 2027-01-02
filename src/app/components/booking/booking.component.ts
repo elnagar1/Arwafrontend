@@ -10,8 +10,7 @@ import {
 } from '../../groups/schedule';
 import { LanguageService } from '../../i18n/language.service';
 import { SiteService } from '../../site/site.service';
-
-const emptyStudent = () => ({ student_name: '', student_phone: '', parent_phone: '', grade: '', school: '', notes: '' });
+import { STUDENT_API, StudentService } from '../../students/student.service';
 
 @Component({
   selector: 'app-booking',
@@ -24,6 +23,7 @@ export class BookingComponent implements OnInit {
   private http = inject(HttpClient);
   language = inject(LanguageService);
   private site = inject(SiteService);
+  private students = inject(StudentService);
 
   readonly grades = GRADES;
   private now = signal(cairoNow());
@@ -38,7 +38,7 @@ export class BookingComponent implements OnInit {
   session = signal<Session | null>(null);
   booked = signal<Session | null>(null);
 
-  student = emptyStudent();
+  student = this.emptyStudent();
   submitted = signal(false);
   sending = signal(false);
   /** Translation key of the last booking error. */
@@ -91,14 +91,15 @@ export class BookingComponent implements OnInit {
     }
 
     this.sending.set(true);
-    this.http.post(`${environment.apiUrl}/bookings`, {
+    // A signed-in student's booking is tied to their account.
+    this.http.post(`${this.students.student() ? STUDENT_API : environment.apiUrl}/bookings`, {
       ...this.student, study_group_id: session.group.id, date: session.date
     }).subscribe({
       next: () => {
         this.sending.set(false);
         this.booked.set(session);
         this.session.set(null);
-        this.student = emptyStudent();
+        this.student = this.emptyStudent();
         this.submitted.set(false);
         this.scrollTo(this.successCard);
         this.loadGroups();
@@ -121,6 +122,14 @@ export class BookingComponent implements OnInit {
 
   startText(session: Session): string {
     return formatTime(session.start, this.language.lang());
+  }
+
+  private emptyStudent() {
+    const account = this.students.student();
+    return {
+      student_name: account?.name ?? '', student_phone: account?.phone ?? '', parent_phone: account?.parent_phone ?? '',
+      grade: account?.grade ?? '', school: '', notes: ''
+    };
   }
 
   /** Waits a tick, because the card has only just been added to the page. */

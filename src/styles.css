@@ -14,9 +14,40 @@
   --glass-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
   --glass-shadow-hover: 0 30px 60px -15px rgba(99, 102, 241, 0.3);
   
+  --bg-header: #0d1424;
+  --bg-option: #172033;
+  --bg-soft: rgba(255, 255, 255, 0.05);
+  --bg-inset: rgba(0, 0, 0, 0.3);
+  --dots: rgba(255, 255, 255, 0.05);
+  --link-active: #60a5fa;
+  --success-text: #4ade80;
+  --error-text: #f87171;
+
   /* Outfit and Fira Code have no Arabic letters; Cairo supplies them. */
   --font-sans: 'Outfit', 'Cairo', sans-serif;
   --font-mono: 'Fira Code', 'Cairo', monospace;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-main: #f5f7fb;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-secondary: #52607a;
+  --primary-blue: #2563eb;
+  --primary-indigo: #4f46e5;
+  --accent-orange: #c2410c;
+  --border-light: rgba(15, 23, 42, 0.14);
+  --glass-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+  --glass-shadow-hover: 0 20px 40px -15px rgba(79, 70, 229, 0.3);
+  --bg-header: #ffffff;
+  --bg-option: #ffffff;
+  --bg-soft: rgba(15, 23, 42, 0.05);
+  --bg-inset: rgba(15, 23, 42, 0.07);
+  --dots: rgba(15, 23, 42, 0.06);
+  --link-active: #1d4ed8;
+  --success-text: #15803d;
+  --error-text: #b91c1c;
 }
 
 * {
@@ -44,7 +75,7 @@ body::before {
   width: 100%;
   height: 100%;
   background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(var(--dots) 1px, transparent 1px),
     radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 40%),
     radial-gradient(circle at 85% 30%, rgba(249, 115, 22, 0.1), transparent 50%);
   background-size: 30px 30px, 100% 100%, 100% 100%;
@@ -247,7 +278,7 @@ button {
   padding: 8px 18px;
   border: 1px solid var(--border-light);
   border-radius: 30px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-soft);
   color: var(--text-main);
   font-size: 0.95rem;
   font-weight: 600;
@@ -258,6 +289,7 @@ button {
 }
 
 .tool-pill.active {
+  color: white;
   background: var(--primary-indigo);
   border-color: var(--primary-indigo);
 }
@@ -291,7 +323,7 @@ button {
   padding: 10px 12px;
   border: 2px solid var(--border-light);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-soft);
   color: var(--text-main);
   font: 1rem var(--font-mono);
 }
@@ -303,7 +335,7 @@ button {
 }
 
 .tool-card option {
-  background: #172033;
+  background: var(--bg-option);
 }
 
 .tool-stats {
@@ -318,7 +350,7 @@ button {
   padding: 15px;
   border: 1px solid var(--border-light);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-soft);
 }
 
 .tool-stat > span,
@@ -350,7 +382,7 @@ button {
 }
 
 .tool-formula {
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--bg-inset);
   font-family: var(--font-mono);
   overflow-wrap: anywhere;
 }
@@ -368,7 +400,7 @@ button {
 
 .tool-error {
   margin: 15px 0;
-  color: #fca5a5;
+  color: var(--error-text);
 }
 
 .tool-code {
@@ -377,7 +409,7 @@ button {
   padding: 15px;
   border: 1px solid var(--border-light);
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--bg-inset);
   color: var(--text-main);
   font: 0.9rem/1.6 var(--font-mono);
   text-align: left;

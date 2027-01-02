@@ -27,6 +27,7 @@
           <td style="padding: 15px; color: var(--text-secondary);">{{ language.pick(video.course?.title, video.course?.title_en) || ('ADMIN.GENERAL' | translate) }}</td>
           <td style="padding: 15px;">
             <span *ngIf="video.is_locked" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem;">🔒 {{ 'ADMIN.LOCKED' | translate }}</span>
+            <span *ngIf="video.is_free && !video.is_locked" style="background: rgba(59, 130, 246, 0.1); color: var(--primary-blue); padding: 4px 10px; border-radius: 20px; font-size: 0.85rem;">🎁 {{ 'ADMIN.FREE' | translate }}</span>
             <span *ngIf="!video.is_locked" style="background: rgba(34, 197, 94, 0.1); color: #22c55e; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem;">✅ {{ 'ADMIN.AVAILABLE' | translate }}</span>
           </td>
           <td style="padding: 15px;">
@@ -75,6 +76,20 @@
         </select>
       </div>
 
+      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        <div class="form-group" style="flex: 1 1 220px;">
+          <label for="section">{{ 'ADMIN.SECTION_AR' | translate }}</label>
+          <input id="section" type="text" name="section" [(ngModel)]="currentVideo.section" (ngModelChange)="fillSectionEnglish()" list="sections" maxlength="255" class="form-control" dir="rtl" [placeholder]="'ADMIN.SECTION_PH' | translate">
+          <datalist id="sections">
+            <option *ngFor="let section of sections" [value]="section"></option>
+          </datalist>
+        </div>
+        <div class="form-group" style="flex: 1 1 220px;">
+          <label for="section_en">{{ 'ADMIN.SECTION_EN' | translate }}</label>
+          <input id="section_en" type="text" name="section_en" [(ngModel)]="currentVideo.section_en" maxlength="255" class="form-control" dir="ltr" placeholder="e.g. Unit 1">
+        </div>
+      </div>
+
       <div class="form-group">
         <label>{{ 'ADMIN.YOUTUBE' | translate }} *</label>
         <input type="url" dir="ltr" name="youtube_url" [(ngModel)]="currentVideo.youtube_url" required class="form-control" placeholder="https://www.youtube.com/watch?v=...">
@@ -110,6 +125,13 @@
           <label>{{ 'ADMIN.UNTIL' | translate }}</label>
           <input type="datetime-local" name="available_until" [(ngModel)]="currentVideo.available_until" class="form-control">
         </div>
+      </div>
+
+      <p style="margin: -10px 0 20px; color: var(--text-secondary); font-size: 0.9rem;">{{ 'ADMIN.TIME_HINT' | translate }}</p>
+
+      <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+        <input type="checkbox" id="is_free" name="is_free" [(ngModel)]="currentVideo.is_free" [disabled]="!!currentVideo.is_locked" style="width: 20px; height: 20px;">
+        <label for="is_free" style="margin: 0; cursor: pointer;">{{ 'ADMIN.FREE_LESSON' | translate }} 🎁</label>
       </div>
 
       <div class="form-group" style="background: rgba(239, 68, 68, 0.05); padding: 15px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.2); display: flex; align-items: center; gap: 10px;">
